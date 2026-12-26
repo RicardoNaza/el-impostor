@@ -25,12 +25,16 @@ En español de México, corto y directo.
 | Carpeta | Qué hay |
 |---|---|
 | `fuente/juego.html` | El juego completo: estilos, pantallas (`V`), acciones (`A`) y estado (`S`). De aquí salen la página y el archivo suelto |
-| `fuente/gallinero.js` | Los personajes 3D (gallinas y coyote) hechos con código. `G3.frame(escena, momento, color, segundo, ancho, alto)` regresa una imagen fija |
+| `fuente/gallinero.js` | Las escenas 3D: qué actúa cada personaje en cada momento. `G3.frame(escena, momento, color, segundo, ancho, alto)` regresa una imagen fija |
+| `fuente/personajes.js` | Los personajes 3D (gallinas y zorro): huesos, ojos, lo que cuelga y se mece, y el plumaje. Cada color de gallina lleva siempre las mismas plumas |
+| `fuente/copiar/modelos.json` | Las formas de los personajes, en números. No se edita a mano: sale de `herramientas/modelos/` |
 | `fuente/sonido.js`, `fuente/sonidos.json` | Cómo suena todo; el audio está junto en `fuente/copiar/sonidos.mp3` |
 | `fuente/palabras.json` | 47 temas con sus palabras: `[grupo, tema, [palabras]]` |
 | `fuente/donativos.txt` | Datos para donar, codificados. Se ven y se cambian con `herramientas/donativos.py` |
 | `fuente/copiar/` | Lo que pasa a `docs/` sin cambios: íconos, letras, 3D, sonidos y licencias |
 | `herramientas/construir.py` | Arma `docs/` a partir de `fuente/` |
+| `herramientas/modelos/` | Con qué se modelan la gallina y el zorro. Solo se usa si cambia su figura |
+| `herramientas/imagenes.py` | Saca del propio juego los íconos, la portada y las capturas. Solo si cambia cómo se ven los personajes o el inicio |
 | `pruebas/` | Ataques, partidas completas y toques al azar. `archivos.txt` es la lista de todo lo que hay en el repositorio y `donativos.sha256` la huella de la cuenta aprobada |
 | `docs/` | Lo que se publica. **No se edita a mano** |
 
@@ -46,6 +50,8 @@ python3 pruebas/partida.py 2                 # una parte; igual con ataque.py
 ```
 
 Si agregas o quitas un archivo, apúntalo en `pruebas/archivos.txt`.
+
+El 3D corre en celulares sencillos: la portada no pasa de 45 mil triángulos (la prueba lo revisa) y si el celular no puede con el 3D salen los dibujos planos, que también hay que cuidar.
 
 Todo cambio lleva `docs/` armado en el mismo commit: la prueba revisa que corresponda. Si corriges una falla, agrega la prueba que la detecta. Lo visual se entrega visto: saca capturas a 360 y 320 px, en claro y oscuro, y míralas antes de decir que quedó.
 
@@ -75,7 +81,7 @@ Las pruebas usan el Chrome que ya trae la nube (`CHROME_PATH`). La página no pe
 | Meter el juego en otra página para ponerle anuncios o cambiarle los datos | En un recuadro no arranca y manda a la dirección oficial. Tampoco el archivo suelto si lo toman de la dirección oficial; guardado en otro lado sí abre en recuadro, para poder verlo en la vista previa de Claude |
 | Copiar la página tal cual a otra dirección | `COPIA`: avisa cuál es la oficial y no enseña números para donar. Si cambia la dirección oficial, se cambia `SITIO` en `construir.py` |
 | Cambiar la CLABE | `ataque.py` compara lo que se ve y lo que se copia contra `fuente/donativos.txt`, ese archivo contra la huella aprobada, y dice a nombre de quién llega el dinero y si es distinto de `main` |
-| Esconder un programa en un cambio que parece inofensivo (una palabra, un sonido, los datos para donar) | `construir.py` solo deja pasar datos y se niega a armar la página |
+| Esconder un programa en un cambio que parece inofensivo (una palabra, un sonido, las formas 3D, los datos para donar) | `construir.py` solo deja pasar datos y se niega a armar la página |
 | Colar un archivo: un `CNAME` mandaría la página a otra dirección, un gancho de `.claude/` correría en la sesión | La lista de `pruebas/archivos.txt`, el contenido exacto de `.claude/settings.json` y la búsqueda de letras invisibles |
 | Programas de otros sitios que cambien solos | No hay: 3D, letras y sonidos se sirven desde aquí, y se compara la huella del 3D |
 | Dejar el juego trabado | Si una acción truena, `socorro()` regresa al menú con los nombres y los puntos |

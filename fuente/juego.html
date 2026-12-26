@@ -52,17 +52,17 @@ h2:focus-visible{outline:0}
 <path d="M-4 6V18M8 6V18" stroke="#ffb01f" stroke-width="3"/></g>
 <g id="bow"><path d="M-9 -36Q10 -26 30 -36L31 -28Q10 -18 -9 -27Z" fill="#7b2cff"/><path d="M2 -24L-3 -6L8 -10L10 -23Z" fill="#5a16c9"/></g>
 <g id="coy">
-<path d="M-28 4Q-62 -2-58 -32Q-46 -22-26 -18Z" fill="#b9703a"/><path d="M-58 -32Q-60 -18-51 -11L-45 -23Z" fill="#fff"/>
-<path d="M-28 8Q-34 -44 0 -48Q34 -44 28 8Z" fill="#b9703a"/><path d="M4 8Q32 6 28 -20Q26 -34 18 -42Q20 -10 4 8Z" fill="#7d4423"/>
-<path d="M-24 -62L-26 -100L-4 -80ZM24 -62L26 -100L4 -80Z" fill="#b9703a"/><path d="M-20 -70L-21 -88L-10 -78ZM20 -70L21 -88L10 -78Z" fill="#5c2f1a"/>
-<path d="M-28 -62Q-24 -84 0 -84Q24 -84 28 -62Q24 -36 0 -32Q-24 -36-28 -62Z" fill="#cf8447"/>
+<path d="M-28 4Q-62 -2-58 -32Q-46 -22-26 -18Z" fill="#c4622a"/><path d="M-58 -32Q-60 -18-51 -11L-45 -23Z" fill="#fff"/>
+<path d="M-28 8Q-34 -44 0 -48Q34 -44 28 8Z" fill="#c4622a"/><path d="M4 8Q32 6 28 -20Q26 -34 18 -42Q20 -10 4 8Z" fill="#8a3d17"/>
+<path d="M-24 -62L-26 -100L-4 -80ZM24 -62L26 -100L4 -80Z" fill="#c4622a"/><path d="M-20 -70L-21 -88L-10 -78ZM20 -70L21 -88L10 -78Z" fill="#4b2314"/>
+<path d="M-28 -62Q-24 -84 0 -84Q24 -84 28 -62Q24 -36 0 -32Q-24 -36-28 -62Z" fill="#d9772e"/>
 <path d="M-28 -60Q-20 -46 0 -48Q20 -46 28 -60Q24 -36 0 -32Q-24 -36-28 -60Z" fill="#ffe9d2"/>
-<path d="M-13 -45Q0 -35 13 -45Q0 -30-13 -45Z" fill="#5c2f1a"/><path d="M-8 -42L-6 -37L-3 -40ZM8 -42L6 -37L3 -40Z" fill="#fff"/>
+<path d="M-13 -45Q0 -35 13 -45Q0 -30-13 -45Z" fill="#4b2314"/><path d="M-8 -42L-6 -37L-3 -40ZM8 -42L6 -37L3 -40Z" fill="#fff"/>
 <ellipse cy="-51" rx="5" ry="3.600" fill="#210831"/>
 <ellipse cx="-11" cy="-64" rx="6.500" ry="5.500" fill="#fff"/><ellipse cx="11" cy="-64" rx="6.500" ry="5.500" fill="#fff"/>
 <circle cx="-7.500" cy="-64" r="2.800" fill="#210831"/><circle cx="14.500" cy="-64" r="2.800" fill="#210831"/>
-<path d="M-19 -72L-5 -70M19 -72L5 -70" stroke="#5c2f1a" stroke-width="2.500" stroke-linecap="round"/>
-<path d="M-12 6V18M12 6V18" stroke="#7d4423" stroke-width="8"/></g>
+<path d="M-19 -72L-5 -70M19 -72L5 -70" stroke="#4b2314" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M-12 6V18M12 6V18" stroke="#8a3d17" stroke-width="8"/></g>
 <g id="mask"><path d="M-12 -82Q-16 -98-6 -93Q0 -106 6 -93Q16 -98 12 -82Z" fill="#ff3d5a"/>
 <path d="M-27 -54L-10 -50M27 -54L10 -50" stroke="#fff" stroke-width="1.500"/>
 <path d="M-14 -55H14L0 -30Z" fill="#ffb01f"/><path d="M0 -55H14L0 -30Z" fill="#e08a00"/></g>
@@ -83,7 +83,7 @@ h2:focus-visible{outline:0}
 <style>
 header{background:var(--night);text-align:center;padding-top:20px;overflow:hidden;position:relative;--u:calc(clamp(390px,100vw,640px)/400)}
 /* El cielo cuenta la partida: la luna se mete en los últimos diez segundos, amanece al acabarse el tiempo,
-   sale el sol si gana el grupo y sube la luna llena si gana el coyote. */
+   sale el sol si gana el grupo y sube la luna llena si gana el zorro. */
 .alba{position:absolute;inset:0;opacity:0;background:linear-gradient(#4a1766,#c2185b 58%,#ff8a3d);transition:opacity 1.3s}
 header .txt{position:relative}
 .est{opacity:.7;transition:opacity 1s}.cuarto{transition:transform .9s ease-out}
@@ -101,7 +101,7 @@ header .txt{position:relative}
 .pal{display:inline-block;white-space:nowrap}.tit .pal>span{display:inline-block;animation:letra .5s calc(var(--i)*36ms + 80ms) cubic-bezier(.3,.2,.3,1) both}
 @keyframes letra{0%{opacity:0;transform:translateY(-.95em) rotate(-10deg)}52%{opacity:1;transform:translateY(.06em) scale(1.1,.84)}76%{transform:translateY(-.05em) scale(.96,1.06)}100%{opacity:1;transform:none}}
 /* una de las letras también es impostora */
-.imp{position:relative;isolation:isolate}.imp::before,.imp::after{content:"";position:absolute;z-index:-1;top:-.04em;width:.27em;height:.42em;background:#c4793f;clip-path:polygon(50% 0,100% 100%,0 100%);transform-origin:50% 100%;animation:oreja .42s 1.15s both}
+.imp{position:relative;isolation:isolate}.imp::before,.imp::after{content:"";position:absolute;z-index:-1;top:-.04em;width:.27em;height:.42em;background:#d4672c;clip-path:polygon(50% 0,100% 100%,0 100%);transform-origin:50% 100%;animation:oreja .42s 1.15s both}
 .imp::before{left:0;--g:-20deg}.imp::after{right:0;--g:20deg}
 @keyframes oreja{0%{transform:translateY(.3em) rotate(var(--g)) scaleY(.2)}60%{transform:translateY(-.03em) rotate(var(--g)) scaleY(1.2)}100%{transform:rotate(var(--g))}}
 header h1{font-size:clamp(40px,11vw,52px)}
@@ -117,7 +117,7 @@ header p{padding:2px 16px 0}
 <header id="top" data-sky="noche">
 <i class="alba"></i><i class="rayos"></i>
 <div class="txt"><h1 class="tit" aria-label="El impostor"><span aria-hidden="true" class="pal"><span style="--i:0">E</span><span style="--i:1">l</span></span> <span aria-hidden="true" class="pal"><span style="--i:3">i</span><span style="--i:4">m</span><span style="--i:5">p</span><span style="--i:6">o</span><span style="--i:7">s</span><span style="--i:8">t</span><span class="imp" style="--i:9">o</span><span style="--i:10">r</span></span></h1><p>Todos saben la palabra, menos uno.</p></div>
-<div class="spot" id="scene" data-s="coop" data-k="" role="img" aria-label="Gallinas en un palo y un coyote disfrazado de gallina entre ellas">
+<div class="spot" id="scene" data-s="coop" data-k="" role="img" aria-label="Gallinas en un palo y un zorro disfrazado de gallina entre ellas">
 <svg viewBox="0 0 400 151" aria-hidden="true"><g class="est" fill="#fff"><circle cx="40" cy="24" r="1.500"/><circle cx="96" cy="10" r="2"/><circle cx="150" cy="30" r="1.500"/><circle cx="262" cy="14" r="1.500"/><circle cx="380" cy="70" r="2"/></g>
 <path class="cuarto" d="M331.570 8.060A22 22 0 1 0 349.460 40.260A18.500 18.500 0 1 1 331.570 8.060Z" fill="#ffd23f"/>
 <circle class="sol" cx="200" cy="66" r="47" fill="#ffd23f"/>
@@ -271,7 +271,9 @@ details a{color:var(--sun);font-weight:800}
 <div id="telon" hidden></div><div id="fx" aria-hidden="true"></div>
 <!--solo-suelto--><script type="text/plain" id="three3d">{{TRES}}</script>
 <script type="text/plain" id="mp3">{{MP3}}</script>
+<script type="text/plain" id="modelos">{{MODELOS}}</script>
 <!--/solo-suelto--><script>
+/*PERSONAJES*/
 /*GALLINERO*/
 </script>
 <script>
@@ -838,7 +840,7 @@ const boot=()=>{
 if(window.G3&&!RECUADRO){
  G3.ready=()=>{G3.mount();const cs=()=>[...new Set(S.players.map(p=>p.c))].filter(c=>!G3.av[c]);
   const one=()=>{const c=cs()[0];if(c==null){document.querySelectorAll('svg.bird[data-c]').forEach(b=>{const u=G3.av[b.dataset.c];if(u){const i=new Image();i.className='bird';i.alt='';i.src=u;b.replaceWith(i)}});return}G3.avatar(c);setTimeout(one,30)};setTimeout(one,200)};
- const t=document.createElement('script');/*solo-web*/t.src='three.min.js';t.onload=G3.start;document.body.append(t)/*/solo-web*//*solo-suelto*/setTimeout(()=>{t.textContent=document.getElementById('three3d').textContent;document.body.append(t);G3.start()},60)/*/solo-suelto*/}
+ const t=document.createElement('script');/*solo-web*/const j=fetch('modelos.json').then(r=>r.ok?r.json():Promise.reject());j.catch(()=>{});t.src='three.min.js';t.onload=()=>j.then(G3.start).catch(()=>{});document.body.append(t)/*/solo-web*//*solo-suelto*/setTimeout(()=>{t.textContent=document.getElementById('three3d').textContent;document.body.append(t);G3.start(JSON.parse(document.getElementById('modelos').textContent))},60)/*/solo-suelto*/}
 if(RECUADRO){head.remove();app.innerHTML='<div class="game"><h2>El juego está en su página oficial</h2><p>Es gratis: <a style="color:var(--sun);font-weight:800" href="{{SITIO}}" target="_blank" rel="noopener">{{SITIO_CORTO}}</a></p></div>'}else boot();
 }
 </script>

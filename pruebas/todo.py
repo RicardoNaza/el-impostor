@@ -15,7 +15,7 @@ rapido = 'rapido' in sys.argv
 # Por tandas: lo de una misma tanda corre a la vez. La parte 1 de los ataques va sola porque ya usa varios navegadores
 # y las demás miden tiempos: con la máquina ahogada fallarían sin motivo.
 TANDAS = [[('ataque.py', ['1', *(['rapido'] if rapido else [])])],
-          [('ataque.py', [str(n) for n in range(2, 9)]), ('partida.py', [str(n) for n in range(1, 6)]), ('partida.py', [str(n) for n in range(6, 10)]), ('golpes.py', ['3', '800'] if rapido else [])]]
+          [('ataque.py', [str(n) for n in range(2, 9)]), ('partida.py', [str(n) for n in range(1, 6)]), ('partida.py', [str(n) for n in range(6, 11)]), ('golpes.py', ['3', '800'] if rapido else [])]]
 
 
 def corre(paso):

@@ -28,7 +28,7 @@ SITIO = 'https://ricardonaza.github.io/el-impostor/'
 RESUMEN = 'Juego gratis para jugar en persona, de 3 a 20 personas, pasando un solo celular. Todos saben la palabra, menos uno. Se instala y funciona sin internet.'
 LETRAS = (('Lilita One', 400, 'lilita-one'), ('Nunito', 600, 'nunito-600'), ('Nunito', 800, 'nunito-800'))
 # Lo que el celular guarda para jugar sin internet. Lo que no esté aquí se baja solo si se usa.
-SIN_INTERNET = ['./', 'index.html', 'manifest.webmanifest', 'sonidos.mp3', 'three.min.js',
+SIN_INTERNET = ['./', 'index.html', 'manifest.webmanifest', 'sonidos.mp3', 'three.min.js', 'modelos.json',
                 *(f'letras/{a}.woff2' for _, _, a in LETRAS), 'iconos/icono-192.png', 'iconos/icono-48.png']
 
 
@@ -56,6 +56,19 @@ def indice():
     todo = json.loads(lee('sonidos.json'))
     assert all(re.fullmatch(r'[a-z0-9]{1,12}', k) and len(v) == 2 and all(type(x) in (int, float) for x in v) for k, v in todo.items()), 'sonidos.json solo lleva nombres y números'
     return json.dumps(todo)
+
+
+def modelos():
+    """Las formas 3D son números y texto en base64, nada que el navegador pueda ejecutar ni que cierre la etiqueta donde van."""
+    texto = lee('copiar/modelos.json').strip()
+    assert re.fullmatch(r'[\w\[\]{}":,.+/=-]+', texto, flags=re.A), 'modelos.json trae signos que no van: se saca con herramientas/modelos/ligero.py'
+
+    def sano(x):
+        return (type(x) in (int, float) or isinstance(x, str) and bool(re.fullmatch(r'[A-Za-z0-9+/]*={0,2}', x)) or isinstance(x, list) and all(map(sano, x))
+                or isinstance(x, dict) and all(re.fullmatch(r'[A-Za-z0-9]{1,9}', k) for k in x) and all(map(sano, x.values())))
+    todo = json.loads(texto)
+    assert set(todo) == {'gallina', 'zorro'} and sano(todo), 'modelos.json solo lleva la gallina y el zorro, con números y base64'
+    return texto
 
 
 def variante(texto, cual):
@@ -87,7 +100,7 @@ def reglas(html, cual, tres):
 
 def juego(cual):
     s = lee('juego.html')
-    s = pon(s, '/*GALLINERO*/', lee('gallinero.js').strip())
+    s = pon(pon(s, '/*PERSONAJES*/', lee('personajes.js').strip()), '/*GALLINERO*/', lee('gallinero.js').strip())
     s = pon(s, '/*SONIDO*/', pon(lee('sonido.js').strip(), '/*INDICE*/', indice()))
     s = variante(s, cual)
     s = pon(pon(pon(s, '/*TEMAS*/', temas()), '/*WEBM*/', b64('despierto.webm')), '/*MP4*/', b64('despierto.mp4'))
@@ -99,17 +112,18 @@ def juego(cual):
     if cual == 'web':
         s = pon(s, '{{RESUMEN}}', RESUMEN)
     s = pon(pon(s, '{{SITIO_CORTO}}', SITIO.split('//')[1].strip('/')), '{{SITIO}}', SITIO)
-    tres = lee('copiar/three.min.js')
+    tres, formas = lee('copiar/three.min.js'), modelos()
     r = reglas(s, cual, tres)
     partes = len(re.findall(r'<script\b', s, flags=re.I))
-    assert partes == {'web': 4, 'suelto': 5}[cual], f'la página trae {partes} programas y no los que lleva: algo se coló'
+    assert partes == {'web': 4, 'suelto': 6}[cual], f'la página trae {partes} programas y no los que lleva: algo se coló'
     if cual == 'suelto':
         assert '</script' not in tres.lower()
-        s = pon(pon(s, '{{TRES}}', tres), '{{MP3}}', b64('copiar/sonidos.mp3'))
+        s = pon(pon(pon(s, '{{TRES}}', tres), '{{MP3}}', b64('copiar/sonidos.mp3')), '{{MODELOS}}', formas)
     s = pon(s, '{{REGLAS}}', r)
-    sobra = re.findall(r'\{\{[A-Z_]+\}\}|solo-(?:web|suelto)', s.replace(tres, ''))
+    propio = s.replace(tres, '').replace(formas, '')
+    sobra = re.findall(r'\{\{[A-Z_]+\}\}|solo-(?:web|suelto)', propio)
     assert not sobra, f'quedaron marcas sin llenar: {sobra[:3]}'
-    fuera = {u for u in re.findall(r'(?:https?:|(?<=["\'(=`]))//[^\s"\'`)<]+', s.replace(tres, '')) if not u.startswith(SITIO)}
+    fuera = {u for u in re.findall(r'(?:https?:|(?<=["\'(=`]))//[^\s"\'`)<]+', propio) if not u.startswith(SITIO)}
     assert not fuera, f'la página no debe apuntar a otros sitios: {fuera}'
     return s
 
@@ -169,4 +183,4 @@ if __name__ == '__main__':
         print('docs/ corresponde a fuente/.')
     else:
         arma(DOCS)
-        print('Listo:', ', '.join(f'{f.name} {f.stat().st_size // 1024} KB' for f in sorted(DOCS.glob('*.*')) if f.suffix in ('.html', '.js', '.mp3')))
+        print('Listo:', ', '.join(f'{f.name} {f.stat().st_size // 1024} KB' for f in sorted(DOCS.glob('*.*')) if f.suffix in ('.html', '.js', '.mp3', '.json')))

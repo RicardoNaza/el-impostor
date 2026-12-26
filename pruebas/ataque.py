@@ -67,7 +67,7 @@ def entre_varios(casos, revisa):
 def con_datos(b, datos, cruda=False, antes=''):
     """Abre el juego con datos guardados alterados. Solo la primera vez: al recargar se queda lo que el juego haya guardado."""
     c = b.new_context(viewport={'width': 360, 'height': 640}, reduced_motion='reduce', service_workers='block')
-    c.route('**/*.{js,mp3,png,woff2,webmanifest}', lambda r: r.abort())
+    c.route('**/*.{js,json,mp3,png,woff2,webmanifest}', lambda r: r.abort())
     c.add_init_script(antes + "if(!sessionStorage.ya){sessionStorage.ya=1;localStorage.setItem('%s',%s)}" % (CLAVE, json.dumps(datos if cruda else empaca(datos))))
     g = c.new_page()
     g.errores = []
@@ -474,6 +474,9 @@ def aportaciones():
     for que, (porque, cambios) in {
         'un programa escondido en una palabra': ('no van en una palabra', {'palabras.json': palabra('Elote</script><script>window.__malo=1</script><script>')}),
         'un programa en la lista de sonidos': ('Expecting value', {'sonidos.json': lambda t: f'(window.__malo=1,{t})'}),
+        'un programa escondido en las formas 3D': ('signos que no van', {'copiar/modelos.json': lambda t: t.strip()[:-1] + ',"x":"</script><script>window.__malo=1</script>"}'}),
+        'un programa en lugar de las formas 3D': ('signos que no van', {'copiar/modelos.json': lambda t: f'(window.__malo=1,{t})'}),
+        'algo de más junto a las formas 3D': ('solo lleva la gallina', {'copiar/modelos.json': lambda t: t.strip()[:-1] + ',"malo":1}'}),
         'un programa en los datos para donar': ('no es lo que guarda', {'donativos.txt': lambda t: "';window.__malo=1;'"}),
         'un programa dentro de los datos para donar': ('signos raros', {'donativos.txt': lambda t: base64.b64encode(json.dumps(['<b onclick=a()>', 'x', '646180157000000004', '']).encode()).decode()}),
         'un programa de más en la página': ('algo se coló', {'juego.html': lambda t: t.replace('</body>', '<script>window.__malo=1</script></body>')}),

@@ -140,7 +140,7 @@ def empate(b):
 def primero(b):
     print('\n5. El impostor nunca recibe primero el celular ni empieza las pistas')
     c = b.new_context(viewport={'width': 360, 'height': 640})
-    c.route('**/*.{js,mp3,png,woff2,webmanifest}', lambda r: r.abort())
+    c.route('**/*.{js,json,mp3,png,woff2,webmanifest}', lambda r: r.abort())
     c.add_init_script('localStorage.clear()')
     g = c.new_page()
     malas = 0
@@ -234,11 +234,35 @@ def tamanos(b):
         g.context.close()
 
 
+def personajes(b3):
+    print('\n10. Los personajes 3D')
+    for que, sirve in (('no llegan', lambda r: r.abort()), ('llegan rotas', lambda r: r.fulfill(json={'gallina': {}, 'zorro': {}}))):
+        c = b3.new_context(viewport={'width': 360, 'height': 640}, service_workers='block')
+        c.route('**/modelos.json', sirve)
+        g = c.new_page()
+        g.errores = []
+        g.on('pageerror', lambda e: g.errores.append(str(e)[:160]))
+        g.goto(URL, wait_until='load')
+        g.wait_for_timeout(1500)
+        plano = g.locator('#scene .flat').first.is_visible()
+        pon_nombres(g)
+        partida(g, True)
+        ok(plano and estado(g)['g']['won'] and not g.errores, f'si las formas {que}, se juega con los dibujos planos {g.errores[:2] or ""}')
+        c.close()
+    g = pagina(b3, URL, tres_d=True, espera=4000)
+    e = g.evaluate('''()=>{const n=(k,t)=>{G3.frame('coop',k,0,t,300,140);return G3.info().triangulos},r=[];
+        for(const k of['prisa','fin','win']){G3.enter=false;n('',1);const a=n(k,4);G3.enter=true;n('',.5);r.push([k,a,n(k,4)])}G3.enter=false;return{r,portada:n('',1)}}''')
+    ok(all(a == d for _, a, d in e['r']), f'el zorro sale aunque el reloj corte la entrada de los personajes {e["r"]}')
+    ok(e['portada'] < 45000, f'la portada no se hizo pesada para los celulares: {e["portada"]} triángulos')
+    ok(not g.errores, f'sin errores {g.errores[:2] or ""}')
+    g.context.close()
+
+
 if __name__ == '__main__':
     sv, URL = servidor()
     with sync_playwright() as p:
         b, b3 = navegador(p), navegador(p, tres_d=True)
-        partes = [(completas, b), (un_reloj, b), (votaciones, b), (empate, b), (primero, b), (a_medias, b), (sin_internet, b3), (archivo, b3), (tamanos, b)]
+        partes = [(completas, b), (un_reloj, b), (votaciones, b), (empate, b), (primero, b), (a_medias, b), (sin_internet, b3), (archivo, b3), (tamanos, b), (personajes, b3)]
         for n in [int(x) for x in sys.argv[1:] if x.isdigit()] or range(1, len(partes) + 1):
             f, nav = partes[n - 1]
             f(nav)

@@ -19,6 +19,7 @@ docs/letras/lilita-one.woff2
 docs/letras/nunito-600.woff2
 docs/letras/nunito-800.woff2
 docs/manifest.webmanifest
+docs/modelos.json
 docs/portada.jpg
 docs/sonidos.mp3
 docs/sw.js
@@ -35,6 +36,7 @@ fuente/copiar/iconos/icono-maskable-512.png
 fuente/copiar/letras/lilita-one.woff2
 fuente/copiar/letras/nunito-600.woff2
 fuente/copiar/letras/nunito-800.woff2
+fuente/copiar/modelos.json
 fuente/copiar/portada.jpg
 fuente/copiar/sonidos.mp3
 fuente/copiar/three.min.js
@@ -44,10 +46,17 @@ fuente/donativos.txt
 fuente/gallinero.js
 fuente/juego.html
 fuente/palabras.json
+fuente/personajes.js
 fuente/sonido.js
 fuente/sonidos.json
 herramientas/construir.py
 herramientas/donativos.py
+herramientas/imagenes.py
+herramientas/modelos/gallina.py
+herramientas/modelos/ligero.py
+herramientas/modelos/malla.py
+herramientas/modelos/sdf.c
+herramientas/modelos/zorro.py
 herramientas/preparar.sh
 pruebas/archivos.txt
 pruebas/ataque.py
