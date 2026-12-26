@@ -9,7 +9,7 @@ def Rm(r):
 class Modelo:
     def __init__(s): s.P=[]
     def pon(s,t,R,c,S,par,op=0,k=.05,col='n',g='cuerpo',n='',lado=0):
-        M=np.diag(1/np.asarray(S,float))@R.T; s.P.append(dict(t=t,op=op,k=k,m=np.hstack([M,-(M@np.asarray(c,float))[:,None]]).ravel(),p=par,sc=min(S),col=col,g=g,n=n,lado=lado))
+        M=np.diag(1/np.asarray(S,float))@R.T; s.P.append(dict(t=t,op=op,k=k,m=np.hstack([M,-M.dot(np.asarray(c,float))[:,None]]).ravel(),p=par,sc=min(S),col=col,g=g,n=n,lado=lado))
     def elip(s,c,r,rot=(0,0,0),sim=0,**kw):
         for l in ([1,-1] if sim else [0]):
             e=l or 1; s.pon(0,Rm((rot[0],rot[1]*e,rot[2]*e)),(c[0]*e,c[1],c[2]),(1,1,1),list(r)+[0],lado=l,**kw)
