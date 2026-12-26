@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fzsVfVqvXsHfTRc2J+9NrtyXhHeSZGOQP9GhH1XaUTY=' 'sha256-Rk6PRUHuFNLBdQCMGCalqdKPRLYKGZ9+sP9eHjvE38c=' 'sha256-ZYxl06OFqp7t34zUY6ki6eBpBkh8AR7FlpPt0dNadg0=' 'sha256-6W02MYacd/Uf/Ox6ZzyXCZkIFlyYhUaeHidoGowW9Ok='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>El impostor: juego gratis para jugar en persona, con o sin internet</title>
+<meta name="description" content="Juego gratis para jugar en persona, de 3 a 20 personas, pasando un solo celular. Todos saben la palabra, menos uno. Se instala y funciona sin internet.">
+<link rel="canonical" href="https://ricardonaza.github.io/el-impostor/">
+<meta name="theme-color" content="#3a1050">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="iconos/icono-48.png"><link rel="icon" type="image/png" sizes="192x192" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="El impostor">
+<meta property="og:type" content="website"><meta property="og:title" content="El impostor"><meta property="og:description" content="Juego gratis para jugar en persona, de 3 a 20 personas, pasando un solo celular. Todos saben la palabra, menos uno. Se instala y funciona sin internet.">
+<meta property="og:url" content="https://ricardonaza.github.io/el-impostor/"><meta property="og:image" content="https://ricardonaza.github.io/el-impostor/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(letras/lilita-one.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(letras/nunito-600.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(letras/nunito-800.woff2) format('woff2')}
+</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d3145f,#6d0a3c);--night:light-dark(#3a1050,#210831);--card:light-dark(#fff,#34102f);--ink:light-dark(#3a0f33,#ffeaf4);--soft:light-dark(#fbe3ee,#4d1c45);--on:light-dark(#3a0f33,#ffd23f);--onink:light-dark(#ffd23f,#3a0f33);--sun:#ffd23f;--dark:#3a0f33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big,#word,#clock{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.08}
+h1,h2,h3{margin:0;text-wrap:balance;overflow-wrap:anywhere}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:12px;touch-action:manipulation}
+button:disabled{cursor:default}
+::placeholder{color:inherit;opacity:.62}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h2:focus-visible{outline:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="background:#ffd23f;color:#3a0f33;padding:18px;font:700 19px/1.4 system-ui,sans-serif">El juego necesita JavaScript. Actívalo o abre la página con Chrome o Safari.</p></noscript>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="hen">
+<path d="M-30 -8Q-40 -40-28 -44Q-20 -30-10 -26Q-8 -66 10 -68Q28 -66 28 -44Q36 -4 14 6Q-16 14-30 -8Z" fill="currentColor" stroke="#3a1050" stroke-opacity=".3" stroke-width="1.500"/>
+<path d="M-30 -8Q-16 14 14 6Q30 0 31 -22Q16 0-30 -8Z" fill="#3a1050" opacity=".18"/>
+<path d="M-16 -18Q0 -30 12 -14Q0 2-16 -18Z" fill="#3a1050" opacity=".25"/>
+<path d="M2 -64Q0 -78 8 -74Q12 -84 17 -74Q26 -78 22 -64Z" fill="#ff3d5a"/>
+<path d="M27 -54L40 -48L27 -43Z" fill="#ffb01f"/><path d="M26 -42Q34 -34 27 -31Q21 -34 26 -42Z" fill="#ff3d5a"/>
+<circle cx="18" cy="-52" r="4.500" fill="#fff"/><circle cx="19.500" cy="-52" r="2.300" fill="#210831"/>
+<path d="M-4 6V18M8 6V18" stroke="#ffb01f" stroke-width="3"/></g>
+<g id="bow"><path d="M-9 -36Q10 -26 30 -36L31 -28Q10 -18 -9 -27Z" fill="#7b2cff"/><path d="M2 -24L-3 -6L8 -10L10 -23Z" fill="#5a16c9"/></g>
+<g id="coy">
+<path d="M-28 4Q-62 -2-58 -32Q-46 -22-26 -18Z" fill="#b9703a"/><path d="M-58 -32Q-60 -18-51 -11L-45 -23Z" fill="#fff"/>
+<path d="M-28 8Q-34 -44 0 -48Q34 -44 28 8Z" fill="#b9703a"/><path d="M4 8Q32 6 28 -20Q26 -34 18 -42Q20 -10 4 8Z" fill="#7d4423"/>
+<path d="M-24 -62L-26 -100L-4 -80ZM24 -62L26 -100L4 -80Z" fill="#b9703a"/><path d="M-20 -70L-21 -88L-10 -78ZM20 -70L21 -88L10 -78Z" fill="#5c2f1a"/>
+<path d="M-28 -62Q-24 -84 0 -84Q24 -84 28 -62Q24 -36 0 -32Q-24 -36-28 -62Z" fill="#cf8447"/>
+<path d="M-28 -60Q-20 -46 0 -48Q20 -46 28 -60Q24 -36 0 -32Q-24 -36-28 -60Z" fill="#ffe9d2"/>
+<path d="M-13 -45Q0 -35 13 -45Q0 -30-13 -45Z" fill="#5c2f1a"/><path d="M-8 -42L-6 -37L-3 -40ZM8 -42L6 -37L3 -40Z" fill="#fff"/>
+<ellipse cy="-51" rx="5" ry="3.600" fill="#210831"/>
+<ellipse cx="-11" cy="-64" rx="6.500" ry="5.500" fill="#fff"/><ellipse cx="11" cy="-64" rx="6.500" ry="5.500" fill="#fff"/>
+<circle cx="-7.500" cy="-64" r="2.800" fill="#210831"/><circle cx="14.500" cy="-64" r="2.800" fill="#210831"/>
+<path d="M-19 -72L-5 -70M19 -72L5 -70" stroke="#5c2f1a" stroke-width="2.500" stroke-linecap="round"/>
+<path d="M-12 6V18M12 6V18" stroke="#7d4423" stroke-width="8"/></g>
+<g id="mask"><path d="M-12 -82Q-16 -98-6 -93Q0 -106 6 -93Q16 -98 12 -82Z" fill="#ff3d5a"/>
+<path d="M-27 -54L-10 -50M27 -54L10 -50" stroke="#fff" stroke-width="1.500"/>
+<path d="M-14 -55H14L0 -30Z" fill="#ffb01f"/><path d="M0 -55H14L0 -30Z" fill="#e08a00"/></g>
+<g id="f0"><path d="M27 5A16 16 0 1 0 35 27A13 13 0 0 1 27 5Z"/></g>
+<g id="f1"><path d="M20 3L25 15L38 16L28 24.500L31.500 37L20 30L8.500 37L12 24.500L2 16L15 15Z"/></g>
+<g id="f2"><circle cx="20" cy="20" r="8"/><path d="M20 2V8M20 32V38M2 20H8M32 20H38M7.300 7.300L11.500 11.500M28.500 28.500L32.700 32.700M7.300 32.700L11.500 28.500M28.500 11.500L32.700 7.300" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/></g>
+<g id="f3"><path d="M20 36C6 26 3 19 4 13C5 5 16 3 20 11C24 3 35 5 36 13C37 19 34 26 20 36Z"/></g>
+<g id="f4"><path d="M20 3C28 3 34 16 34 24A14 13 0 0 1 6 24C6 16 12 3 20 3Z"/></g>
+<g id="f5"><path d="M23 2L7 23H18L15 38L33 15H21Z"/></g>
+<g id="f6"><path fill-rule="evenodd" d="M13 4A10 10 0 1 0 18 22.500L29 33.500V37H36V30.500L22.500 17A10 10 0 0 0 13 4ZM12 10A3.500 3.500 0 1 1 12 17A3.500 3.500 0 1 1 12 10Z"/></g>
+<g id="f7"><path d="M20 2A3 3 0 0 1 23 5C30 7 31 14 31 20C31 25 33 27 35 29V31H5V29C7 27 9 25 9 20C9 14 10 7 17 5A3 3 0 0 1 20 2ZM15 33H25A5 5 0 0 1 15 33Z"/></g>
+<g id="f8"><path d="M9 29C2 14 16 4 36 4C37 25 26 35 13 32L6 38L3 35Z"/></g>
+<g id="f9"><path d="M20 2C28 13 33 19 33 26A13 12 0 0 1 7 26C7 19 12 13 20 2Z"/></g>
+<g id="f10"><path fill-rule="evenodd" d="M2 20C8 9 21 8 28 17L38 9V31L28 23C21 32 8 31 2 20ZM10 16A2 2 0 1 1 10 20A2 2 0 1 1 10 16Z"/></g>
+<g id="f11"><path fill-rule="evenodd" d="M20 3A7 7 0 0 1 27 11A7 7 0 0 1 34 23A7 7 0 0 1 26 35A7 7 0 0 1 14 35A7 7 0 0 1 6 23A7 7 0 0 1 13 11A7 7 0 0 1 20 3ZM20 16A5 5 0 1 1 20 26A5 5 0 1 1 20 16Z"/></g>
+<path id="plu" d="M0 0Q8 -12 20 -10Q14 2 0 0L-5 3" fill="#fff" stroke="#fff"/>
+</defs></svg>
+<style>
+header{background:var(--night);text-align:center;padding-top:20px;overflow:hidden;position:relative;--u:calc(clamp(390px,100vw,640px)/400)}
+/* El cielo cuenta la partida: la luna se mete en los últimos diez segundos, amanece al acabarse el tiempo,
+   sale el sol si gana el grupo y sube la luna llena si gana el coyote. */
+.alba{position:absolute;inset:0;opacity:0;background:linear-gradient(#4a1766,#c2185b 58%,#ff8a3d);transition:opacity 1.3s}
+header .txt{position:relative}
+.est{opacity:.7;transition:opacity 1s}.cuarto{transition:transform .9s ease-out}
+.sol,.llena{transform:translateY(125px);transition:transform 1.3s cubic-bezier(.2,.75,.3,1.06)}
+[data-sky=prisa] .cuarto{transform:translateY(108px);transition:transform 10s linear}[data-sky=prisa] .alba{opacity:.45;transition:opacity 10s linear}
+[data-sky=alba] .alba,[data-sky=dia] .alba{opacity:1}[data-sky=alba] .est,[data-sky=dia] .est{opacity:0}
+[data-sky=alba] .cuarto,[data-sky=dia] .cuarto,[data-sky=luna] .cuarto{transform:translateY(125px)}
+[data-sky=alba] .sol{transform:translateY(24px)}
+[data-sky=dia] .sol{transform:none;animation:sale-astro 1.25s cubic-bezier(.2,.7,.3,1.12) both}[data-sky=dia] .alba{animation:ver 1.2s both}
+[data-sky=luna] .llena{transform:none;animation:sale-astro 1.5s .1s cubic-bezier(.2,.7,.3,1) both}[data-sky=luna] .est{opacity:1}
+@keyframes sale-astro{from{transform:translateY(125px)}}@keyframes ver{from{opacity:0}}
+.rayos{position:absolute;left:50%;bottom:calc(var(--u)*85);width:calc(var(--u)*430);height:calc(var(--u)*430);margin:0 0 calc(var(--u)*-215) calc(var(--u)*-215);border-radius:50%;background:repeating-conic-gradient(#ffd23f 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(#000 22%,transparent 70%);mask:radial-gradient(#000 22%,transparent 70%);opacity:0}
+[data-sky=dia] .rayos{opacity:.42;animation:ver .5s 1.2s both,gira 60s linear infinite}
+@keyframes gira{to{transform:rotate(1turn)}}
+.pal{display:inline-block;white-space:nowrap}.tit .pal>span{display:inline-block;animation:letra .5s calc(var(--i)*36ms + 80ms) cubic-bezier(.3,.2,.3,1) both}
+@keyframes letra{0%{opacity:0;transform:translateY(-.95em) rotate(-10deg)}52%{opacity:1;transform:translateY(.06em) scale(1.1,.84)}76%{transform:translateY(-.05em) scale(.96,1.06)}100%{opacity:1;transform:none}}
+/* una de las letras también es impostora */
+.imp{position:relative;isolation:isolate}.imp::before,.imp::after{content:"";position:absolute;z-index:-1;top:-.04em;width:.27em;height:.42em;background:#c4793f;clip-path:polygon(50% 0,100% 100%,0 100%);transform-origin:50% 100%;animation:oreja .42s 1.15s both}
+.imp::before{left:0;--g:-20deg}.imp::after{right:0;--g:20deg}
+@keyframes oreja{0%{transform:translateY(.3em) rotate(var(--g)) scaleY(.2)}60%{transform:translateY(-.03em) rotate(var(--g)) scaleY(1.2)}100%{transform:rotate(var(--g))}}
+header h1{font-size:clamp(40px,11vw,52px)}
+header p{padding:2px 16px 0}
+.spot{position:relative;overflow:hidden}
+.spot>svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+.g3{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;pointer-events:none;z-index:1}.spot>.flat{z-index:1}
+.on3d>.flat{display:none}
+#scene{height:clamp(166px,43vw,270px)}#scene>svg{width:max(100%,390px);max-width:640px;overflow:visible}
+.fea{display:none}
+.win .hens,.win .mask,.lose .mask,.win .txt,.lose .txt{display:none}.win .fea{display:inline}
+</style>
+<header id="top" data-sky="noche">
+<i class="alba"></i><i class="rayos"></i>
+<div class="txt"><h1 class="tit" aria-label="El impostor"><span aria-hidden="true" class="pal"><span style="--i:0">E</span><span style="--i:1">l</span></span> <span aria-hidden="true" class="pal"><span style="--i:3">i</span><span style="--i:4">m</span><span style="--i:5">p</span><span style="--i:6">o</span><span style="--i:7">s</span><span style="--i:8">t</span><span class="imp" style="--i:9">o</span><span style="--i:10">r</span></span></h1><p>Todos saben la palabra, menos uno.</p></div>
+<div class="spot" id="scene" data-s="coop" data-k="" role="img" aria-label="Gallinas en un palo y un coyote disfrazado de gallina entre ellas">
+<svg viewBox="0 0 400 151" aria-hidden="true"><g class="est" fill="#fff"><circle cx="40" cy="24" r="1.500"/><circle cx="96" cy="10" r="2"/><circle cx="150" cy="30" r="1.500"/><circle cx="262" cy="14" r="1.500"/><circle cx="380" cy="70" r="2"/></g>
+<path class="cuarto" d="M331.570 8.060A22 22 0 1 0 349.460 40.260A18.500 18.500 0 1 1 331.570 8.060Z" fill="#ffd23f"/>
+<circle class="sol" cx="200" cy="66" r="47" fill="#ffd23f"/>
+<g class="llena"><circle cx="200" cy="62" r="50" fill="#fff1c9"/><g fill="#f0dca0"><circle cx="172" cy="38" r="8"/><circle cx="230" cy="44" r="6"/><circle cx="238" cy="70" r="9"/><circle cx="164" cy="74" r="6"/></g></g>
+<path d="M-2000 171V120H0Q70 84 150 112T400 96H2400V171Z" class="loma"/></svg>
+<svg class="flat" viewBox="0 0 400 151" aria-hidden="true">
+<g class="hens"><use href="#hen" x="52" y="122" color="#fff"/><use href="#hen" x="126" y="122" color="#ffb9d5"/><use href="#hen" x="282" y="122" color="#ffd98a"/><use href="#hen" x="354" y="122" color="#fff"/></g>
+<g class="fea"><use href="#plu" x="60" y="70"/><use href="#plu" transform="translate(110 118) rotate(40)"/><use href="#plu" transform="translate(140 60) rotate(-30)"/><use href="#plu" transform="translate(280 96) rotate(20)"/><use href="#plu" transform="translate(300 128) rotate(-15)"/><use href="#plu" transform="translate(356 112) rotate(60)"/><use href="#plu" transform="translate(70 132) rotate(-10)"/></g>
+<g transform="translate(206 122)"><use href="#coy"/><use href="#mask" class="mask"/></g>
+<rect x="-2000" y="138" width="4400" height="13" fill="#8c4f2b"/><rect x="-2000" y="147" width="4400" height="4" fill="#5c2f1a"/></svg></div>
+</header>
+<style>
+main{max-width:980px;margin:auto;padding:14px 16px 32px;overflow-wrap:anywhere;overflow-x:clip}
+.cols{display:grid;gap:16px;align-items:start}
+@media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.box{background:var(--card);color:var(--ink);border-radius:20px;padding:18px}
+.box h2{font-size:25px;margin-bottom:10px}.box h3{font-size:19px;margin:20px 0 8px}
+.pl{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.bird{flex:none;width:36px;height:44px}
+.pl input{width:100%;background:var(--soft);border:0;border-radius:12px;padding:10px 12px;font-size:17px}
+.pl button{flex:0 0 44px;background:none;font-size:24px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);padding:8px 14px}
+.chip[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
+.gh h3{margin:0}.gh button{background:none;text-decoration:underline;padding:0 4px;font-size:15px}
+.note{font-size:15px;margin-top:8px}
+.big{display:block;width:100%;background:var(--sun);color:var(--dark);font-size:22px;padding:15px 12px;border-radius:16px;margin-top:12px;overflow-wrap:anywhere}
+.big:not(:disabled){box-shadow:0 5px 0 #b98f00}.big:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #b98f00}
+.big:disabled{background:color-mix(in srgb,var(--sun) 35%,var(--bg));color:#fff}
+.alt{display:block;width:100%;background:none;border:2px solid currentColor;padding:9px;margin-top:10px;font-weight:800}
+.alt:disabled{opacity:.5}
+.bar{position:sticky;bottom:0;z-index:2;padding:22px 0 12px;background:linear-gradient(transparent,var(--bg) 40%)}
+.bar .big{margin:0}
+.bar .note{text-align:center}
+details{margin-top:14px;background:var(--night);border-radius:20px;padding:6px 18px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800}
+details p,details li{padding-bottom:10px;max-width:65ch}details ul{margin:0;padding-left:20px}
+.game{max-width:500px;margin:auto;text-align:center}
+.in>*{animation:in .34s cubic-bezier(.2,.8,.3,1.25) both}.in>:nth-child(2){animation-delay:.04s}.in>:nth-child(3){animation-delay:.08s}.in>:nth-child(4){animation-delay:.12s}.in>:nth-child(n+5){animation-delay:.16s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.w{display:inline-block;animation:letra .5s calc(var(--i)*90ms + var(--en,0s)) cubic-bezier(.3,.2,.3,1) both}
+/* telón: tapa la palabra anterior y anuncia a quién le toca, en su color */
+#telon{position:fixed;left:-8vw;right:-8vw;top:-12vh;bottom:-12vh;z-index:9;border-radius:50%/11vh;background:light-dark(var(--c),color-mix(in srgb,var(--c) 82%,#3a1050));color:var(--dark);display:grid;place-content:center;justify-items:center;text-align:center;will-change:transform}
+#telon .bird{width:112px;height:136px}#telon b{font:400 clamp(38px,12vw,58px)/1.05 "Lilita One",Nunito,sans-serif;max-width:88vw;overflow-wrap:anywhere}#telon span{font-weight:800;font-size:19px}
+#telon div{animation:entra-t .42s .08s cubic-bezier(.2,.8,.3,1.3) both}@keyframes entra-t{from{opacity:0;transform:translateY(38px) scale(.8)}}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}#fx i{position:absolute;display:block}
+.foco{inset:0;background:radial-gradient(circle at 50% min(26vh,190px),transparent 120px,#210831e0 min(74vw,330px));animation:foco 1.25s both}
+@keyframes foco{0%{opacity:0}22%,97%{opacity:1}100%{opacity:0}}
+.flash{inset:0;background:var(--sun);opacity:0;animation:flash .42s 1.24s ease-out}@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.pap{top:-4vh;left:var(--x);width:11px;height:17px;border-radius:9px 2px;opacity:0;animation:pap var(--d) var(--t) linear both}
+@keyframes pap{0%{opacity:1;transform:translate(0,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(var(--l),108vh) rotate(var(--g))}}
+.game h2{font-size:clamp(32px,9.500vw,46px);margin:2px 0 8px}
+.who{display:flex;align-items:center;justify-content:center;gap:8px}
+.who .bird{width:52px;height:64px}
+#card{height:clamp(170px,33vh,300px);background:var(--night);border-radius:22px 22px 0 0;margin-top:8px}
+#card>svg{height:92%}
+#inside{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 14px 22px;opacity:0;overflow-wrap:anywhere}
+.open>.flat{opacity:0}
+.lit #inside{opacity:1}.lit #word{animation:brota .26s cubic-bezier(.2,.8,.3,1.4) both}.lit #cat{animation:brota .26s .05s both}@keyframes brota{from{opacity:0;transform:translateY(22px) scale(.6)}}
+#word{font-size:clamp(27px,8.500vw,42px);text-wrap:balance;text-shadow:0 2px 0 #210831,0 0 16px #210831}#cat{text-shadow:0 1px 0 #210831,0 0 10px #210831}
+#hold,.pad{display:block;width:100%;min-height:96px;background:light-dark(#5c2478,#451463);border-radius:0 0 22px 22px;font-weight:800;font-size:19px;line-height:1.25;padding:10px 14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold *{pointer-events:none}#hold .ojo{color:var(--sun);font-weight:800}#hold b,.pad b{display:block}#hold span,.pad span{font-size:15px;font-weight:600}
+.reading>.big,.reading>.alt,.reading>.mini,.reading>.warn{visibility:hidden}
+#hold{transition:transform .12s}#hold.on{background:light-dark(#7a34a0,#5e2086);transform:scale(.985)}
+.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:10px}
+.mini button{background:none;text-decoration:underline;text-underline-offset:3px;font-size:15px;padding:0 4px}
+#time{position:relative;overflow:hidden;background:var(--night);border-radius:22px;padding:16px 16px 18px;margin-top:12px;min-height:186px;display:grid;align-content:center;gap:10px}
+#time video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:.01;pointer-events:none}
+#clock{will-change:transform;font-size:clamp(80px,27vw,124px);line-height:1;font-variant-numeric:tabular-nums;color:var(--sun)}
+#clock.hot{color:#ff8fa3}#clock.fin{font-size:clamp(54px,18.500vw,86px);animation:cayo .5s both}@keyframes cayo{0%{opacity:0;transform:scale(2.1) rotate(-5deg)}45%{opacity:1;transform:scale(.9) rotate(1deg)}70%{transform:scale(1.05)}100%{transform:none}}
+#fill{height:10px;border-radius:9px;background:#ffffff2e;overflow:hidden}#fill i{display:block;height:100%;background:var(--sun);border-radius:9px}
+#riel{position:relative;padding:9px 0}#rueda{position:absolute;top:0;width:28px;height:28px;margin-left:-14px;overflow:visible;transition:left .2s linear,transform .2s linear}
+.reloj{display:inline-block;background:var(--night);color:var(--sun);border-radius:99px;padding:5px 16px;margin:2px 0 8px;font-weight:800;font-variant-numeric:tabular-nums}.reloj.fin{background:var(--sun);color:var(--dark)}
+#mini{display:inline-block;font-variant-numeric:tabular-nums;color:var(--sun)}#mini.hot{color:#ff8fa3}#sigue p+p{margin-top:8px}.row+.steps{margin-top:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos .alt{margin:0;background:var(--bg);padding:7px 5px;font-size:clamp(14.5px,4.450vw,17px);line-height:1.25}.dos small{display:block;font:600 14px/1.25 Nunito,system-ui,sans-serif}.dos .big:has(small){padding:9px 6px 8px}
+.rey{overflow:visible;z-index:0}.rey~:not(.bar){position:relative;z-index:1}.reyes{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:6px}.reyes .bird{width:74px;height:90px;animation:brinca .6s .15s 2}.reyes .bird:nth-child(even){animation-delay:.3s}.men b+p{margin-top:12px}.men b{font-size:clamp(21px,6.200vw,28px)}.dos .big{font-size:clamp(18px,5.800vw,22px);padding:15px 6px}
+.turns{margin-top:12px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px;text-align:left}
+.names button{display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);padding:4px 10px 4px 6px;font-weight:800;overflow-wrap:anywhere;text-align:left}
+.names button{transition:opacity .25s,transform .25s}.names button[aria-pressed=true]{background:var(--sun);color:var(--dark)}
+.names button[aria-pressed=true] .bird{animation:brinca .4s}@keyframes brinca{0%,100%{transform:none}18%{transform:scale(1.12,.82)}48%{transform:translateY(-11px) scale(.94,1.1)}78%{transform:scale(1.1,.88)}}
+.votando .names button{opacity:.28}.votando .names button[aria-pressed=true]{opacity:1;transform:scale(1.07);transition:transform 2.2s cubic-bezier(.3,0,.8,1),opacity .2s;z-index:1}
+ol{list-style:none;margin:0;padding:0;text-align:left}
+ol li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--soft)}
+ol li:first-child{border:0}
+ol span{flex:1;overflow-wrap:anywhere}
+ol em{font-style:normal;background:var(--on);color:var(--onink);border-radius:9px;padding:1px 9px}
+ol b{font-size:20px;min-width:1.500em;text-align:right}
+.res{margin-top:12px;text-align:left}.game .res h2{font-size:24px}
+.res .bird{width:32px;height:40px}
+.face{height:clamp(190px,40vh,340px)}.face>svg,.hop>svg{height:92%}.hop{height:clamp(130px,25vh,230px)}
+.late>:not(.spot){animation:in .34s 2.1s cubic-bezier(.2,.8,.3,1.2) both}.late>h2:not(.spot){animation:none;--en:1.27s}.late>p:not(.spot){animation-delay:1.8s}
+.face{overflow:visible;z-index:0}.late>:not(.spot){position:relative;z-index:1}.face::before,.rey::before{content:"";position:absolute;--w:min(520px,100vw);left:50%;top:54%;width:var(--w);height:var(--w);margin:calc(var(--w)/-2);border-radius:50%;background:repeating-conic-gradient(#ffd23f 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(#000 16%,transparent 48%);mask:radial-gradient(#000 16%,transparent 48%);opacity:0}
+.rey::before{top:58%;--w:min(420px,100vw);opacity:.45;animation:rayo .5s .55s cubic-bezier(.2,.9,.3,1.2) both,gira 70s linear infinite}
+.face.hit::before{opacity:.5;animation:rayo .5s 1.25s cubic-bezier(.2,.9,.3,1.2) both,gira 70s linear infinite}@keyframes rayo{from{opacity:0}}
+.game:not(.late) .face.hit::before{animation-delay:0s}
+.votos{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;vertical-align:middle}.votos svg{width:27px;height:27px;overflow:visible;fill:#fff}.votos .roto{opacity:.42}.votos .roto .tapa{display:none}
+.rompe .tapa{transform-origin:32px 22px;animation:bota .62s var(--en,.2s) cubic-bezier(.3,.6,.5,1) both}.rompe .base{animation:apaga .4s calc(var(--en,.2s) + .35s) both}
+@keyframes bota{0%{transform:none;opacity:1}30%{transform:translate(5px,-13px) rotate(38deg)}100%{transform:translate(17px,18px) rotate(150deg);opacity:0}}@keyframes apaga{to{opacity:.42}}
+.game .grande{display:flex;margin:4px 0 8px}.grande svg{width:44px;height:44px}
+.seal{display:grid;grid-template-columns:116px minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left}.seal .spot{height:124px}.seal .spot>svg{height:96%}.seal h2{margin:0 0 4px}.seal p{font-size:16px}
+.seal .bad{background:var(--sun);color:var(--dark);border-radius:12px;padding:7px 10px;font-weight:800}
+.sec{background:var(--night);border-radius:22px;padding:16px;margin-top:10px}
+.sec b{display:block;font:400 clamp(27px,8.500vw,40px)/1.1 "Lilita One",Nunito,sans-serif;overflow-wrap:anywhere}
+.lock{background:var(--card);color:var(--ink);border-radius:22px;padding:12px;margin-top:10px}
+.lock>b{display:block;font:400 21px/1.15 "Lilita One",Nunito,sans-serif;margin:4px 0 2px}
+.lock p{font-size:15px}
+.warn{background:var(--sun);color:var(--dark);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-weight:800}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.figs button{background:var(--soft);padding:7px 2px 4px;font-size:14px;line-height:1.2}
+.figs svg{display:block;width:32px;height:32px;margin:0 auto 2px;fill:currentColor}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.add{display:flex;gap:8px;margin-top:10px}.add input,.say{flex:1;width:100%;background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:10px 12px;font-size:17px}
+.add button{background:var(--on);color:var(--onink);padding:0 14px;font-weight:800}
+.say{margin-top:12px;text-align:center;font-size:20px;min-height:54px}
+.log{margin-top:10px;font-size:15px}.warn.log{background:var(--night);color:var(--sun)}
+.steps{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:5px;max-width:320px}
+.steps b{flex:1;text-align:center;font:400 21px/1.1 "Lilita One",Nunito,sans-serif}
+.steps button{flex:0 0 52px;height:48px;background:var(--on);color:var(--onink);font-size:26px;font-weight:800;line-height:1}
+.steps button:disabled{opacity:.3}
+.press{font-size:20px;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.press>*{position:relative;pointer-events:none;display:block}.press small{font:600 15px/1.3 Nunito,system-ui,sans-serif;margin-top:3px}.press::before{content:"";position:absolute;inset:0;background:#ff8a3d;transform:scaleX(0);transform-origin:left}
+.press.on::before{transform:none;transition:transform 2.2s linear}.press{transition:transform .2s}.press.on{transform:scale(1.03);transition:transform 2.2s cubic-bezier(.4,0,.9,1)}
+.more{margin-top:12px;text-align:left}.more .row{margin-bottom:12px}.more .row button{background:#ffffff24;padding:8px 14px;font-weight:800}
+.play .txt{display:none}
+#three{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tres{inset:0;display:grid!important;place-content:center;background:#210831c7;font-style:normal}.tres b{font:400 min(62vw,300px)/1 "Lilita One",Nunito,sans-serif;color:var(--sun);animation:tres .85s cubic-bezier(.2,.8,.3,1) both}.tres.ya b{font-size:min(19vw,104px);animation:cayo .5s both}
+@keyframes tres{0%{opacity:0;transform:scale(2)}24%{opacity:1;transform:scale(.9)}38%,78%{opacity:1;transform:none}100%{opacity:0;transform:scale(.7)}}
+.loma{fill:color-mix(in srgb,var(--bg) 45%,var(--night))}
+/* Navegadores viejos: sin estas funciones los colores se ponen a mano, para que nadie vea la página sin color. */
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#d3145f;--night:#3a1050;--card:#fff;--ink:#3a0f33;--soft:#fbe3ee;--on:#3a0f33;--onink:#ffd23f}
+#telon{background:var(--c)}#hold,.pad{background:#5c2478}#hold.on{background:#7a34a0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#6d0a3c;--night:#210831;--card:#34102f;--ink:#ffeaf4;--soft:#4d1c45;--on:#ffd23f;--onink:#3a0f33}}
+:root[data-theme=dark]{--bg:#6d0a3c;--night:#210831;--card:#34102f;--ink:#ffeaf4;--soft:#4d1c45;--on:#ffd23f;--onink:#3a0f33}}
+@supports not (color:color-mix(in srgb,red,blue)){.loma{fill:#7a1257}.big:disabled{background:#e2562f}}
+@supports not (overflow:clip){html{overflow-x:hidden}}
+
+#instalar{max-width:948px;margin:14px auto 0;width:calc(100% - 32px);background:var(--night);border-radius:18px;padding:10px 8px 10px 12px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3}#instalar img{border-radius:12px;flex:none}#instalar p{flex:1}
+#ins{background:var(--sun);color:var(--dark);font-weight:800;padding:8px 14px;flex:none}#ins-no{background:none;font-size:24px;flex:0 0 44px}
+
+details a{color:var(--sun);font-weight:800}
+.apoyo{background:var(--night);border-radius:20px;padding:16px 18px;margin-top:14px;text-align:left}.apoyo .cab{display:flex;align-items:center;gap:12px;margin-bottom:8px}.apoyo svg{width:58px;height:51px;flex:none}.apoyo h2,.game .apoyo h2{font-size:24px;margin:0;text-align:left}.apoyo p{margin:0;max-width:60ch}.apoyo p+p{margin-top:8px}.apoyo a{color:var(--sun);font-weight:800;overflow-wrap:anywhere}
+.apoyo .dona{background:none;border-radius:0;padding:0;margin-top:14px}.dona summary{list-style:none;justify-content:center;border:2px solid var(--sun);color:var(--sun);border-radius:14px;padding:11px;font-weight:800;cursor:pointer}.dona summary::-webkit-details-marker{display:none}.dona summary::marker{content:''}
+.dona .dato{background:#ffffff14;border-radius:14px;padding:12px 14px;margin-top:10px}.dona .dato h3{font-size:18px;margin:0 0 4px}.dona .dato p{padding:0;margin:0}.dona .num{font-size:clamp(17px,5.2vw,20px);font-weight:800;margin:6px 0!important;-webkit-user-select:all;user-select:all;font-variant-numeric:tabular-nums}.dona .dato button{background:var(--sun);color:var(--dark);font-weight:800;width:100%;padding:10px;border-radius:12px;margin:2px 0 8px}
+.apoyo .chico{font-size:14px;margin-top:10px}
+</style>
+<aside id="instalar" hidden><img src="iconos/icono-192.png" alt="" width="52" height="52"><p></p><button id="ins" hidden>Instalar</button><button id="ins-no" aria-label="Cerrar">×</button></aside>
+<main id="app"></main>
+<div id="telon" hidden></div><div id="fx" aria-hidden="true"></div>
+<script>
+/* ---------- 3D: gallinero, huevo y veredicto (three.js r159) ----------
+   Solo adorna: si no carga o el celular no puede, se quedan los dibujos planos.
+   Nunca sabe quién es el impostor hasta que el juego lo descubre. */
+window.G3=(()=>{
+const COL=['#ffffff','#ffb9d5','#ffd98a','#c9b6ff','#ffab7d','#8fdccb','#a4cfff','#f2849f','#dfc096','#d3de6e'];
+const G={on:false,av:{},eggOpen:0,ready:null};
+let T,R,scene,cam,clay,gloss,S={},cur=null,spot=null,t0=0,prev=0,raf=0,ent=0,pr=1,fast=0,slow=0,frames=0,size='';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ----- curvas: pocas keys, [tiempo, valor, entrada] ----- */
+const EZ={o:x=>1-(1-x)**3,i:x=>x*x*x,io:x=>x<.5?4*x*x*x:1-(2-2*x)**3/2,b:x=>1+2.9*(x-1)**3+1.9*(x-1)**2,l:x=>x};
+const key=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i];return a[1]+(b[1]-a[1])*EZ[b[2]||'io']((t-a[0])/(b[0]-a[0]))}return k[k.length-1][1]};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ring=(t,f,d)=>t<0?0:Math.exp(-d*t)*Math.cos(f*t);          /* péndulo que se apaga */
+const blink=(t,at)=>{let s=1;for(const a of at){const d=t-a;if(d>-.07&&d<.13)s=Math.min(s,d<0?clamp(-d/.07,.08):clamp(d/.13,.08))}return s};
+
+/* ----- piezas ----- */
+const soft=g=>{g.computeVertexNormals();const p=g.attributes.position,n=g.attributes.normal,m=new Map(),K=i=>Math.round(p.getX(i)*1e3)+','+Math.round(p.getY(i)*1e3)+','+Math.round(p.getZ(i)*1e3);
+ for(let i=0;i<p.count;i++){const k=K(i),a=m.get(k)||[0,0,0];a[0]+=n.getX(i);a[1]+=n.getY(i);a[2]+=n.getZ(i);m.set(k,a)}
+ for(let i=0;i<p.count;i++){const a=m.get(K(i)),l=Math.hypot(a[0],a[1],a[2])||1;n.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}return g};
+const bend=(g,f)=>{const p=g.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);f(v);p.setXYZ(i,v.x,v.y,v.z)}return soft(g)};
+const ball=(w=20,h=14)=>new T.SphereGeometry(1,w,h);
+const lathe=(pts,n=26)=>soft(new T.LatheGeometry(new T.SplineCurve(pts.map(p=>new T.Vector2(p[0],p[1]))).getPoints(pts.length*4).map(p=>new T.Vector2(Math.max(0,p.x),p.y)),n));
+const tone=(c,k)=>'#'+new T.Color(c).multiplyScalar(k).getHexString();
+/* Junta piezas rígidas en una sola malla con color por vértice: pocas llamadas de dibujo en un celular modesto. */
+const fuse=(parts,m=clay)=>{
+ const pos=[],nor=[],col=[],idx=[],M=new T.Matrix4(),N=new T.Matrix3(),v=new T.Vector3(),q=new T.Quaternion(),e=new T.Euler(),s=new T.Vector3(),c=new T.Color();let off=0;
+ for(const [g,hex,[x=0,y=0,z=0]=[],[rx=0,ry=0,rz=0]=[],sc=1] of parts){
+  const k=Array.isArray(sc)?sc:[sc,sc,sc];M.compose(new T.Vector3(x,y,z),q.setFromEuler(e.set(rx,ry,rz)),s.set(...k));N.getNormalMatrix(M);c.set(hex);
+  const p=g.attributes.position,n=g.attributes.normal;
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(M);pos.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(N).normalize();nor.push(v.x,v.y,v.z);col.push(c.r,c.g,c.b)}
+  if(g.index)for(const i of g.index.array)idx.push(i+off);else for(let i=0;i<p.count;i++)idx.push(i+off);off+=p.count}
+ const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute(pos,3));o.setAttribute('normal',new T.Float32BufferAttribute(nor,3));o.setAttribute('color',new T.Float32BufferAttribute(col,3));o.setIndex(idx);
+ const h=new T.Mesh(o,m);h.castShadow=h.receiveShadow=true;return h};
+const grp=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p?.add(g);return g};
+
+/* ----- gallina ----- */
+const hen=c=>{
+ const w=COL[c%10],d=tone(w,.8),red='#ff3350',org='#ffa21a';
+ const root=grp(),body=grp(root,0,.4,0),head=grp(body,0,.62,.36),eyes=grp(head,0,.79,.2),jaw=grp(head,0,.665,.27),wl=grp(body,.575,.68,.2),wr=grp(body,-.575,.68,.2);
+ const torso=bend(ball(30,22),v=>{const b=Math.max(0,-v.z),f=Math.max(0,v.z);v.x*=.61*(1-.45*b*b);v.y=v.y*.53+b**1.7*.5+f*.12+.5;v.z*=.76});
+ const plume=bend(ball(12,10),v=>{v.x*=.3*(1-.3*v.y);v.z*=.55});
+ body.add(fuse([[torso,w],[plume,d,[0,1.12,-.74],[-.75,0,0],[.36,.34,.3]],[plume,w,[.13,1.04,-.7],[-.85,.45,0],[.32,.3,.28]],[plume,w,[-.13,1.04,-.7],[-.85,-.45,0],[.32,.3,.28]]]));
+ const neck=lathe([[0,-.2],[.2,-.17],[.3,-.04],[.325,.16],[.275,.42],[.262,.56],[.3,.72],[.3,.85],[.235,.98],[.11,1.055],[0,1.07]]);
+ {const P=neck.attributes.position,N=neck.attributes.normal;for(let i=0;i<P.count;i++){const y=P.getY(i),k=clamp((.46-y)/.28);if(!k)continue;const a=[P.getX(i)/.372,(y+.12)/.281,(P.getZ(i)+.36)/.578],l=Math.hypot(...a)||1,n=[N.getX(i),N.getY(i),N.getZ(i)].map((v,q)=>v*(1-k)+a[q]/l*k),L=Math.hypot(...n)||1;N.setXYZ(i,n[0]/L,n[1]/L,n[2]/L)}}
+ const cone=soft(new T.ConeGeometry(.105,.27,14,3));
+ const hp=[[neck,w,[],[.1,0,0]],[ball(12,10),red,[0,1.1,.2],[],[.052,.1,.1]],[ball(12,10),red,[0,1.17,.06],[],[.056,.13,.115]],[ball(12,10),red,[0,1.1,-.09],[],[.052,.1,.1]],[cone,org,[0,.715,.42],[Math.PI/2-.06,0,0],[1,1,.62]],[ball(10,8),red,[.05,.555,.32],[],[.045,.1,.05]],[ball(10,8),red,[-.05,.555,.32],[],[.045,.1,.05]]];
+ if(c>9)hp.push([soft(new T.TorusGeometry(.285,.075,10,24)),'#7b2cff',[0,.36,.04],[Math.PI/2+.1,0,0]],[ball(10,8),'#5a16c9',[.12,.2,.33],[0,0,.3],[.07,.17,.05]]);
+ head.add(fuse(hp));
+ jaw.add(fuse([[cone,tone(org,.82),[0,-.01,.11],[Math.PI/2+.05,0,0],[.82,.8,.4]]]));
+ const ey=x=>[[ball(16,12),'#ffffff',[x*.19,0,.045],[],[.105,.12,.085]],[ball(12,10),'#1b0629',[x*.213,0,.104],[],[.056,.066,.045]],[ball(8,6),'#ffffff',[x*.213+.022,.03,.142],[],.018]];
+ eyes.add(fuse([...ey(1),...ey(-1)],gloss));
+ const wing=x=>bend(ball(18,12),v=>{const b=Math.max(0,-v.z),y=v.y;v.x=v.x*.085*(1-.5*b)+x*(.03-y*y*.07-b*b*.13+Math.max(0,-y)*-.05);v.y=y*.27*(1-.5*b*b)-.14+b*.08;v.z=v.z*.42-.24});
+ wl.add(fuse([[wing(1),d]]));wr.add(fuse([[wing(-1),d]]));
+ const leg=new T.CylinderGeometry(.034,.034,.46,8),toe=soft(new T.CapsuleGeometry(.032,.14,3,8)),L=[];
+ for(const x of[.17,-.17]){L.push([leg,org,[x,.23,.03]]);for(const a of[-.55,0,.55])L.push([toe,org,[x+Math.sin(a)*.09,.035,.03+Math.cos(a)*.1],[Math.PI/2,0,-a]])}
+ const legs=fuse(L);root.add(legs);
+ return{root,body,head,eyes,jaw,wl,wr,legs}};
+
+/* ----- coyote y su disfraz ----- */
+const coyote=()=>{
+ const br='#c4793f',dk='#7d4423',cr='#ffe6cb',bk='#24081f';
+ const root=grp(),body=grp(root),tail=grp(body,.3,.22,-.3),head=grp(body,0,1.36,.1),earL=grp(head,.25,.36,-.04),earR=grp(head,-.25,.36,-.04),eyes=grp(head,0,.1,.33),pup=grp(eyes),lids=grp(eyes),brow=grp(head,0,.27,.37),mask=grp(head,0,-.03,.34),comb=grp(head,0,.42,.02);
+ const torso=lathe([[0,.0],[.34,.02],[.52,.16],[.54,.4],[.44,.74],[.33,1.04],[.27,1.24],[.2,1.36],[0,1.4]]);
+ const leg=soft(new T.CapsuleGeometry(.095,.62,4,12)),paw=ball(14,10);
+ body.add(fuse([[torso,br],[ball(18,14),cr,[0,.72,.22],[-.2,0,0],[.27,.46,.24]],[ball(16,12),br,[.42,.26,.1],[0,0,-.12],[.22,.29,.36]],[ball(16,12),br,[-.42,.26,.1],[0,0,.12],[.22,.29,.36]],
+  [leg,br,[.17,.42,.42],[-.1,0,.04]],[leg,br,[-.17,.42,.42],[-.1,0,-.04]],[paw,cr,[.17,.07,.5],[],[.12,.075,.16]],[paw,cr,[-.17,.07,.5],[],[.12,.075,.16]],[paw,cr,[.44,.06,.4],[],[.13,.07,.17]],[paw,cr,[-.44,.06,.4],[],[.13,.07,.17]]]));
+ const bush=bend(ball(18,16),v=>{const u=(v.y+1)/2;const r=.2*Math.sin(Math.PI*Math.min(1,u*.92+.06))**.8;const n=Math.hypot(v.x,v.z)||1;v.x=v.x/n*r*Math.sqrt(1-v.y*v.y>0?1:0)+u*u*.42;v.z=v.z/n*r-u*.1;v.y=u*1.02});
+ tail.add(fuse([[bush,br],[bend(ball(14,10),v=>{v.x*=.135;v.z*=.135;v.y*=.2}),cr,[.38,.93,-.1],[0,0,-.55]]]));
+ const skull=bend(ball(26,18),v=>{v.x*=.45*(1-.1*Math.max(0,v.y));v.y*=.39;v.z*=.4});
+ const tuft=soft(new T.ConeGeometry(.15,.4,10,2));
+ head.add(fuse([[skull,br],[ball(20,14),cr,[0,-.15,.33],[],[.24,.175,.3]],[ball(16,12),br,[0,-.02,.36],[.12,0,0],[.135,.1,.27]],[tuft,cr,[.38,-.14,.06],[0,0,-1.95],[1,1,.6]],[tuft,cr,[-.38,-.14,.06],[0,0,1.95],[1,1,.6]],
+  [soft(new T.TorusGeometry(.13,.013,6,16,2.3)),bk,[0,-.12,.575],[-.35,0,Math.PI+.42]]]));
+ const nose=fuse([[ball(14,10),bk,[0,-.03,.645],[],[.075,.058,.05]]],gloss);head.add(nose);
+ const ear=soft(new T.ConeGeometry(.155,.52,14,3));
+ for(const [e,x] of[[earL,1],[earR,-1]])e.add(fuse([[ear,br,[x*.03,.2,0],[0,0,-x*.16],[1,1,.55]],[ear,dk,[x*.032,.17,.045],[0,0,-x*.16],[.62,.74,.4]]]));
+ const wh=x=>[ball(16,12),'#ffffff',[x*.165,0,0],[],[.105,.1,.075]],pu=x=>[[ball(12,10),bk,[x*.165,0,.056],[],[.05,.055,.032]],[ball(8,6),'#ffffff',[x*.165+.02,.022,.082],[],.014]];
+ eyes.add(fuse([wh(1),wh(-1)],gloss));pup.add(fuse([...pu(1),...pu(-1)],gloss));
+ const lid=soft(new T.SphereGeometry(1,16,8,0,Math.PI*2,0,Math.PI/2));
+ lids.add(fuse([[lid,tone(br,.84),[.165,0,0],[0,0,-.1],[.115,.112,.1]],[lid,tone(br,.84),[-.165,0,0],[0,0,.1],[.115,.112,.1]]]));
+ const bw=soft(new T.CapsuleGeometry(.024,.13,3,8));brow.add(fuse([[bw,dk,[.17,0,0],[0,0,1.3]],[bw,dk,[-.17,0,0],[0,0,-1.3]]]));
+ const boca=fuse([[ball(12,10),'#5c0f2c',[0,0,0],[],[.075,.1,.06]]]);boca.position.set(0,-.2,.56);boca.visible=false;head.add(boca);
+ /* disfraz: pico de papel con hilo y cresta de guante */
+ const pap=new T.ConeGeometry(.44,1,4,1);pap.rotateY(Math.PI/4);const flat=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,flatShading:true});
+ mask.add(fuse([[pap,'#ffb52b',[0,-.17,.3],[Math.PI/2+.2,0,0],[.8,1,.5]],[pap,'#e8901a',[0,-.3,.2],[Math.PI/2+.52,0,0],[.62,.72,.4]],[ball(8,6),'#7a4300',[.1,.0,.27],[],[.022,.014,.04]],[ball(8,6),'#7a4300',[-.1,.0,.27],[],[.022,.014,.04]]],flat));
+ const band=fuse([[soft(new T.TorusGeometry(.445,.012,6,40)),'#fff7ea',[0,.0,-.0],[Math.PI/2-.12,0,0],[1,.92,1]]]);head.add(band);
+ const fin=soft(new T.CapsuleGeometry(.062,.15,4,12));comb.add(fuse([[fin,'#ff3350',[.115,.07,0],[0,0,-.42]],[fin,'#ff3350',[0,.12,0],[],[1.05,1.15,1.05]],[fin,'#ff3350',[-.115,.07,0],[0,0,.42]],[ball(14,10),'#ff3350',[0,-.02,0],[],[.17,.09,.11]]]));
+ return{root,body,tail,head,earL,earR,eyes,pup,lids,brow,mask,comb,band,nose,boca}};
+const abre=(y,k)=>{y.boca.visible=k>.03;y.boca.scale.set(1,Math.max(.05,k),1)};
+
+/* ----- huevo que se parte: dos cascarones que embonan exacto ----- */
+const TH=72,egr=a=>.79*Math.sin(a)*(1-.17*Math.cos(a)),egd=a=>.79*(Math.cos(a)*(1-.17*Math.cos(a))+.17*Math.sin(a)**2);
+const zig=u=>{const n=9,x=((u/(2*Math.PI))%1+1)%1*n,i=Math.floor(x),f=x-i,h=[.9,1.15,.75,1.05,.85,1.2,.7,1,.95][i%9];return(f<.5?f*4-1:3-f*4)*h};
+const edge=u=>1.2+.125*zig(u);
+const shell=(top,k,side,m,V=16,to=edge)=>{
+ const P=[],N=[],U=[],I=[];
+ for(let j=0;j<=V;j++)for(let i=0;i<=TH;i++){const u=i/TH*2*Math.PI,b=to(u),a=top?b*j/V:b+(Math.PI-b)*j/V,r=egr(a),n=[Math.sin(a),egd(a)],l=Math.hypot(...n)||1;
+  P.push(Math.sin(u)*r*k,Math.cos(a)*k,Math.cos(u)*r*k);N.push(Math.sin(u)*n[0]/l*side,n[1]/l*side,Math.cos(u)*n[0]/l*side);U.push(i/TH,1-a/Math.PI)}
+ for(let j=0;j<V;j++)for(let i=0;i<TH;i++){const a=j*(TH+1)+i,b=a+TH+1;side>0?I.push(a,b,a+1,b,b+1,a+1):I.push(a,a+1,b,b,a+1,b+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);const h=new T.Mesh(g,m);h.castShadow=side>0;h.receiveShadow=true;return h};
+const strip=(f,m)=>{const P=[],I=[];for(let i=0;i<=TH*2;i++){const u=i/(TH*2)*2*Math.PI;P.push(...f(u,0),...f(u,1));if(i){const a=i*2;I.push(a-2,a-1,a,a-1,a+1,a)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return new T.Mesh(g,m)};
+const at=(u,a,k)=>{const r=egr(a)*k;return[Math.sin(u)*r,Math.cos(a)*k,Math.cos(u)*r]};
+const eggTex=c=>{const w=document.createElement('canvas');w.width=512;w.height=256;const x=w.getContext('2d'),b=COL[c%10];x.fillStyle=b;x.fillRect(0,0,512,256);let s=7+c*13;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ x.fillStyle=c%10?'#ffffff':'#ffb9d5';x.globalAlpha=.55;if(c>9)for(let i=0;i<7;i++){x.fillRect(0,40+i*30,512,9)}else{const put=[];for(let i=0;i<900&&put.length<34;i++){const y=34+r()*184,q=put.length<12?11+r()*5:4.5+r()*4,X=r()*512,z=Math.sin(y/256*Math.PI);if(put.some(b=>{const d=Math.abs(b[0]-X),h=Math.min(d,512-d)*z;return Math.hypot(h,b[1]-y)<b[2]+q+7}))continue;put.push([X,y,q]);for(const o of[0,512,-512]){x.beginPath();x.ellipse(X+o,y,q/Math.max(.35,Math.sin(y/256*Math.PI)),q,0,0,7);x.fill()}}}
+ const t=new T.CanvasTexture(w);t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;return t};
+const eggRig=()=>{
+ const root=grp(),all=grp(root),top=grp(all),bot=grp(all),out=new T.MeshStandardMaterial({roughness:.42}),inn=new T.MeshStandardMaterial({color:'#fff3dc',roughness:.8,emissive:'#ffb43a',emissiveIntensity:0});
+ const rim=(a)=>strip((u,s)=>at(u,edge(u),s?.945:1),inn);
+ top.add(shell(1,1,1,out),shell(1,.945,-1,inn),rim());bot.add(shell(0,1,1,out),shell(0,.945,-1,inn),rim());rim().material.side=T.DoubleSide;inn.side=T.DoubleSide;
+ const full=shell(1,1,1,out,44,()=>Math.PI);all.add(full);
+ const crack=grp(all);crack.add(strip((u,s)=>at(u,edge(u)+(s?.021:-.021),1.008),new T.MeshBasicMaterial({color:'#3a1050',side:T.DoubleSide})));
+ const aid=fuse([[soft(new T.CapsuleGeometry(.12,.36,5,14)),'#f0a878',[],[],[1,1,.16]],[ball(12,8),'#ffd9bd',[0,0,.016],[],[.1,.11,.012]]]);aid.position.set(.14,.36,.775);aid.rotation.set(-.12,.2,.6);crack.add(aid);
+ const st=new T.CylinderGeometry(.02,.016,1,5),n=120,nest=new T.InstancedMesh(st,new T.MeshStandardMaterial({roughness:.9}),n),M=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler();let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const u=r()*6.283,R0=.62+r()*.36,y=-.98+r()*.32;q.setFromEuler(e.set(Math.PI/2+(r()-.5)*.7,0,-u+Math.PI/2+(r()-.5)*.8,'YXZ'));q.setFromEuler(e.set((r()-.5)*.5,u,Math.PI/2+(r()-.5)*.55,'YXZ'));M.compose(new T.Vector3(Math.sin(u)*R0,y,Math.cos(u)*R0),q,new T.Vector3(1,.5+r()*.55,1));nest.setMatrixAt(i,M);nest.setColorAt(i,new T.Color(['#e9b44c','#f5cd6e','#c98f2e'][i%3]))}
+ nest.castShadow=nest.receiveShadow=true;root.add(nest);
+ return{root,all,full,top,bot,crack,nest,out,inn,tex:{},c:-1,o:0,v:0,sq:0}};
+
+/* ----- plumas ----- */
+const fluff=n=>{const g=bend(ball(8,8),v=>{v.x*=.042*(1-.35*v.y);v.y=v.y*.16;v.z=v.z*.012+v.y*v.y*1.5}),m=new T.InstancedMesh(g,new T.MeshStandardMaterial({color:'#fff',roughness:.8,side:T.DoubleSide}),n);m.castShadow=true;m.frustumCulled=false;return m};
+const setF=(()=>{let o;return(m,i,x,y,z,a,b,c,s=1)=>{o=o||new T.Object3D();o.position.set(x,y,z);o.rotation.set(a,b,c);o.scale.setScalar(s);o.updateMatrix();m.setMatrixAt(i,o.matrix)}})();
+
+/* ----- armar todo ----- */
+const build=()=>{
+ clay=new T.MeshStandardMaterial({vertexColors:true,roughness:.66});gloss=new T.MeshStandardMaterial({vertexColors:true,roughness:.16});
+ scene=new T.Scene();cam=new T.PerspectiveCamera(26,1,.1,60);
+ scene.add(new T.HemisphereLight('#b9a4ff','#ff5a9d',1.25));
+ const k=new T.DirectionalLight('#fff1da',2.7);k.position.set(-3.4,5.2,6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);k.shadow.radius=5;k.shadow.bias=-.0006;k.shadow.normalBias=.02;Object.assign(k.shadow.camera,{left:-5,right:5,top:4,bottom:-2,near:1,far:16});scene.add(k);S.key=k;
+ const r=new T.DirectionalLight('#7ea6ff',3);r.position.set(4.5,3.5,-5);scene.add(r);
+ /* gallinero */
+ const co=S.coop=grp(scene);co.h=[0,1,2,0].map((c,i)=>{const h=hen(c);h.x=[-3.22,-1.74,1.66,3.34][i];h.root.position.set(h.x,.13,0);h.root.rotation.y=.62;h.root.scale.setScalar(.94);co.add(h.root);return h});
+ co.y=coyote();co.y.root.position.set(0,.13,.02);co.add(co.y.root);
+ const lg=bend(new T.CylinderGeometry(.15,.15,40,16,80),v=>{const a=v.y;v.x+=Math.sin(a*2.1)*.012;v.z+=Math.sin(a*1.3)*.014});co.palo=fuse([[lg,'#9a5a33',[0,0,.05],[0,0,Math.PI/2]],...[-4.1,-2.3,.8,2.4,4.4].map((x,i)=>[ball(10,8),'#6d3b20',[x,.02,.19],[],[.07,.045,.02]])]);co.add(co.palo);
+ co.f=fluff(9);co.add(co.f);co.sweat=fuse([[bend(ball(10,10),v=>{const u=(v.y+1)/2;v.x*=.055*(1-u*.8);v.z*=.055*(1-u*.8);v.y*=.09}),'#a8e2ff']],gloss);co.y.head.add(co.sweat);co.sweat.position.set(.42,.3,.2);
+ /* solista */
+ const so=S.solo=grp(scene);so.y=coyote();so.add(so.y.root);so.f=fluff(26);so.add(so.f);so.hens={};
+ const fl=new T.Mesh(new T.PlaneGeometry(14,8),new T.ShadowMaterial({opacity:.34}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.floor=fl;scene.add(fl);
+ S.egg=eggRig();scene.add(S.egg.root);
+};
+const soloHen=c=>{const so=S.solo;if(!so.hens[c]){so.hens[c]=hen(c);so.add(so.hens[c].root)}for(const k in so.hens)so.hens[k].root.visible=+k===c;return so.hens[c]};
+/* Corona de quien gana todo: aro, seis picos y sus bolitas en una sola malla. */
+const corona=()=>{
+ const P=[[new T.LatheGeometry([[.2,0],[.25,0],[.275,.15],[.225,.15],[.2,0]].map(p=>new T.Vector2(...p)),24),'#ffd23f']],pico=soft(new T.ConeGeometry(.07,.24,10,2)),bola=ball(10,8);
+ for(let i=0;i<6;i++){const a=i/6*2*Math.PI+.26,s=Math.sin(a),c=Math.cos(a);P.push([pico,'#ffd23f',[s*.262,.235,c*.262],[c*.2,0,-s*.2]],[bola,'#ff5a9d',[s*.292,.37,c*.292],[],.038])}
+ return fuse(P,gloss)};
+const eggColor=c=>{const e=S.egg;if(e.c===c)return;e.c=c;e.tex[c]=e.tex[c]||eggTex(c);e.out.map=e.tex[c];e.out.needsUpdate=true};
+
+/* ----- actuación ----- */
+const rest=h=>{h.root.position.y=h.y0||0;h.body.scale.set(1,1,1);h.body.rotation.set(0,0,0);h.head.rotation.set(0,0,0);h.head.position.z=.36;h.eyes.scale.y=1;h.jaw.rotation.x=0;h.wl.rotation.set(0,0,0);h.wr.rotation.set(0,0,0);h.legs.scale.y=1};
+const restY=y=>{y.root.position.y=y.y0||0;y.root.rotation.set(0,0,0);y.root.scale.setScalar(1);y.body.scale.set(1,1,1);y.body.rotation.set(0,0,0);y.head.rotation.set(0,0,0);y.earL.rotation.set(0,0,0);y.earR.rotation.set(0,0,0);y.eyes.scale.set(1,1,1);y.pup.position.set(0,0,0);y.pup.scale.set(1,1,1);y.lids.k=1;y.brow.position.y=.27;y.mask.visible=y.comb.visible=y.band.visible=true;y.mask.rotation.set(0,0,0);y.mask.position.set(0,-.03,.34);y.comb.rotation.set(0,0,0);y.tail.rotation.set(0,0,0);abre(y,0)};
+/* Párpados: 0 ojos pelones, 1 mirada pícara, 2 cerrados */
+const lid=y=>{const k=y.lids.k;y.lids.rotation.x=k<1?-1.3+1.12*k:-.18+1.25*(k-1);y.nose.visible=!y.mask.visible||Math.abs(y.mask.rotation.x)>.3};
+const flap=(h,a)=>{h.wl.rotation.z=a;h.wr.rotation.z=-a};
+const squash=(g,s)=>g.scale.set(1/Math.sqrt(s),s,1/Math.sqrt(s));
+
+/* Portada, ciclo de 9 s. El coyote quiere pasar por gallina; se le cae el pico, todas lo voltean a ver, se congela y disimula. */
+const LOOP=9;
+const HY=[ /* giros de cabeza de cada gallina: brinco corto y pausa, como gallinas de verdad */
+ [[0,0],[.7,0],[.82,.5,'b'],[1.7,.5],[1.82,-.15,'b'],[3.18,-.15],[3.3,.72,'b'],[5.75,.72],[5.88,0,'b'],[9,0]],
+ [[0,.2],[1.1,.2],[1.22,-.4,'b'],[2.72,-.4],[2.84,.78,'b'],[5.35,.78],[5.48,-.1,'b'],[6.95,-.1],[7.07,.8,'b'],[7.85,.8],[7.98,.2,'b'],[9,.2]],
+ [[0,-.2],[.45,-.2],[.57,.35,'b'],[2.95,.35],[3.1,-1.9,'b'],[5.55,-1.9],[5.7,-.2,'b'],[9,-.2]],
+ [[0,.1],[1.45,.1],[1.57,-.35,'b'],[3.42,-.35],[3.58,-1.85,'b'],[6.05,-1.85],[6.2,.1,'b'],[9,.1]]];
+const HP=[[[0,0],[2,0],[2.12,.28,'b'],[2.6,.28],[2.72,0,'b'],[9,0]],[[0,0],[1.9,0],[2.0,.34,'b'],[2.15,0,'b'],[9,0]],[[0,0],[1.6,0],[1.72,.3,'b'],[1.95,0,'b'],[7.4,0],[7.52,.3,'b'],[7.75,0,'b'],[9,0]],[[0,0],[7.0,0],[7.12,.32,'b'],[7.4,0,'b'],[9,0]]];
+const CAE=[.10,.29,.48,.67],TARDE=1.08,AL=[.72,.78,-1.9,-1.85];
+const cae=(t,at,g,h=3.1)=>{ /* gravedad, aplastón y rebote corto; regresa cuánto falta para tocar */
+ const d=.27,p=(t-at+d)/d;if(p<0){g.visible=false;return 1}g.visible=true;if(p<1){g.position.y+=h*(1-p*p);return 1-p*p}return 0};
+const golpe=u=>u<0?1:key(u,[[0,1.12],[.05,.72,'o'],[.15,1.13,'o'],[.26,.96],[.38,1]]);
+const coop=T0=>{
+ const c=S.coop,y=c.y,on=ent&&T0<3.3;let t=on?Math.max(0,T0-2.35):ent?T0-2.35:T0;c.palo.position.y=0;t%=LOOP;c.f.visible=false;c.sweat.visible=false;y.y0=.13;restY(y);y.root.rotation.y=key(t,[[0,.62],[2.38,.62],[2.6,.2,'b'],[4.5,.2],[4.78,.62,'b'],[9,.62]]);
+ c.h.forEach((h,i)=>{h.root.visible=true;h.y0=.13;rest(h);const br=Math.sin((t/LOOP*3+i*.27)*2*Math.PI)*.012;squash(h.body,1+br);
+  h.head.rotation.y=key(t,HY[i]);const p=key(t,HP[i]);h.head.rotation.x=p;h.head.position.z=.36+p*.12;h.eyes.scale.y=blink(t,[[.8,3.9,6.6],[1.2,4.35,7.05],[.55,3.6,7.5],[1.55,4.8,8.3]][i])});
+ /* cabeceo de gallina mal imitado: llega tarde y de más */
+ const imi=key(t,[[0,0],[1.32,0],[1.46,-.1],[1.58,.24,'o'],[1.8,0],[2.0,0],[4.72,0],[4.8,-.12],[4.92,.3,'o'],[5.08,-.05],[5.16,-.12],[5.28,.3,'o'],[5.5,0,'b'],[9,0]]);
+ const fix=key(t,[[0,0],[4.2,0],[4.36,.24,'o'],[4.5,-.26,'o'],[4.72,0,'b'],[9,0]]);
+ y.head.rotation.x=imi+fix;y.head.rotation.y=key(t,[[0,-.12],[.95,-.12],[1.08,.2,'b'],[1.3,.2],[1.42,-.12,'b'],[2.38,-.12],[2.6,0,'b'],[4.5,0],[4.78,-.12,'b'],[9,-.12]]);
+ /* el pico se zafa, cuelga y vuelve de un cabezazo */
+ const d=t-2.35;y.mask.rotation.x=t<2.35?0:t<4.36?.98*(1-ring(d,14,6.5)):key(t,[[4.36,1.02],[4.52,-.16,'o'],[4.68,0,'io'],[9,0]]);{const f=t<2.35?0:t<4.36?EZ.o(clamp(d/.12)):1-clamp((t-4.36)/.16);y.mask.position.y=-.03-.05*f;y.mask.position.z=.34+.08*f}
+ const sus=key(t,[[0,0],[2.4,0],[2.52,1,'o'],[4.3,1],[4.5,0],[9,0]]);
+ y.lids.k=key(t,[[0,1],[2.42,1],[2.54,.2,'o'],[4.3,.2],[4.5,1],[5.9,1],[6.15,1.5],[6.9,1.5],[7.15,1],[9,1]]);y.pup.scale.setScalar(1-.28*sus);y.brow.position.y=.27+.09*sus;
+ y.pup.position.x=key(t,[[0,-.035],[.95,-.035],[1.0,.045,'o'],[1.34,.045],[1.4,-.035,'o'],[2.5,-.035],[2.56,0,'o'],[3.0,0],[3.05,-.055,'o'],[3.4,-.055],[3.46,.055,'o'],[3.95,.055],[4.0,0,'o'],[4.7,0],[4.8,-.035],[7.12,-.035],[7.18,-.058,'o'],[7.8,-.058],[7.86,-.035,'o'],[9,-.035]]);
+ y.pup.position.y=key(t,[[0,0],[2.56,0],[2.62,-.045,'o'],[2.96,-.045],[3.02,0,'o'],[9,0]]);
+ y.eyes.scale.y=blink(t,[1.9,3.72,6.0,8.4]);
+ const er=key(t,[[0,0],[2.44,0],[2.58,.62,'b'],[4.4,.62],[4.6,-.08,'o'],[4.8,0],[9,0]]),er2=key(t,[[0,0],[2.52,0],[2.66,.62,'b'],[4.46,.62],[4.66,-.08,'o'],[4.86,0],[7.2,0],[7.28,.3,'o'],[7.44,0,'b'],[9,0]]);y.earL.rotation.z=-er;y.earR.rotation.z=er2;
+ squash(y.body,1+Math.sin(t/LOOP*3*2*Math.PI)*.01*(1-sus)+key(t,[[0,0],[2.44,0],[2.6,.05,'o'],[4.2,.05],[4.36,-.05,'o'],[4.6,.02],[5.9,0],[6.3,-.045],[6.9,0],[9,0]]));
+ y.tail.rotation.z=Math.sin(t/LOOP*2*2*Math.PI)*.12*(1-sus);y.comb.rotation.z=key(t,[[0,.06],[2.35,.06],[2.55,.3,'b'],[4.4,.3],[4.6,.06,'b'],[9,.06]]);
+ if(on){
+  let dip=0;c.h.forEach((h,i)=>{const u=T0-CAE[i],k=cae(T0,CAE[i],h.root);squash(h.body,k?1.14:golpe(u));flap(h,k?1.15:key(u,[[0,1.15],[.12,.3,'o'],[.2,.55],[.34,0]]));dip+=u>0?.05*ring(u,20,7):0;
+   /* los ojos y la cabeza llegan al coyote un instante después del golpe */
+   h.head.rotation.y=key(T0,[[TARDE+.08+i%3*.03,h.head.rotation.y],[TARDE+.2+i%3*.03,AL[i],'b'],[2.25,AL[i]],[2.4,h.head.rotation.y,'b']])});
+  const u=T0-TARDE,k=cae(T0,TARDE,y.root,3.4);squash(y.body,k?1.1:key(u,[[0,1.1],[.06,.66,'o'],[.18,1.1,'o'],[.32,.95],[.46,1]]));dip+=u>0?.11*ring(u,17,5.5):0;
+  y.root.rotation.z=u>0?.16*ring(u-.05,9,3.4)*clamp(u*12):.1;y.mask.rotation.x=u>0?.42*Math.abs(ring(u-.04,15,4)):0;y.lids.k=key(u,[[0,.2],[.75,.2],[1.0,1]]);y.pup.position.x=key(u,[[.3,0],[.36,-.055,'o'],[.66,-.055],[.72,.055,'o'],[1.05,.055],[1.12,-.035,'o']]);y.earL.rotation.z=-key(u,[[0,.7],[.5,.5],[1,0]]);y.earR.rotation.z=key(u,[[0,.7],[.56,.5],[1.06,0]]);
+  c.palo.position.y=-dip;for(const g of[...c.h.map(h=>h.root),y.root])if(g.visible)g.position.y-=dip}else for(const h of c.h)h.root.visible=true,y.root.visible=true;
+ lid(y)};
+
+/* Diez segundos: todas voltean a ver al coyote, que mira a un lado y a otro y suda. Al acabarse, cacarean como despertador y se le quedan viendo. */
+const rush=(t,over)=>{
+ const c=S.coop,y=c.y;c.f.visible=false;y.y0=.13;restY(y);const L=2.4,v=t%L;
+ c.h.forEach((h,i)=>{h.root.visible=true;h.y0=.13;rest(h);const to=[.72,.78,-1.9,-1.85][i],d=[.05,0,.03,.1][i];h.head.rotation.y=key(t,[[0,to*.3],[d,to*.3],[d+.14,to,'b'],[9,to]]);
+  const u=over?t-d*1.4:-1,A=over&&u<1.75;const hop=A?key(u,[[0,0],[.12,0],[.28,.3,'o'],[.44,0,'i'],[.56,0],[.72,.24,'o'],[.88,0,'i'],[1.0,0],[1.14,.16,'o'],[1.28,0,'i'],[2,0]]):0;h.root.position.y=.13+hop;
+  if(A){squash(h.body,key(u,[[0,1],[.1,.84,'o'],[.2,1.12],[.44,1.02],[.52,.86,'o'],[.64,1.1],[.88,1.02],[.96,.88,'o'],[1.08,1.06],[1.28,1],[1.38,.9,'o'],[1.62,1,'b'],[2,1]]));flap(h,key(u,[[0,0],[.1,.1],[.2,1.2,'o'],[.3,.45],[.4,1.1],[.54,.3],[.64,1.15,'o'],[.76,.45],[.88,.9],[1.0,.3],[1.1,.9,'o'],[1.28,.3],[1.6,0],[2,0]]));h.jaw.rotation.x=key(u,[[0,0],[.14,.55,'o'],[.44,.1],[.6,.55,'o'],[.88,.1],[1.04,.5,'o'],[1.3,0],[2,0]])}
+  else{squash(h.body,1+Math.sin((t/L+i*.27)*2*Math.PI)*.012);const p=over?0:key((v+i*.6)%L,[[0,0],[.2,0],[.32,.3,'b'],[.5,0,'b'],[L,0]]);h.head.rotation.x=p;h.head.position.z=.36+p*.12}
+  h.eyes.scale.y=blink((v+i*.5)%L,[1.1])});
+ /* los ojos llegan antes que la cabeza */
+ y.root.rotation.y=.12;y.lids.k=key(t,[[0,1],[.12,.25,'o'],[99,.25]]);y.pup.scale.setScalar(.8);y.brow.position.y=.36;
+ if(over){y.pup.position.x=0;y.pup.position.y=key(t,[[1.7,0],[1.78,-.03,'o'],[99,-.03]]);y.head.rotation.x=key(t,[[0,0],[.16,-.12,'o'],[1.6,-.12],[1.9,.12],[99,.12]]);y.earL.rotation.z=-key(t,[[0,.2],[.3,1.0,'b'],[99,1.0]]);y.earR.rotation.z=key(t,[[0,.2],[.36,1.0,'b'],[99,1.0]])}
+ else{y.pup.position.x=key(v,[[0,-.055],[1.02,-.055],[1.08,.055,'o'],[2.3,.055],[2.36,-.055,'o'],[L,-.055]]);y.head.rotation.y=key(v,[[0,-.42],[1.08,-.42],[1.28,.42,'b'],[2.36,.42],[L,.36]])+(v<.16?key(v,[[0,.78],[.16,0,'b']]):0);y.earL.rotation.z=-.42;y.earR.rotation.z=.42}
+ y.eyes.scale.y=blink(v,[1.12]);squash(y.body,.965);y.tail.rotation.z=.35;y.comb.rotation.z=.06;const w=t%1.2;c.sweat.visible=w<1.05;c.sweat.position.set(.4,.34-key(w,[[0,0],[.4,.02],[1.05,.5,'i']]),.2);c.sweat.scale.setScalar(key(w,[[0,0],[.2,1,'b'],[1.05,.9]]));lid(y)};
+
+/* Final: lo atraparon. Sin disfraz, orejas gachas, y las gallinas festejan a destiempo. */
+const lose=t=>{
+ const c=S.coop,y=c.y;c.f.visible=false;c.palo.position.y=0;y.y0=.13;restY(y);y.root.visible=true;y.mask.visible=y.comb.visible=y.band.visible=false;const L=2.6;
+ c.h.forEach((h,i)=>{h.root.visible=true;h.y0=.13;rest(h);const F=1.1,uno=t<F+1.56,u=uno?t-F-[0,.05,.09,.03][i]:(t-F+[0,.42,.95,.7][i])%L,hop=key(u,[[0,0],[.16,0],[.36,.42,'o'],[.56,0,'i'],[L,0]]);h.root.position.y=.13+hop;
+  squash(h.body,key(u,[[0,1],[.15,.84,'o'],[.26,1.12],[.42,1],[.56,1.02],[.64,.86,'o'],[.84,1,'b'],[L,1]]));flap(h,key(u,[[0,0],[.14,.1],[.24,1.25,'o'],[.34,.5],[.44,1.2],[.56,.4],[.76,0],[L,0]]));
+  if(uno&&u<0)squash(h.body,key(t,[[0,1],[.75,1],[1.05,.86]]));h.head.rotation.y=AL[i];h.head.rotation.x=key(u,[[0,0],[1.1,0],[1.2,.3,'b'],[1.36,0,'b'],[1.6,0],[1.7,.3,'b'],[1.86,0,'b'],[L,0]]);h.jaw.rotation.x=key(u,[[0,0],[.2,0],[.28,.45,'o'],[.6,0],[1.12,0],[1.2,.4,'o'],[1.36,0],[L,0]]);h.eyes.scale.y=blink(u,[.9])});
+ const v=t%5.2;y.earL.rotation.z=-.95;y.earR.rotation.z=.95;y.lids.k=1.1;y.brow.position.y=.33;y.head.rotation.x=.2+key(v,[[0,0],[3.2,0],[3.6,.12],[4.6,.12],[5.2,0]]);
+ const g=key(v,[[0,-1],[1.5,-1],[1.6,1,'o'],[3.1,1],[3.2,0,'o'],[4.7,0],[4.8,-1,'o'],[5.2,-1]]);y.pup.position.x=g*.05;y.head.rotation.y=key(v,[[0,-.3],[1.54,-.3],[1.74,.3,'b'],[3.14,.3],[3.4,0,'b'],[4.74,0],[4.94,-.3,'b'],[5.2,-.3]]);y.pup.position.y=-.03;
+ y.eyes.scale.y=blink(v,[.9,2.4,4.2]);squash(y.body,.95+Math.sin(v/5.2*4*Math.PI)*.012);y.tail.rotation.z=.75;const w=t%1.9;c.sweat.visible=w<1.3;c.sweat.position.set(.4,.34-key(w,[[0,0],[.5,.02],[1.3,.5,'i']]),.2);c.sweat.scale.setScalar(key(w,[[0,0],[.25,1,'b'],[1.3,.9]]));lid(y)};
+
+/* Final: ganó el impostor. Ya no hay gallinas, solo plumas; se ríe con el pico en la frente. */
+const win=t=>{
+ const c=S.coop,y=c.y;c.h.forEach(h=>h.root.visible=false);c.sweat.visible=false;c.f.visible=true;y.y0=.13;restY(y);y.band.visible=false;y.mask.position.set(.17,.4,-.02);y.mask.rotation.set(-.95,.1,-.5);y.comb.visible=false;
+ for(let i=0;i<9;i++){const T0=3.6+i%4*.5,u=((t+i*.83)%T0)/T0,x=[-3.3,-2.4,-1.6,-1.1,1.2,1.7,2.4,3.2,3.7][i],s=Math.sin(u*9+i*2);setF(c.f,i,x+s*.28,3.1-u*3.3,.35+(i%3)*.2,.5+s*.35,i,s*.8,clamp(Math.min(u*8,(1-u)*7)))}c.f.instanceMatrix.needsUpdate=true;c.palo.position.y=0;y.root.visible=true;const A=3.75;
+ if(t<A){const hi=[3.05,3.22,3.39].reduce((m,a)=>Math.max(m,t>=a?key(t-a,[[0,0],[.07,1,'o'],[.17,0,'i']]):0),0);
+  squash(y.body,key(t,[[0,1],[.26,.88,'o'],[.55,1.09,'o'],[2.6,1.07],[2.95,.97],[3.05,1]])+hi*.05);y.root.position.y=.13+hi*.08;y.head.rotation.x=key(t,[[0,0],[.26,.34,'o'],[.6,-.92,'o'],[2.55,-.86],[2.95,.06],[A,.05]])-hi*.12;y.head.rotation.z=t>.6&&t<2.6?Math.sin((t-.6)*4.2)*.035:0;
+  abre(y,key(t,[[.28,0],[.5,1.05,'o'],[2.5,.9],[2.75,0]])+hi*.55);y.lids.k=key(t,[[0,1.1],[.3,1.95],[2.9,1.95],[3.02,1.9],[3.5,1.9],[A,1.15]]);y.earL.rotation.z=-key(t,[[0,0],[.3,.1],[.6,.75,'o'],[2.6,.7],[2.95,0]]);y.earR.rotation.z=key(t,[[0,0],[.34,.1],[.64,.75,'o'],[2.64,.7],[3,0]]);
+  y.tail.rotation.z=key(t,[[0,0],[.6,-.25,'o'],[2.6,-.2],[3,.1],[A,0]]);y.brow.position.y=.27+key(t,[[0,0],[.6,.06],[2.6,.06],[3,0]]);lid(y);return}
+ const v=(t-A)%3.4,ha=u=>key(u,[[0,0],[.09,1,'o'],[.26,0,'i']]);let b=0;for(const a of[.5,.8,1.1,1.4])b=Math.max(b,v>=a?ha(v-a):0);
+ squash(y.body,1+b*.055-key(v,[[0,0],[.3,.05],[.5,0],[3.4,0]]));y.root.position.y=.13+b*.07;y.head.rotation.x=key(v,[[0,.05],[.3,.14],[.5,-.3,'o'],[1.66,-.3],[2.0,.05],[3.4,.05]])-b*.07;
+ y.lids.k=key(v,[[0,1.15],[.32,1.15],[.46,1.9],[1.7,1.9],[1.95,1.15],[3.4,1.15]]);y.pup.position.x=key(v,[[0,0],[2.2,0],[2.26,.05,'o'],[2.8,.05],[2.86,0,'o'],[3.4,0]]);y.brow.position.y=.27+key(v,[[0,0],[2.2,0],[2.3,.07,'o'],[2.8,.07],[2.95,0],[3.4,0]]);
+ y.earL.rotation.z=-b*.12;y.earR.rotation.z=key(v,[[0,0],[.55,.02],[3.4,0]])+b*.1;y.tail.rotation.z=Math.sin(v/3.4*4*Math.PI)*.2;y.eyes.scale.y=blink(v,[2.95]);lid(y)};
+
+/* Quien empieza: brinca con anticipación, aletea y cacarea. */
+const cheer=(t,c)=>{
+ const so=S.solo,h=soloHen(c);so.y.root.visible=so.f.visible=false;h.y0=0;rest(h);h.root.rotation.y=.42;h.root.scale.setScalar(1);
+ const D=.18,po=[D,D+.19,D+.38],G=D+.57,cab=po.reduce((m,a)=>Math.max(m,t>=a?key(t-a,[[0,0],[.05,1,'o'],[.15,0]]):0),0);
+ h.root.position.y=key(t,[[G-.02,0],[G+.17,.5,'o'],[G+.4,0,'i'],[G+.5,0],[G+.58,.06,'o'],[G+.66,0,'i']]);
+ squash(h.body,key(t,[[D,1],[G-.12,1],[G-.03,.78,'o'],[G+.08,1.14],[G+.24,1],[G+.4,1.05],[G+.47,.8,'o'],[G+.7,1.03,'o'],[G+.85,1]])+cab*.035+(t>G+1?Math.sin((t-G-1)*2)*.01:0));
+ flap(h,cab*.12+key(t,[[G-.05,.1],[G+.05,1.35,'o'],[G+.14,.45],[G+.23,1.3],[G+.32,.5],[G+.42,.8],[G+.65,0]]));
+ h.jaw.rotation.x=cab*.4+key(t,[[G-.02,0],[G+.06,.62,'o'],[G+.42,.5],[G+.58,0]]);h.head.rotation.x=cab*.22+key(t,[[G-.12,0],[G-.03,.16],[G+.1,-.24,'o'],[G+.42,-.14],[G+.5,.18,'o'],[G+.7,0,'b']]);
+ const v=t<2?0:(t-2)%5;h.head.rotation.y=key(t,[[0,-.3],[D-.1,-.3],[D,.05,'b'],[2,.05]])+key(v,[[0,0],[.6,0],[.72,-.5,'b'],[1.9,-.5],[2.02,.4,'b'],[3.6,.4],[3.72,0,'b'],[5,0]]);h.eyes.scale.y=blink(t<2?t:v+2,[1.5,2.66,4.02,5.7])};
+
+/* Quien gana la partida: la ve venir, le cae la corona, se agacha con el golpe y entonces festeja. */
+const champ=(t,c)=>{
+ cheer(t-.95,c);const so=S.solo,h=soloHen(c),k=so.corona=so.corona||corona();if(k.parent!==h.head)h.head.add(k);
+ k.position.set(0,1.0+key(t,[[0,2.6],[.5,0,'i'],[.6,.15,'o'],[.7,0,'i']]),.045);k.rotation.set(-.1,.3,key(t,[[0,-.5],[.5,.28],[.6,-.04,'o'],[.74,.14,'b']]));
+ if(t<.95){squash(h.body,key(t,[[.5,1],[.56,.8,'o'],[.72,1.04,'o'],[.9,1]]));h.head.rotation.x=key(t,[[0,-.2],[.4,-.3],[.55,.18,'o'],[.78,0,'b']])}};
+
+/* Veredicto: pausa, y entonces truena el disfraz o la gallina se ofende. Un solo clímax. */
+const BOOM=1.25;
+const verdict=(t,c,hit)=>{
+ const so=S.solo,h=soloHen(c),y=so.y;h.y0=0;rest(h);h.root.rotation.y=.25;y.y0=0;restY(y);const p=t<BOOM;
+ h.head.rotation.y=key(t,[[0,0],[.18,0],[.3,-.75,'b'],[.62,-.75],[.74,.6,'b'],[1.0,.6],[1.1,0,'b'],[9,0]]);h.eyes.scale.y=blink(t,[.24,.68]);
+ if(hit){
+  h.root.visible=p;y.root.visible=!p;so.f.visible=t>=BOOM-.02;
+  squash(h.body,key(t,[[0,1],[.95,1],[1.16,.72,'o'],[BOOM,1.3,'i']]));flap(h,key(t,[[0,0],[1.0,0],[1.2,.5]]));
+  const u=t-BOOM;if(!p){
+   y.root.scale.setScalar(key(u,[[0,.45],[.12,1.14,'o'],[.26,.96],[.4,1]]));y.root.rotation.y=.1;y.mask.position.set(.05,-.3-.12*clamp(u/.15),.36);y.mask.rotation.set(1.02*(1-ring(u-.05,13,3.6)),0,.22+.3*ring(u-.05,9,2.6));y.comb.rotation.z=.7;y.comb.visible=true;
+   const e=key(u,[[0,-.1],[.3,-.1],[.5,.95,'b']]);y.earL.rotation.z=-e;y.earR.rotation.z=key(u,[[0,-.1],[.38,-.1],[.58,.95,'b']]);
+   y.lids.k=key(u,[[0,.2],[1.0,.2],[1.2,1.05]]);abre(y,key(u,[[.12,0],[.2,.9,'o'],[.5,.35],[.62,.8,'o'],[.9,0]]));y.pup.scale.setScalar(key(u,[[0,.7],[1,.7],[1.2,1]]));y.brow.position.y=key(u,[[0,.37],[1.0,.37],[1.3,.33]]);
+   const v=u<1.1?0:(u-1.1)%4.2;y.pup.position.x=key(v,[[0,0],[.1,-.05,'o'],[1.2,-.05],[1.28,.05,'o'],[2.5,.05],[2.58,0,'o'],[4.2,0]]);y.head.rotation.y=key(v,[[0,0],[.08,0],[.28,-.26,'b'],[1.24,-.26],[1.44,.26,'b'],[2.54,.26],[2.76,0,'b'],[4.2,0]]);y.head.rotation.x=key(u,[[0,-.1],[.5,-.1],[1.1,.14]]);y.eyes.scale.y=u>1?blink(v,[.6,1.9,3.3]):1;
+   squash(y.body,1+Math.sin(u*1.9)*.01);y.tail.rotation.z=key(u,[[0,0],[.5,0],[.9,.6]]);
+   for(let i=0;i<26;i++){const a=i*2.399,q=.75+(i*37%10)/10*.95,T1=1.7+(i%5)*.22,k=clamp(u/T1),sw=Math.sin(u*5+i)*.12*k;lid(y);setF(so.f,i,Math.sin(a)*q*EZ.o(clamp(u/.55))*1.35+sw,.9+Math.cos(a)*q*.75*EZ.o(clamp(u/.45))-Math.max(0,u-.3)**1.4*.62,.4+Math.cos(a*1.7)*.6,a+u*2,i,sw*4,u<0?0:clamp((T1-u)*3)*1.15)}so.f.instanceMatrix.needsUpdate=true}
+ }else{
+  y.root.visible=so.f.visible=false;const u=t-BOOM,v=u<0?0:u%4;
+  squash(h.body,key(u,[[-.3,1],[-.1,.86,'o'],[.1,1.14,'o'],[.32,1.05,'b'],[1.4,1.05],[1.8,1]])+(u>1.8?Math.sin(u*2)*.01:0));flap(h,key(u,[[-.1,0],[.02,1.1,'o'],[.14,.35],[.26,1.1],[.38,.35],[.5,.9],[.8,.12],[1.5,.12],[1.8,0]]));
+  h.jaw.rotation.x=key(u,[[-.05,0],[.06,.55,'o'],[.2,.15],[.3,.55],[.44,.15],[.54,.5],[.72,0]]);h.head.rotation.x=key(u,[[-.1,.12],[.08,-.2,'o'],[.8,-.2],[1.0,.06],[1.26,-.34,'b'],[2.6,-.34],[2.74,-.1,'b'],[3.1,-.1],[3.24,-.34,'b'],[9,-.34]]);h.root.rotation.y=key(u,[[0,.25],[.98,.25],[1.06,.36,'o'],[1.3,-1.0,'b'],[9,-1.0]]);
+  if(u>1)h.head.rotation.y=key(u,[[1,0],[1.14,-.35,'b'],[2.6,-.35],[2.72,.95,'b'],[3.1,.95],[3.22,-.35,'b'],[9,-.35]]);h.eyes.scale.y=u>1?Math.min(blink(v,[1.05,2.66]),key(u,[[1,1],[1.24,.14],[2.62,.14],[2.72,.7],[3.12,.7],[3.24,.14],[9,.14]])):blink(t,[.24,.68]);
+ }};
+
+/* Huevo: anticipa, se abre con rebote y se cierra con peso. o = qué tan abierto. */
+const egg=(t,dt,m)=>{
+ const e=S.egg,want=G.eggOpen;e.crack.visible=m.k==='rota';eggColor(m.c);
+ if(want!==e.w){e.w=want;e.from=e.o;e.at=t}const u=t-(e.at??-9);
+ e.o=calm?want:want?key(u,[[0,e.from],[.07,e.from-.0],[.26,1.06,'o'],[.4,1]]):key(u,[[0,e.from],[.17,0,'i'],[.25,.055*(e.from>.5),'o'],[.33,0,'i']]);
+ const sq=calm?1:want?key(u,[[0,1],[.07,.9,'o'],[.2,1.04],[.36,1]]):e.from>.2?key(u,[[0,1],[.17,1],[.23,.9,'o'],[.42,1,'b']]):1;
+ /* entero: se mece un poquito cada rato, como si algo se moviera adentro */
+ const w=(t+.8)%4.6,r=!want&&e.o<.01&&!calm&&m.k!=='rota'?.075*ring(w,17,3.4)*clamp(w*14):0;
+ squash(e.all,sq);e.all.position.y=(sq-1)*.95;e.all.rotation.z=r;e.all.position.x=-r*.7;
+ const fu=calm?9:t-(e.fall??-9),h0=e.h0||.46;
+ /* el cascarón es duro: casi no se aplasta; rebota, se bambolea y lo que cede es el nido */
+ if(fu<h0+.9){const p=clamp((fu-h0+.3)/.3),u=fu-h0,bota=(a,d,h)=>u>a&&u<a+d?h*4*((u-a)/d)*(1-(u-a)/d):0;e.all.visible=fu>h0-.3;e.all.position.y+=2.7*(1-p*p)+bota(0,.15,.2)+bota(.15,.09,.05);
+  if(u>0){squash(e.all,key(u,[[0,.93],[.05,1.03,'o'],[.13,1],[.15,.965],[.2,1]]));e.all.rotation.z+=.085*Math.sin(u*19)*Math.exp(-u*5)}const g=u>0?ring(u,22,8):0;e.nest.scale.set(1+.05*g,1-.24*g,1+.05*g)}else{e.all.visible=true;e.nest.scale.set(1,1,1)}
+ const o=e.o;e.full.visible=o<.004;e.top.visible=e.bot.visible=!e.full.visible;e.top.position.set(o*.12,o*1.48,-o*.25);e.top.rotation.set(-o*.42,0,-o*.2);e.bot.position.y=-o*1.4;e.crack.position.y=0;e.crack.visible=m.k==='rota'&&e.full.visible;e.nest.position.y=-o*1.4;e.inn.emissiveIntensity=o*.55};
+
+/* ----- cámara y ciclo ----- */
+const fit=(w,h,k)=>{ /* encuadra una caja de w×h centrada en k */
+ const a=cam.aspect,f=Math.tan(cam.fov*Math.PI/360),d=Math.max(h/2/f,w/2/f/a);const y=k[4]!=null?d*f-k[4]:k[1];cam.position.set(k[0],y+d*(k[3]||0),d+(k[2]||0));cam.lookAt(k[0],y,0);cam.updateProjectionMatrix()};
+const paint=(t,dt)=>{
+ const m=cur;if(calm&&m.s!=='egg')t={win:1.1,lose:1.5,cheer:.1,hit:3.3,miss:4.6,prisa:.8,fin:3,champ:1}[m.k]||.3;S.coop.visible=m.s==='coop';S.solo.visible=m.s==='solo';S.egg.root.visible=m.s==='egg';S.floor.visible=m.s!=='coop'&&!(m.s==='egg'&&S.egg.o>.02);S.floor.position.y=m.s==='egg'?-1.02:0;
+ if(m.s==='coop'){m.k==='prisa'||m.k==='fin'?rush(t,m.k==='fin'):(m.k==='win'?win:m.k==='lose'?lose:coop)(t);fit(8.7,2.75,[.04,1.2,0,.05,.2])}
+ else if(m.s==='solo'){const rey=m.k==='champ';if(S.solo.corona)S.solo.corona.visible=rey;rey?champ(t,m.c):m.k==='cheer'?cheer(t,m.c):verdict(t,m.c,m.k==='hit');rey?fit(2.6,3.4,[0,1.45,0,.05]):m.k==='cheer'?fit(2.6,3.25,[0,1.4,0,.05]):fit(2.8,3.0,[0,1.2,0,.07])}
+ else{egg(t,dt,m);fit(2.1,2.45,[0,-.03,0,.06])}
+ R.render(scene,cam)};
+const resize=()=>{const w=spot.clientWidth,h=spot.clientHeight;if(!w||!h)return false;const k=w+'x'+h+'@'+pr;if(k!==size){size=k;R.setPixelRatio(pr);R.setSize(w,h,false);cam.aspect=w/h}return true};
+const loop=n=>{
+ raf=0;if(!spot||!spot.isConnected||document.hidden)return;
+ if(cur.s!=='egg'&&n-prev<28){raf=requestAnimationFrame(loop);return}
+ const dt=Math.min(.1,(n-prev)/1000);prev=n;
+ if(resize()){paint((n-t0)/1000,dt);
+  /* si el celular va lento, primero baja la resolución y luego los cuadros */
+  if(++frames>12&&dt<.1){slow+=dt;fast++;if(fast===45){const a=slow/45;if(a>.03&&pr>1)pr=1;else if(a>.05)G.lite=true;fast=slow=0}}}
+ if(!calm||frames<3||G.busy)G.lite?setTimeout(()=>{if(!raf)raf=requestAnimationFrame(loop)},60):raf=requestAnimationFrame(loop)};
+const wake=()=>{if(G.on&&spot&&!raf){prev=performance.now();raf=requestAnimationFrame(loop)}};
+
+/* Pone el lienzo en el hueco que diga la pantalla: data-s escena, data-k momento, data-c color. */
+G.mount=()=>{
+ if(!G.on)return;const el=[...document.querySelectorAll('.spot')].find(e=>e.offsetParent!==null||e.clientWidth);
+ if(!el){spot=null;return}const m={s:el.dataset.s,k:el.dataset.k||'',c:+el.dataset.c||0},same=!G.enter&&!G.drop&&cur&&cur.s===m.s&&cur.c===m.c&&(m.s==='egg'||cur.k===m.k);
+ if(!same)ent=0;if(G.enter&&m.s==='coop')ent=1;
+ if(!same)t0=performance.now();if(!(cur&&cur.s==='egg'&&same)){G.eggOpen=0;S.egg.o=0;S.egg.w=0;S.egg.at=-9}
+ if(m.s==='egg'&&!same){S.egg.fall=G.drop?0:-9;S.egg.h0=+G.drop||0}G.enter=G.drop=0;
+ cur=m;spot=el;el.classList.add('on3d');el.prepend(R.domElement);size='';frames=0;resize()&&paint(same?(performance.now()-t0)/1000:0,0);wake()};
+G.egg=o=>{G.eggOpen=o?1:0;if(calm&&cur?.s==='egg'){frames=0}wake()};
+/* Retratos: la misma gallina 3D en las listas. */
+G.avatar=c=>{
+ if(G.av[c])return G.av[c];if(S.solo.corona)S.solo.corona.visible=false;const keep=[cur,spot];cur={s:'solo',k:'x',c};S.coop.visible=S.egg.root.visible=S.floor.visible=false;S.solo.visible=true;const h=soloHen(c);S.solo.y.root.visible=S.solo.f.visible=false;h.y0=0;rest(h);h.root.rotation.y=.55;h.root.scale.setScalar(1);h.head.rotation.y=-.25;
+ R.setPixelRatio(1);R.setSize(96,116,false);cam.aspect=96/116;fit(1.7,2.42,[.03,1.1,0,.06]);R.render(scene,cam);const u=R.domElement.toDataURL('image/png');size='';[cur,spot]=keep;if(cur&&spot&&resize())paint((performance.now()-t0)/1000,0);return G.av[c]=u};
+G.frame=(s,k,c,t,w,h,o)=>{cur={s,k,c};ent=G.enter;S.egg.fall=G.drop?0:-9;S.egg.h0=.46;if(o!=null){S.egg.w=G.eggOpen;}R.setPixelRatio(1);R.setSize(w,h,false);cam.aspect=w/h;size='';paint(t,1/24);return R.domElement.toDataURL('image/png')};
+G.info=()=>({llamadas:R.info.render.calls,triangulos:R.info.render.triangles,texturas:R.info.memory.textures,geometrias:R.info.memory.geometries});
+G.start=()=>{
+ try{
+  T=window.THREE;R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});R.outputColorSpace=T.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0,0);pr=Math.min(1.5,window.devicePixelRatio||1);
+  R.domElement.className='g3';R.domElement.setAttribute('aria-hidden','true');R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();G.on=false;R.domElement.remove();document.querySelectorAll('.on3d').forEach(x=>x.classList.remove('on3d'))});
+  build();G.on=true;G.enter=1;document.addEventListener('visibilitychange',wake);addEventListener('resize',()=>{size='';wake()});G.ready?.()
+ }catch(e){G.on=false;G.err=String(e)}};
+return G})();
+</script>
+<script>
+/* ---------- Sonido ----------
+   Todo vive en sonidos.mp3 y aquí está dónde empieza y cuánto dura cada uno.
+   Grabaciones reales: gallinas (felix.blume, eksaa) y gallo (jsbarrett) de Freesound vía ESC-50, CC0; lobo del proyecto Moodist (Pixabay o CC0);
+   cuerda, marimba, cencerros, maderas, tambores, matraca, flexátono y silbato de la Versilian Community Sample Library, CC0;
+   telas, cartas y pisadas de Kenney, CC0. Las frases, el crujido y el soplo se armaron para este juego.
+   Regla: al ver una palabra suena igual para todos. Nada de aquí sabe quién es el impostor hasta que el juego lo dice. */
+window.SFX=(()=>{
+const DONDE={"toc": [0.1, 0.11], "poc": [0.35, 0.211], "poc2": [0.7006, 0.223], "zas": [1.064, 0.45], "nido": [1.654, 0.54], "crac": [2.334, 0.5], "crac2": [2.974, 0.5], "clac": [3.614, 0.32], "tic": [4.074, 0.2], "tac": [4.414, 0.2], "uno": [4.754, 0.4], "latigo": [5.294, 0.7], "minuto": [6.134, 1.3], "aviso": [7.574, 1.1], "mal": [8.814, 0.55], "mazo": [9.504, 0.8], "nota": [10.444, 0.62], "pluma": [11.204, 0.58], "cacareo": [11.924, 1.62], "salida": [13.684, 2.15], "redoble": [15.974, 2.32], "atrapado": [18.434, 3.6], "inocente": [22.174, 3.75], "gallo": [26.064, 2.65], "fiesta": [28.854, 3.6], "aullido": [32.594, 4.45]};
+const X={on:true};let ac,bus,buf;const vivos=[];
+/* si el archivo no llega, quedan unos tonos de respaldo para lo indispensable */
+const TONO={gallo:[[880,0,.2],[880,.3,.2],[1175,.6,.5]],tic:[[520,0,.06]],tac:[[430,0,.06]],latigo:[[880,0,.3]],salida:[[392,.1,.15],[494,.29,.15],[587,.48,.15],[784,.67,.3]],fiesta:[[523,0,.18],[659,.16,.18],[784,.32,.4]],aullido:[[392,0,.22],[330,.2,.22],[262,.4,.5]],atrapado:[[440,1.25,.15],[660,1.4,.35]],inocente:[[300,1.25,.2],[200,1.45,.4]],aviso:[[740,0,.09],[988,.1,.16]],mal:[[180,0,.18],[140,.2,.3]]};
+fetch('sonidos.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new(window.OfflineAudioContext||webkitOfflineAudioContext)(1,1,44100).decodeAudioData(b)).then(b=>{buf=b;X.listo=true}).catch(()=>{X.listo=false});
+const abre=()=>{
+ if(!X.on)return false;
+ try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=6;c.attack.value=.002;c.release.value=.18;bus=ac.createGain();bus.connect(c).connect(ac.destination)}return true}catch{return false}};
+/* v volumen, r velocidad y tono, en segundos de espera, desde qué segundo del sonido */
+X.play=(n,o)=>{try{toca(n,o)}catch{}}; /* si el audio falla, el juego sigue mudo: un sonido nunca debe trabar un botón */
+const toca=(n,o)=>{
+ if(!abre())return;if(ac.state==='running')return suena(n,o);
+ /* si el audio estaba dormido, suena solo si despierta enseguida: nada se queda en fila para tronar después */
+ const t=performance.now();ac.resume().then(()=>{if(performance.now()-t<500)suena(n,o)}).catch(()=>{})};
+const suena=(n,{v=1,r=1,en=0,desde=0}={})=>{
+ const t=ac.currentTime+en,g=ac.createGain();g.gain.value=v;g.connect(bus);
+ if(!buf){for(const[f,a,d]of TONO[n]||[]){if(a<desde)continue;const o=ac.createOscillator(),q=ac.createGain(),b=t+a-desde;o.type='triangle';o.frequency.value=f*r;q.gain.setValueAtTime(.0001,b);q.gain.exponentialRampToValueAtTime(.3,b+.02);q.gain.exponentialRampToValueAtTime(.0001,b+d);o.connect(q).connect(g);o.start(b);o.stop(b+d+.05)}return}
+ const[a,d]=DONDE[n],s=ac.createBufferSource();s.buffer=buf;s.playbackRate.value=r;s.connect(g);s.start(t,a+desde,d-desde);
+ const h={n,s,g,d};vivos.push(h);s.onended=()=>{const i=vivos.indexOf(h);if(i>=0)vivos.splice(i,1)}};
+const calla=(h,f)=>{const t=ac.currentTime;try{h.g.gain.setValueAtTime(h.g.gain.value,t);h.g.gain.linearRampToValueAtTime(0,t+f);h.s.stop(t+f+.02)}catch{}};
+X.stop=(...n)=>{for(const h of[...vivos])if(n.includes(h.n))calla(h,.06)};
+/* al cambiar de pantalla se apagan los largos; los cortitos terminan solos */
+X.largos=()=>{for(const h of[...vivos])if(h.d>1)calla(h,.22)};
+X.mudo=m=>{X.on=!m;if(m&&ac)for(const h of[...vivos])calla(h,.08)};
+return X})();
+</script>
+<script>
+{
+/* Grupo, tema (también es la pista del impostor) y sus palabras */
+const TEMAS=[
+["Vida diaria", "Cosas de la casa", "Sofá,Cama,Almohada,Cobija,Colchón,Sábana,Edredón,Buró,Clóset,Ropero,Cajón,Espejo,Lámpara,Foco,Vela,Veladora,Cortina,Persiana,Alfombra,Tapete,Cojín,Mecedora,Sillón,Comedor,Mantel,Florero,Maceta,Portarretratos,Reloj de pared,Despertador,Ventilador,Boiler,Tinaco,Tanque de gas,Garrafón,Regadera,Excusado,Lavabo,Jabonera,Toalla,Papel de baño,Cesto de ropa sucia,Escoba,Recogedor,Trapeador,Cubeta,Plumero,Aspiradora,Lavadora,Tendedero,Pinza de ropa,Gancho de ropa,Plancha,Burro de planchar,Costurero,Aguja,Hilo,Botón,Bote de basura,Interruptor de luz,Enchufe,Extensión eléctrica,Timbre,Puerta,Ventana,Cerradura,Llave,Candado,Escalera,Barandal,Azotea,Patio,Cochera,Balcón,Sótano,Ático,Chimenea,Hamaca,Repisa,Perchero,Paraguas,Cerillos,Encendedor,Pilas,Linterna,Matamoscas,Insecticida,Caja fuerte,Alcancía,Abanico,Cuna,Litera,Aire acondicionado,Tapete de bienvenida"],
+["Vida diaria", "Cocina", "Sartén,Olla,Olla exprés,Cazuela,Comal,Molcajete,Metate,Licuadora,Batidora,Microondas,Estufa,Horno,Refrigerador,Congelador,Tostador,Cafetera,Tetera,Cuchara,Tenedor,Cuchillo,Cucharón,Espátula,Colador,Rallador,Pelapapas,Abrelatas,Sacacorchos,Destapador,Exprimidor de limones,Tortillero,Tortilladora,Servilleta,Plato hondo,Taza,Vaso,Copa,Popote,Jarra,Termo,Tóper,Lonchera,Charola,Tabla de picar,Rodillo de cocina,Molde para pastel,Delantal,Guante de cocina,Salero,Azucarera,Estropajo,Lavatrastes,Escurridor,Papel aluminio,Molinillo,Palillo de dientes,Báscula de cocina,Parrilla,Asador,Hielera,Vitrolero,Vajilla,Palitos chinos,Embudo,Freidora de aire,Vaporera,Recetario,Alacena,Trapo de cocina"],
+["Vida diaria", "Ropa y accesorios", "Camisa,Playera,Blusa,Suéter,Chamarra,Abrigo,Chaleco,Saco,Corbata,Corbata de moño,Vestido,Falda,Minifalda,Pantalón de mezclilla,Shorts,Pijama,Bata de baño,Calcetines,Medias,Calzones,Bóxer,Brasier,Faja,Traje de baño,Bikini,Zapatos,Tenis,Botas,Huaraches,Chanclas,Tacones,Pantuflas,Zapatillas de ballet,Gorra,Sombrero,Boina,Gorro,Bufanda,Guantes,Rebozo,Poncho,Huipil,Guayabera,Cinturón,Tirantes,Lentes,Lentes de sol,Reloj de pulsera,Anillo,Collar,Pulsera,Aretes,Piercing,Diadema,Liga para el cabello,Bolsa de mano,Mochila,Cartera,Monedero,Maleta,Cangurera,Pañuelo,Velo de novia,Uniforme,Overol,Impermeable,Cierre,Bolsillo,Encaje,Lentejuelas,Pasamontañas,Antifaz,Disfraz,Peluca,Kimono,Falda escocesa,Toga,Esmoquin,Mallas,Sudadera,Agujetas,Calcetín sin par,Tatuaje,Talla,Probador"],
+["Vida diaria", "Herramientas y construcción", "Martillo,Clavo,Tornillo,Desarmador,Taladro,Serrucho,Pinzas,Llave inglesa,Cinta métrica,Lija,Brocha,Bote de pintura,Pala,Pico,Carretilla,Cemento,Ladrillo,Varilla,Grúa,Excavadora,Casco,Soldadora,Hacha,Machete,Sierra eléctrica,Yunque,Tuerca,Cadena,Cuerda,Polea,Palanca,Andamio,Taquete,Manguera,Tubería,Llave de agua,Fusible,Cable,Cinta de aislar,Cinta adhesiva,Pegamento,Silicón,Azulejo,Teja,Yeso,Alambre,Bisagra,Gato hidráulico,Compresor,Bomba de agua,Engrane,Resorte,Imán,Navaja,Cúter,Cincel,Podadora,Mezcladora de cemento,Plano de una casa,Cimientos,Viga,Techo de lámina,Caja de herramientas,Escalera de tijera"],
+["Vida diaria", "Tecnología e internet", "Celular,Computadora,Laptop,Tableta,Teclado,Ratón de computadora,Pantalla,Impresora,Bocina,Audífonos,Micrófono,Cámara de fotos,Memoria USB,Disco duro,Módem,Wifi,Bluetooth,Cargador,Batería,Control remoto,Televisión,Radio,Consola de videojuegos,Realidad virtual,Robot,Dron,GPS,Reloj inteligente,Asistente de voz,Inteligencia artificial,Algoritmo,Código QR,Contraseña,Correo electrónico,Correo no deseado,Virus de computadora,Hacker,Página web,Buscador,Aplicación,Red social,Selfie,Emoji,Meme,Sticker,Hashtag,Me gusta,Seguidores,Influencer,Youtuber,Podcast,Videollamada,Nota de voz,Mensaje de texto,Grupo de WhatsApp,Notificación,Modo avión,Captura de pantalla,Filtro de fotos,Actualización,Descarga,Pixel,Holograma,Impresora 3D,Código de barras,Cajero automático,Calculadora,Fax,Disquete,Casete,Disco de vinilo,Videocasetera,Teléfono de disco,Máquina de escribir,Telégrafo,Antena,Huella digital,Reconocimiento facial,Criptomoneda,Papelera de reciclaje,Captcha,Palo para selfies,Historia de Instagram,TikTok,Netflix,Google,Modo oscuro,Señal,Datos móviles,Ícono,Protector de pantalla"],
+["Vida diaria", "Juguetes y juegos", "Muñeca,Oso de peluche,Carrito de juguete,Pelota,Trompo,Yoyo,Balero,Canicas,Papalote,Matatena,Resbaladilla,Columpio,Sube y baja,Pasamanos,Carrusel,Brincolín,Arenero,Rompecabezas,Bloques de construcción,Cubo de Rubik,Plastilina,Slime,Burbujas de jabón,Globo,Pistola de agua,Patines,Patineta,Patín del diablo,Bicicleta,Triciclo,Escondidas,Las traes,Encantados,Avioncito,Basta,Gato (el juego),Ahorcado,Adivinanza,Trabalenguas,Piedra papel o tijera,Lotería,Dominó,Ajedrez,Damas chinas,Baraja,Póker,Dados,Serpientes y escaleras,Monopoly,Jenga,Memorama,UNO,Billar,Futbolito,Boliche,Dardos,Maquinitas,Videojuego,Sopa de letras,Crucigrama,Sudoku,Casa de muñecas,Soldaditos,Títere,Marioneta,Carrera de costales,Jalar la cuerda,Juego de las sillas,Quemados,Karaoke,Juego de rol,Resortera,Teléfono descompuesto,Verdad o reto,Caras y gestos,Gallina ciega,Doña Blanca,Máquina de peluches,Scalextric,Lego,Tazos,Hula hula"],
+["Vida diaria", "Escuela y oficina", "Lápiz,Pluma,Goma de borrar,Sacapuntas,Regla,Compás,Cuaderno,Libro,Pizarrón,Gis,Plumón,Pupitre,Escritorio,Recreo,Tarea,Examen,Acordeón para copiar,Calificación,Boleta,Director de la escuela,Salón de clases,Homenaje a la bandera,Graduación,Kínder,Primaria,Secundaria,Preparatoria,Universidad,Beca,Tesis,Matemáticas,Geografía,Biología,Química,Física,Educación física,Diccionario,Enciclopedia,Mapa,Globo terráqueo,Maqueta,Cartulina,Tijeras,Crayola,Acuarelas,Engrapadora,Clip,Perforadora,Carpeta,Archivero,Notas adhesivas,Sobre,Sello,Agenda,Calendario,Junta de trabajo,Oficina,Jefe,Currículum,Entrevista de trabajo,Quincena,Horas extra,Renuncia,Vacaciones,Reloj checador,Gafete,Elevador,Fotocopiadora,Proyector,Excursión,Junta de padres,Lista de asistencia,Retardo,Reprobar,Tablas de multiplicar,Dictado,Ortografía,Firma,Contrato,Banca de la escuela,Cooperativa escolar,Clase en línea,Trabajo en equipo,Extraordinario,Servicio social,Título profesional"],
+["Vida diaria", "Transporte y calle", "Coche,Camioneta,Autobús,Combi,Taxi,Motocicleta,Tren,Metro,Tranvía,Avión,Avioneta,Helicóptero,Globo aerostático,Paracaídas,Barco,Crucero,Velero,Lancha,Canoa,Kayak,Submarino,Moto acuática,Trajinera,Góndola,Cohete,Nave espacial,Ambulancia,Patrulla,Camión de bomberos,Camión de la basura,Tráiler,Tractor,Carreta,Carruaje,Teleférico,Mototaxi,Silla de ruedas,Carriola,Cuatrimoto,Carro de carreras,Limusina,Convertible,Tanque de guerra,Pipa de agua,Casa rodante,Semáforo,Tope,Bache,Glorieta,Autopista,Caseta de cobro,Estacionamiento,Parquímetro,Multa de tránsito,Licencia de manejo,Tráfico,Choque,Llanta ponchada,Volante,Claxon,Cinturón de seguridad,Bolsa de aire,Espejo retrovisor,Parabrisas,Cajuela,Freno de mano,Motor,Placas,Ancla,Remo,Salvavidas inflable,Boleto de avión,Pasaporte,Turbulencia,Uber,Banqueta,Alcantarilla,Cruce peatonal,Puente peatonal,Señal de alto,Ciclovía,Poste de luz,Parada de camión,Vuelta en U,Coladera,Arrancones,Gasolina"],
+["Vida diaria", "El cuerpo", "Cabeza,Cabello,Ceja,Pestaña,Ojo,Nariz,Boca,Labios,Lengua,Diente,Muela del juicio,Oreja,Cachete,Barbilla,Barba,Bigote,Cuello,Garganta,Hombro,Brazo,Codo,Mano,Pulgar,Uña,Pecho,Espalda,Cintura,Ombligo,Panza,Cadera,Pompis,Pierna,Rodilla,Tobillo,Pie,Talón,Dedo gordo del pie,Corazón,Pulmones,Estómago,Hígado,Riñón,Cerebro,Intestino,Vejiga,Hueso,Costilla,Columna vertebral,Cráneo,Esqueleto,Músculo,Bíceps,Vena,Sangre,Piel,Lunar,Pecas,Arruga,Cicatriz,Canas,Calvicie,Lágrima,Sudor,Saliva,Moco,Lagaña,Hoyuelo,Estornudo,Hipo,Eructo,Bostezo,Ronquido,Tos,Cosquillas,Piel de gallina,Pupila,Axila,Nudillo,Pantorrilla,Nuca,Paladar,Encía,Tímpano,Puño,Copete,Fleco,Trenza,Rastas,Patilla"],
+["Vida diaria", "Salud y arreglo personal", "Cepillo de dientes,Pasta de dientes,Hilo dental,Jabón,Champú,Desodorante,Perfume,Crema para manos,Bloqueador solar,Rastrillo de afeitar,Peine,Secadora de pelo,Cortaúñas,Maquillaje,Lápiz labial,Rímel,Esmalte de uñas,Cotonete,Algodón,Pañal,Toallitas húmedas,Gel antibacterial,Cubrebocas,Termómetro,Jeringa,Vacuna,Pastilla,Jarabe para la tos,Curita,Venda,Muletas,Estetoscopio,Radiografía,Receta médica,Gripa,Fiebre,Dolor de cabeza,Alergia,Varicela,Caries,Brackets,Dentadura postiza,Lentes de contacto,Operación,Anestesia,Análisis de sangre,Ultrasonido,Parto,Sala de espera,Inyección,Vitamina,Dieta,Insomnio,Cruda,Mareo,Calambre,Moretón,Ampolla,Torcedura,Empacho,Chipote,Temazcal,Masaje,Acupuntura,Siesta,Primeros auxilios,Camilla,Marcapasos,Báscula,Tinte de pelo,Uñas postizas,Pestañas postizas,Depilación,Mascarilla facial,Orzuelo,Diarrea,Vómito,Chequeo médico,Trasplante,Prótesis,Aparato auditivo"],
+["Comida", "Comida mexicana", "Tacos al pastor,Tacos de canasta,Tacos dorados,Pozole,Menudo,Birria,Carnitas,Barbacoa,Cochinita pibil,Mole,Chiles en nogada,Chile relleno,Tamales,Enchiladas,Enfrijoladas,Chilaquiles,Huevos rancheros,Quesadilla,Sope,Gordita,Tlayuda,Tostada,Flautas,Burrito,Torta ahogada,Pambazo,Guacamole,Pico de gallo,Salsa verde,Frijoles charros,Frijoles refritos,Arroz rojo,Sopa de fideo,Caldo de pollo,Pescado zarandeado,Ceviche,Aguachile,Coctel de camarón,Carne asada,Arrachera,Chorizo,Machaca,Cecina,Chicharrón,Elote,Esquites,Nopal,Huitlacoche,Escamoles,Queso fundido,Queso Oaxaca,Tortilla,Totopos,Bolillo,Pan dulce,Concha,Chile jalapeño,Chile habanero,Chile chipotle,Capirotada,Molletes,Marquesita,Cabrito,Carne en su jugo,Tacos de pescado,Dorilocos,Chamoy,Guajolota,Sopa de tortilla,Rajas con crema,Picadillo,Tacos de guisado,Chapulines con limón,Puerco en salsa verde,Tortitas de papa,Caldo de res,Salsa macha,Birote,Gringa,Alambre de carne"],
+["Comida", "Comida del mundo", "Pizza,Hamburguesa,Hot dog,Papas a la francesa,Nuggets,Alitas,Espagueti,Lasaña,Ravioles,Sushi,Ramen,Arroz frito,Rollo primavera,Curry,Falafel,Hummus,Kebab,Paella,Tortilla española,Jamón serrano,Croquetas,Gazpacho,Fondue,Cuernito,Baguette,Omelette,Waffle,Hot cakes,Cereal,Granola,Avena,Yogur,Pan tostado,Sándwich,Ensalada César,Puré de papa,Sopa de lentejas,Costillas BBQ,Pollo rostizado,Salmón,Atún,Langosta,Caviar,Arepa,Empanada,Pupusa,Nachos,Pretzel,Queso,Mantequilla,Mayonesa,Cátsup,Mostaza,Salsa de soya,Huevo cocido,Huevo estrellado,Tocino,Salchicha,Salami,Harina,Aceite de oliva,Vinagre,Azúcar,Sal,Pimienta,Canela,Vainilla,Miel,Mermelada,Crema de cacahuate,Orégano,Comida rápida,Bufet,Albóndigas,Sopa instantánea,Pan de ajo,Queso azul,Papas fritas de bolsa,Aros de cebolla,Carne molida,Comida china,Pan de caja,Wasabi,Tofu,Brocheta,Milanesa"],
+["Comida", "Frutas y verduras", "Manzana,Plátano,Naranja,Mandarina,Limón,Toronja,Uva,Fresa,Frambuesa,Zarzamora,Mora azul,Cereza,Durazno,Ciruela,Chabacano,Pera,Piña,Mango,Papaya,Sandía,Melón,Coco,Kiwi,Guayaba,Granada,Higo,Tuna,Pitaya,Mamey,Guanábana,Maracuyá,Tamarindo,Jícama,Tejocote,Caña de azúcar,Aceituna,Aguacate,Jitomate,Tomate verde,Cebolla,Ajo,Papa,Camote,Zanahoria,Betabel,Rábano,Lechuga,Espinaca,Repollo,Brócoli,Coliflor,Calabaza,Calabacita,Pepino,Berenjena,Pimiento morrón,Chile poblano,Chícharos,Ejotes,Habas,Garbanzos,Lentejas,Frijoles,Champiñones,Apio,Perejil,Cilantro,Hierbabuena,Epazote,Jengibre,Alcachofa,Espárragos,Chayote,Nuez,Almendra,Cacahuates,Pistaches,Avellana,Pasas,Dátil,Semillas de girasol,Pepitas,Lichi,Carambolo,Membrillo,Mazorca,Fruta podrida,Ensalada de frutas"],
+["Comida", "Dulces y postres", "Pastel,Pastel de tres leches,Pay de limón,Pay de queso,Flan,Gelatina,Arroz con leche,Helado,Nieve de garrafa,Paleta de hielo,Raspado,Chamoyada,Churros,Dona,Galleta,Brownie,Panquecito,Rol de canela,Chocolate,Bombón,Chicle,Paleta de caramelo,Algodón de azúcar,Palanqueta,Mazapán,Cocada,Alegría de amaranto,Obleas,Cajeta,Ate con queso,Jamoncillo,Borrachitos,Gomitas,Palomitas,Trufa,Tiramisú,Merengue,Banana split,Fresas con crema,Plátanos fritos,Crepas,Chongos zamoranos,Calabaza en tacha,Pan de muerto,Polvorón,Mantecadas,Cono de helado,Duraznos en almíbar,Miel de maple,Leche condensada,Crema batida,Chispas de chocolate,Betún,Muégano,Chocolate blanco,Nutella,Dulce de tamarindo,Pelón Pelo Rico,Bubulubu,Fuente de chocolate,Mostachón,Bolis,Gaznate,Pan de elote"],
+["Comida", "Bebidas", "Agua,Agua mineral,Agua de jamaica,Agua de horchata,Agua de coco,Refresco,Coca-Cola,Jugo de naranja,Jugo verde,Licuado,Malteada,Café,Café de olla,Capuchino,Té de manzanilla,Té helado,Chocolate caliente,Atole,Champurrado,Leche,Chocomilk,Bebida energética,Limonada,Tejuino,Tepache,Pulque,Tequila,Mezcal,Cerveza,Michelada,Clamato,Vino tinto,Champaña,Sidra,Ron,Whisky,Vodka,Margarita,Mojito,Piña colada,Sangría,Cantarito,Rompope,Hielos,Caballito de tequila,Tarro,Barra libre,Suero oral,Biberón,Cantimplora,Agua de la llave,Frappé,Yakult,Descorche"],
+["Naturaleza", "Animales", "Perro,Gato,Caballo,Burro,Vaca,Toro,Cerdo,Borrego,Chivo,Conejo,Hámster,Ratón,Rata,Ardilla,Castor,Puercoespín,Erizo,Topo,Murciélago,Zorro,Lobo,Coyote,Oso,Oso polar,Oso panda,Mapache,Zorrillo,Tlacuache,Armadillo,Nutria,León,Tigre,Leopardo,Guepardo,Jaguar,Puma,Hiena,Elefante,Rinoceronte,Hipopótamo,Jirafa,Cebra,Camello,Llama,Alpaca,Venado,Alce,Búfalo,Chango,Gorila,Orangután,Perezoso,Koala,Canguro,Ornitorrinco,Foca,Morsa,Delfín,Ballena,Orca,Manatí,Cocodrilo,Iguana,Lagartija,Camaleón,Dragón de Komodo,Tortuga,Víbora de cascabel,Cobra,Anaconda,Rana,Sapo,Ajolote,Suricata,Oso hormiguero,Mula,Poni,Cuyo,Hurón,Xoloitzcuintle,Perro chihuahua,Dálmata,Perro salchicha,Perro callejero,Mamut,Dinosaurio,Tiranosaurio,Velociraptor,Tigre dientes de sable,Lince,Cachorro,Pastor alemán,Gato siamés"],
+["Naturaleza", "Aves, mar y bichos", "Gallina,Gallo,Pollito,Pato,Ganso,Cisne,Guajolote,Pavo real,Paloma,Gorrión,Canario,Perico,Guacamaya,Tucán,Colibrí,Cuervo,Zopilote,Águila,Halcón,Búho,Lechuza,Pelícano,Gaviota,Flamenco,Garza,Cigüeña,Pingüino,Avestruz,Pájaro carpintero,Quetzal,Tiburón,Tiburón martillo,Pez payaso,Pez globo,Pez espada,Pez dorado,Piraña,Mantarraya,Anguila,Caballito de mar,Estrella de mar,Pulpo,Calamar,Medusa,Cangrejo,Camarón,Almeja,Ostión,Caracol,Babosa,Lombriz,Sanguijuela,Mosca,Mosquito,Abeja,Avispa,Abejorro,Hormiga,Cucaracha,Grillo,Chapulín,Cigarra,Catarina,Escarabajo,Mariposa,Mariposa monarca,Polilla,Oruga,Libélula,Luciérnaga,Mantis religiosa,Araña,Tarántula,Viuda negra,Alacrán,Ciempiés,Cochinilla,Pulga,Piojo,Garrapata,Chinche,Termita,Coral,Erizo de mar,Telaraña,Panal,Nido,Hormiguero,Gusano,Jaiba,Pluma de ave,Pecera,Caparazón"],
+["Naturaleza", "Plantas y jardín", "Árbol,Rosa,Girasol,Tulipán,Clavel,Orquídea,Lirio,Violeta,Jazmín,Lavanda,Bugambilia,Cempasúchil,Alcatraz,Jacaranda,Diente de león,Amapola,Flor de loto,Cactus,Maguey,Sábila,Palmera,Pino,Roble,Sauce llorón,Ahuehuete,Bambú,Enredadera,Helecho,Musgo,Pasto,Trébol de cuatro hojas,Hongo,Planta carnívora,Bonsái,Semilla,Raíz,Tronco,Rama,Hoja,Espina,Pétalo,Polen,Cosecha,Huerto,Invernadero,Jardín,Milpa,Trigo,Maíz,Cacao,Tabaco,Ortiga,Alga marina,Savia,Ramo de flores,Corona de flores,Pasto sintético,Espantapájaros,Composta,Flor de calabaza,Suculenta,Fertilizante,Flor marchita,Planta artificial,Leña"],
+["Naturaleza", "Clima y paisaje", "Sol,Lluvia,Llovizna,Tormenta,Relámpago,Trueno,Granizo,Nieve,Avalancha,Neblina,Nube,Arcoíris,Viento,Huracán,Tornado,Sequía,Inundación,Ola de calor,Frente frío,Terremoto,Tsunami,Volcán,Lava,Montaña,Cañón,Cueva,Acantilado,Valle,Desierto,Duna,Oasis,Bosque,Selva,Pantano,Río,Arroyo,Cascada,Lago,Cenote,Mar,Ola,Playa,Arena,Isla,Península,Arrecife,Iceberg,Glaciar,Géiser,Aguas termales,Barranca,Sendero,Piedra,Lodo,Polvo,Charco,Rocío,Amanecer,Atardecer,Medianoche,Primavera,Verano,Otoño,Invierno,Sombra,Eco,Marea,Horizonte,Pronóstico del tiempo,Arena movediza,Incendio forestal,Espejismo,Escarcha,Humedad,Remolino,Precipicio"],
+["Naturaleza", "El espacio", "Luna,Luna llena,Estrella,Estrella fugaz,Constelación,Galaxia,Vía Láctea,Agujero negro,Planeta,Mercurio,Venus,La Tierra,Marte,Júpiter,Saturno,Urano,Neptuno,Plutón,Asteroide,Meteorito,Cometa,Eclipse,Astronauta,Satélite,Estación espacial,Telescopio,Extraterrestre,Ovni,Big Bang,Supernova,Aurora boreal,Traje espacial,Cráter,Órbita,Signo zodiacal,Horóscopo,Año luz,Observatorio,Viaje a la Luna,NASA,Gravedad cero,Cara oculta de la Luna,Lluvia de estrellas,Luna de sangre,Despegue"],
+["Lugares", "Lugares y edificios", "Casa,Departamento,Hospital,Farmacia,Supermercado,Mercado,Tianguis,Panadería,Tortillería,Taquería,Carnicería,Pescadería,Papelería,Ferretería,Peluquería,Salón de belleza,Spa,Lavandería,Restaurante,Cafetería,Bar,Cantina,Antro,Cine,Teatro,Museo,Biblioteca,Librería,Zoológico,Acuario,Circo,Feria,Parque de diversiones,Montaña rusa,Rueda de la fortuna,Casa de los espejos,Parque,Kiosco,Iglesia,Catedral,Convento,Panteón,Funeraria,Banco,Casa de empeño,Oficina de correos,Presidencia municipal,Estación de policía,Cárcel,Juzgado,Estación de bomberos,Aeropuerto,Central de autobuses,Estación de tren,Puerto,Muelle,Faro,Gasolinera,Taller mecánico,Autolavado,Estadio,Gimnasio,Alberca,Cancha de futbol,Hotel,Campamento,Cabaña,Rancho,Granja,Establo,Castillo,Palacio,Rascacielos,Puente,Túnel,Fábrica,Bodega,Mina,Laboratorio,Callejón,Centro comercial,Tienda de la esquina,Tienda de mascotas,Juguetería,Heladería,Florería,Veterinaria,Guardería,Asilo de ancianos,Orfanato,Embajada,Frontera,Casino,Pista de hielo,Baño público,Laberinto,Planta nuclear,Presa,Molino de viento,Ruinas,Casa embrujada,Casa del árbol,Iglú,Búnker,Balneario,Tobogán,Notaría,Cuartel,Escenario,Vestidor"],
+["Lugares", "Países", "México,Estados Unidos,Canadá,Guatemala,Cuba,República Dominicana,Jamaica,Costa Rica,Panamá,Colombia,Venezuela,Ecuador,Perú,Bolivia,Chile,Argentina,Uruguay,Paraguay,Brasil,España,Portugal,Francia,Italia,Alemania,Suiza,Austria,Bélgica,Países Bajos,Inglaterra,Escocia,Irlanda,Suecia,Noruega,Finlandia,Dinamarca,Islandia,Polonia,Grecia,Turquía,Rusia,Ucrania,Croacia,Hungría,Rumania,Egipto,Marruecos,Nigeria,Kenia,Sudáfrica,Madagascar,Etiopía,Arabia Saudita,Israel,Irán,India,Nepal,Tailandia,Vietnam,Indonesia,Filipinas,China,Japón,Corea del Sur,Corea del Norte,Australia,Nueva Zelanda,El Salvador,Honduras,Nicaragua,Belice,Qatar,Mónaco"],
+["Lugares", "Ciudades y monumentos", "París,Londres,Nueva York,Los Ángeles,Las Vegas,Miami,San Francisco,Hollywood,Roma,Venecia,Madrid,Barcelona,Berlín,Ámsterdam,Moscú,Estambul,Atenas,El Cairo,Jerusalén,Dubái,Tokio,Pekín,Hong Kong,Río de Janeiro,Buenos Aires,La Habana,Torre Eiffel,Estatua de la Libertad,Big Ben,Coliseo romano,Torre de Pisa,Pirámides de Egipto,Esfinge,Muralla china,Taj Mahal,Machu Picchu,Cristo Redentor,Sagrada Familia,Stonehenge,Golden Gate,Museo del Louvre,Times Square,Isla de Pascua,Cataratas del Niágara,Gran Cañón,Monte Everest,Río Amazonas,Desierto del Sahara,Antártida,Polo Norte,Triángulo de las Bermudas,Disneylandia,El Vaticano,Canal de Panamá,Islas Galápagos,Hawái,Alaska,Mar Caribe,Mar Muerto,Río Nilo,Siberia,Chernóbil,Área 51,La Casa Blanca,Monte Rushmore,Catedral de Notre Dame,Muro de Berlín,Océano Pacífico,Línea del ecuador,Transilvania,Chicago,Orlando"],
+["Lugares", "Rincones de México", "Ciudad de México,Guadalajara,Monterrey,Puebla,Tijuana,Cancún,Acapulco,Puerto Vallarta,Mazatlán,Los Cabos,Mérida,Oaxaca,Guanajuato,San Miguel de Allende,Querétaro,Zacatecas,Veracruz,Morelia,Barrancas del Cobre,Chiapas,Yucatán,Jalisco,Sinaloa,Sonora,Michoacán,Baja California,Tulum,Chichén Itzá,Teotihuacán,Monte Albán,Palenque,Xochimilco,Coyoacán,Bosque de Chapultepec,Tepito,Plaza Garibaldi,El Zócalo,Ángel de la Independencia,Palacio de Bellas Artes,Torre Latinoamericana,Estadio Azteca,Basílica de Guadalupe,Catedral de Guadalajara,Lago de Chapala,Ajijic,Tequila (el pueblo),Tlaquepaque,Tonalá,Popocatépetl,Nevado de Toluca,Cañón del Sumidero,Hierve el Agua,Cozumel,Islas Marietas,Laguna de Bacalar,Tepoztlán,Pueblo mágico,Huasteca potosina,Golfo de México,San Juan de Dios,Janitzio,Sayulita,Mazamitla,Tapalpa,Taxco,Puerto Escondido,Museo Nacional de Antropología,Isla Mujeres,Hospicio Cabañas,La Minerva,Callejón del Beso"],
+["Gente y cultura", "Oficios", "Doctor,Enfermera,Dentista,Cirujano,Veterinario,Psicólogo,Maestra,Abogado,Juez,Contador,Ingeniero,Arquitecto,Albañil,Plomero,Electricista,Carpintero,Herrero,Pintor,Mecánico,Jardinero,Campesino,Pescador,Carnicero,Panadero,Chef,Mesero,Cantinero,Taquero,Barista,Cajera,Vendedor ambulante,Taxista,Chofer,Trailero,Repartidor,Cartero,Piloto,Azafata,Marinero,Capitán de barco,Soldado,Policía,Detective,Bombero,Paramédico,Guardia de seguridad,Salvavidas,Conserje,Niñera,Sastre,Costurera,Zapatero,Peluquero,Maquillista,Modelo,Actor,Cantante,Mariachi,DJ,Bailarina,Payaso,Mago,Malabarista,Mimo,Comediante,Fotógrafo,Director de cine,Periodista,Locutor,Escritor,Poeta,Traductor,Bibliotecaria,Diseñador,Animador,Programador,Científico,Arqueólogo,Secretaria,Gerente,Empresario,Político,Presidente,Embajador,Sacerdote,Monja,Futbolista,Luchador,Boxeador,Torero,Árbitro,Entrenador,Minero,Leñador,Apicultor,Relojero,Cerrajero,Fumigador,Barrendero,Lavacoches,Viene viene,Organillero,Globero,Guía de turistas,Espía,Ladrón,Pirata,Vidente,Sepulturero,Buzo,Paracaidista,Domador de leones,Tatuador,Doble de acción,Partera,Bolero,Voceador,Ventrílocuo,Cazador,Crítico de cine,Trabajadora social,Meteorólogo,Astrónomo,Tapicero"],
+["Gente y cultura", "Familia y tipos de gente", "Mamá,Papá,Abuela,Abuelo,Bisabuela,Hermano mayor,Hijo único,Gemelos,Primo,Tía,Suegra,Nuera,Yerno,Cuñado,Sobrino,Padrino,Madrina,Ahijado,Compadre,Novio,Esposa,Ex,Viuda,Padrastro,Bebé,Adolescente,Quinceañera,Vecino,Compañero de cuarto,Mejor amigo,Cliente,Turista,Extranjero,Tocayo,Invitado,Colado en la fiesta,Chismosa,Mentiroso,Presumido,Tacaño,Flojo,Enojón,Llorón,Miedoso,Coqueto,Celoso,Distraído,Dormilón,Tragón,Bromista,Metiche,Terco,Zurdo,Genio,Héroe,Villano,Testigo,Náufrago,Millonario,Vagabundo,Rey,Reina,Príncipe,Princesa,Fan,Paparazzi,Hippie,Rockero,Godínez,Vegetariano,Sonámbulo,Ermitaño,Huérfano,Alma gemela,Enemigo,Amigo imaginario,Clon,Público,Oveja negra,Hijo consentido,Aguafiestas,Mala copa,Sabelotodo,Caballero,Rival,Líder,Copión,Desconocido,Nuevo rico,Chaparro,Pelirrojo,Aprendiz,Cómplice"],
+["Gente y cultura", "Deportes", "Futbol,Basquetbol,Voleibol,Beisbol,Futbol americano,Ping pong,Pádel,Golf,Hockey,Rugby,Boxeo,Lucha libre,Karate,Judo,Taekwondo,Esgrima,Sumo,Natación,Clavados,Nado sincronizado,Surf,Buceo,Esquí,Patinaje sobre hielo,Ciclismo,Fórmula 1,Carrera de caballos,Charrería,Jaripeo,Corrida de toros,Maratón,Salto con garrocha,Lanzamiento de jabalina,Carrera de relevos,Gimnasia,Yoga,Zumba,Pesas,Sentadillas,Abdominales,Escalada,Paracaidismo,Bungee,Tirolesa,Tiro con arco,Juego de pelota maya,Juegos Olímpicos,Mundial de Futbol,Super Bowl,Medalla de oro,Trofeo,Portero,Penalti,Tiro de esquina,Tarjeta roja,Fuera de lugar,Gol,Autogol,Jonrón,Nocaut,Empate,Tiempos extra,Porra,La ola,Mascota del equipo,Las Chivas,El América,Clásico nacional,Balón,Bate,Raqueta,Silbato,Cronómetro,Marcador,Espinilleras,Cuadrilátero,Podio,Antorcha olímpica,Quiniela,Medio tiempo,VAR,Caminadora,Trampolín,Meta,Récord mundial,Banca de suplentes,Campeón,Último lugar,Futbol llanero,Artes marciales,Cinta negra,Triatlón,Saque de banda"],
+["Gente y cultura", "Música y baile", "Guitarra,Guitarra eléctrica,Violín,Arpa,Piano,Acordeón,Tambor,Maracas,Pandero,Castañuelas,Platillos,Xilófono,Marimba,Flauta dulce,Trompeta,Tuba,Saxofón,Armónica,Gaita,Ukulele,Orquesta,Banda sinaloense,Coro,Director de orquesta,Dueto,Concierto,Canción de cuna,Serenata,Las Mañanitas,Himno Nacional,Cielito lindo,Rock,Reguetón,Cumbia,Salsa (el baile),Bachata,Corrido,Ranchera,Bolero romántico,Jazz,Rap,Reggae,Heavy metal,Punk,Música disco,Música clásica,Música electrónica,K-pop,Ópera,Vals,Tango,Ballet,Danzón,Quebradita,Zapateado,Jarabe tapatío,Break dance,Payaso de rodeo,Macarena,Partitura,Nota musical,Ritmo,Melodía,Silencio,Estribillo,Lista de canciones,Rocola,Playback,Desafinar,Chiflido,Aplausos,Encore,Bola disco,Pista de baile,Canción pegajosa,Boleto de concierto,Autógrafo,Baquetas,Amplificador,Vinil rayado,Solo de guitarra"],
+["Gente y cultura", "Cine, tele y videojuegos", "Titanic,Shrek,El Rey León,Harry Potter,Buscando a Nemo,Toy Story,Coco (la película),Jurassic Park,Spider-Man,Batman,Superman,Star Wars,Los Simpson,Bob Esponja,El Chavo del 8,Frozen,Pokémon,Dragon Ball,Scooby-Doo,Avatar,Cars,Los Increíbles,Matrix,King Kong,Terminator,Rocky,Barbie,Los Minions,El Señor de los Anillos,El Padrino,Forrest Gump,E.T.,Volver al futuro,Indiana Jones,James Bond,Rápidos y furiosos,Piratas del Caribe,Crepúsculo,Los juegos del hambre,El exorcista,Chucky,Los Cazafantasmas,Karate Kid,Los Vengadores,Iron Man,Hulk,Mujer Maravilla,El Guasón,Transformers,Monsters Inc.,Ratatouille,WALL-E,Up,Intensa-Mente,Moana,Encanto,La Bella y la Bestia,Aladdín,La Sirenita,Blancanieves,Cenicienta,Pinocho,Peter Pan,Dumbo,Bambi,Kung Fu Panda,La era de hielo,El Chapulín Colorado,Betty la fea,Rebelde,La rosa de Guadalupe,Friends,Stranger Things,Game of Thrones,Breaking Bad,El juego del calamar,The Walking Dead,Mickey Mouse,Bugs Bunny,Tom y Jerry,Los Picapiedra,Naruto,Sailor Moon,Los Caballeros del Zodiaco,Hello Kitty,Super Mario,Sonic,Minecraft,Pac-Man,Tetris,Telenovela,Noticiero,Comercial de tele,Película de terror,Película en 3D,Alfombra roja,Premio Óscar,Doblaje,Subtítulos,Efectos especiales,Pantalla verde,Final feliz,Spoiler,Maratón de series,Reality show,Programa de concursos,Caricatura,Anime,Documental,Tráiler de película,Película muda,Jefe final,Vidas extra"],
+["Gente y cultura", "Famosos de hoy y de siempre", "Frida Kahlo,Diego Rivera,Pancho Villa,Emiliano Zapata,Benito Juárez,Miguel Hidalgo,Moctezuma,Hernán Cortés,La Malinche,Sor Juana Inés de la Cruz,Cantinflas,Pedro Infante,María Félix,Chespirito,Juan Gabriel,José José,Vicente Fernández,Luis Miguel,Thalía,Selena,Shakira,Bad Bunny,Karol G,Ricky Martin,Jennifer Lopez,Michael Jackson,Madonna,Elvis Presley,Los Beatles,Freddie Mercury,Bob Marley,Taylor Swift,Beyoncé,Lady Gaga,Rihanna,Justin Bieber,Lionel Messi,Cristiano Ronaldo,Diego Maradona,Pelé,Hugo Sánchez,Checo Pérez,Canelo Álvarez,Michael Jordan,Usain Bolt,El Santo,Blue Demon,Leonardo DiCaprio,Brad Pitt,Angelina Jolie,Marilyn Monroe,Charles Chaplin,Tom Cruise,La Roca,Arnold Schwarzenegger,Salma Hayek,Eugenio Derbez,Guillermo del Toro,Steven Spielberg,Walt Disney,Albert Einstein,Isaac Newton,Galileo Galilei,Leonardo da Vinci,Pablo Picasso,Vincent van Gogh,Salvador Dalí,Mozart,Beethoven,William Shakespeare,Miguel de Cervantes,Gabriel García Márquez,Cleopatra,Julio César,Napoleón,Cristóbal Colón,Juana de Arco,Marie Curie,Gandhi,Nelson Mandela,Lady Di,Steve Jobs,Neil Armstrong,Tutankamón,Stephen Hawking,Charles Darwin,Nikola Tesla,Agatha Christie,Octavio Paz,Bruce Lee,Jackie Chan,Will Smith,Los Tigres del Norte,Rigo Tovar,Celia Cruz,Rocío Dúrcal,Tin Tan"],
+["Gente y cultura", "Cuentos, mitos y monstruos", "La Llorona,El Cucuy,Chupacabras,Nahual,Alebrije,La Catrina,Quetzalcóatl,Vampiro,Hombre lobo,Momia,Zombi,Frankenstein,Fantasma,Bruja,Duende,Hada madrina,Elfo,Ogro,Gigante,Cíclope,Minotauro,Centauro,Sirena,Unicornio,Pegaso,Dragón,Ave fénix,Monstruo del lago Ness,Pie Grande,Zeus,Hércules,Cupido,Caballo de Troya,Caja de Pandora,Talón de Aquiles,La Atlántida,Caperucita Roja,El lobo feroz,Los tres cochinitos,Ricitos de Oro,Hansel y Gretel,Rapunzel,La Bella Durmiente,El Gato con Botas,Pulgarcito,El patito feo,Robin Hood,El rey Arturo,Sherlock Holmes,Drácula,Don Quijote,El Principito,Alicia en el País de las Maravillas,El Mago de Oz,Tarzán,El Zorro (el justiciero),Genio de la lámpara,Varita mágica,Poción,Hechizo,Bola de cristal,Alfombra mágica,Manzana envenenada,Zapatilla de cristal,Ratón de los Dientes,Ángel de la guarda,Diablo,Ouija,Maldición,Amuleto,Mal de ojo,Martes 13,Gato negro,Herradura de la suerte,Viaje en el tiempo,Universo paralelo,Superhéroe,Invisibilidad,Telepatía,Leer la mano,Tarot,Había una vez,Beso de amor verdadero,La gallina de los huevos de oro,La tortuga y la liebre,Jinete sin cabeza,Muñeca embrujada,Isla del tesoro"],
+["Gente y cultura", "Arte y libros", "Escultura,Estatua,Mural,Grafiti,Retrato,Dibujo,Lienzo,Pincel,La Mona Lisa,La última cena,La noche estrellada,Origami,Mosaico,Vitral,Tejido,Bordado,Fotografía,Cómic,Manga,Novela,Cuento,Poema,Fábula,Leyenda,Autobiografía,Diario personal,Obra de teatro,Telón,Máscara,Improvisación,Portada,Separador de libros,Capítulo,La Biblia,Cien años de soledad,Romeo y Julieta,Pedro Páramo,Moby Dick,El laberinto de la soledad,Arquitectura,Logotipo,Animación,Arte abstracto,Subasta,Falsificación,Musa,Inspiración,Obra maestra,Pintura rupestre,Barro,Libro de cocina,Best seller,Dedicatoria,Punto final,Letra cursiva,Metáfora,Rima,Narrador,Protagonista,Moraleja,Museo de cera,Caleidoscopio,Pintura al óleo,Ensayo general,Miedo escénico"],
+["Gente y cultura", "Historia", "Edad de Piedra,Cavernícola,La rueda,Faraón,Jeroglífico,Imperio romano,Gladiador,Vikingo,Samurái,Ninja,Armadura,Espada,Escudo,Catapulta,Peste negra,Renacimiento,Descubrimiento de América,Carabela,Conquista de México,Los aztecas,Los mayas,Cabeza olmeca,Calendario azteca,Penacho,Independencia de México,Batalla de Puebla,Niños Héroes,Revolución mexicana,La Adelita,Porfirio Díaz,Revolución francesa,Guillotina,Revolución industrial,Máquina de vapor,Esclavitud,Guerra,Segunda Guerra Mundial,Guerra Fría,Bomba atómica,Llegada a la Luna,Pergamino,Imprenta,Brújula,Mapa del tesoro,Viejo Oeste,Vaquero,Trono,Corona,Democracia,Dictadura,Constitución,Bandera,Escudo nacional,Monumento,Fósil,Pangea,Terremoto del 85,Pandemia,Cuarentena,Huelga,Elecciones,Tratado de paz,Trinchera,Castillo de Chapultepec,Cañonazo,Barco pirata,Caballero medieval,Emperador,Siglo,Pirámide,Estatua ecuestre"],
+["Gente y cultura", "Fiestas y tradiciones", "Boda,Fiesta de quince años,Bautizo,Primera comunión,Cumpleaños,Baby shower,Despedida de soltera,Fiesta sorpresa,Fiesta de disfraces,Aniversario,Luna de miel,Pedida de mano,Día de Muertos,Altar de muertos,Calaverita de azúcar,Halloween,Día de las Madres,Día del Niño,San Valentín,Grito de Independencia,Desfile,Semana Santa,Carnaval,Fuegos artificiales,Voladores de Papantla,Danza de los Viejitos,Guelaguetza,Papel picado,Confeti,Velitas de cumpleaños,Mordida al pastel,Brindis,Vals de quinceañera,Ramo de novia,Pastel de bodas,Víbora de la mar,Anillo de compromiso,Mesa de dulces,Invitación,Tornaboda,Kermés,Rifa,Callejoneada,Peregrinación,Pelea de gallos,Domingo familiar,Sobremesa,Sábado de gloria,Día de la Candelaria,Día de los Inocentes,Puente vacacional,Fiesta patronal,Padrino de velación,Hora loca,Recuerdito de la fiesta,Fiesta infantil,Bolsita de dulces,Discurso,Primer baile,Chambelán,Lazo de boda"],
+["Gente y cultura", "Navidad y Año Nuevo", "Árbol de Navidad,Esferas,Luces navideñas,Estrella de Belén,Nacimiento,Niño Dios,Reyes Magos,Rosca de Reyes,Muñequito de la rosca,Santa Claus,Trineo,Reno,Bota navideña,Regalo,Papel de regalo,Carta a Santa,Villancico,Posada,Piñata,Ponche,Colación,Aguinaldo,Bolo,Luces de bengala,Nochebuena,Cena de Navidad,Pavo,Bacalao,Romeritos,Ensalada de manzana,Buñuelos,Galleta de jengibre,Turrón,Recalentado,Intercambio de regalos,Suéter navideño,Muñeco de nieve,Guerra de bolas de nieve,Corona de adviento,Muérdago,Pastorela,Misa de gallo,Las doce uvas,Año Nuevo,Propósitos de Año Nuevo,Calzones rojos,Cuenta regresiva,Maratón Guadalupe-Reyes,Cascanueces,El Grinch,Mi pobre angelito,Rodolfo el reno,Bastón de caramelo,Heno,Cuesta de enero,Oro incienso y mirra,Tarjeta de Navidad,Película navideña,Noche de paz,Campanas,Foto familiar,Arrullar al Niño Dios,Lista de regalos,Duendes de Santa,Pesebre,Maletas de Año Nuevo,Lentejas de Año Nuevo,Abrazo de medianoche,Día de Reyes,Amigo secreto"],
+["Gente y cultura", "Muy mexicano", "Chancla voladora,Apapacho,Chamba,Chela,Cuate,Chilango,Tapatío,Regio,Jarocho,Charro,Sarape,Sombrero de charro,Talavera,Barro negro,Vocho,Puesto de tacos,El camotero,El fierro viejo,El afilador,El de los tamales,El del gas,Tienda de abarrotes,Sonidero,Máscara de luchador,Albur,Piropo,Grito de mariachi,Ahorita,Ya merito,Petate,Equipal,Bolsa del mandado,Nixtamal,Chinampa,Águila y serpiente,Virgen de Guadalupe,Limpia con huevo,Curandera,Remedio de la abuela,Sana sana colita de rana,Vecindad,Zaguán,Lavadero,Danzantes,Hacienda,Pulquería,El catrín,Tanda,Tacos de la esquina,Señora de las quesadillas,Botana,Changarro,Pilón,Chafa,Itacate,Mitote,Relajo,Compadrazgo,Peso mexicano,Jícara,Mercado de artesanías,Mole de olla"],
+["Ideas y vida", "Emociones y sentimientos", "Amor,Amor a primera vista,Odio,Alegría,Tristeza,Enojo,Miedo,Sorpresa,Asco,Vergüenza,Pena ajena,Orgullo,Envidia,Celos,Culpa,Nostalgia,Soledad,Esperanza,Desesperación,Ansiedad,Estrés,Calma,Aburrimiento,Flojera,Cansancio,Sueño,Hambre,Sed,Antojo,Dolor,Ternura,Compasión,Empatía,Gratitud,Confianza,Desconfianza,Curiosidad,Entusiasmo,Euforia,Nervios,Pánico,Fobia,Inseguridad,Timidez,Valentía,Cobardía,Paciencia,Impaciencia,Frustración,Decepción,Arrepentimiento,Perdón,Rencor,Venganza,Admiración,Respeto,Humildad,Soberbia,Egoísmo,Generosidad,Amistad,Lealtad,Traición,Honestidad,Hipocresía,Enamoramiento,Corazón roto,Mariposas en el estómago,Carcajada,Llanto,Berrinche,Suspiro,Abrazo,Beso,Caricia,Sonrisa,Guiño,Puchero,Luto,Despedida,Reencuentro,Buen humor,Mal humor,Autoestima,Alivio,Asombro,Indiferencia,Obsesión,Capricho,Locura,Intuición,Remordimiento,Presentimiento"],
+["Ideas y vida", "Ideas y conceptos", "Tiempo,Pasado,Futuro,Eternidad,Infinito,Vida,Muerte,Destino,Suerte,Mala suerte,Casualidad,Karma,Libertad,Justicia,Igualdad,Paz,Verdad,Mentira,Mentira piadosa,Secreto,Chisme,Promesa,Pesadilla,Recuerdo,Olvido,Memoria,Imaginación,Creatividad,Conciencia,Lógica,Sentido común,Sabiduría,Ignorancia,Inteligencia,Talento,Éxito,Fracaso,Error,Experiencia,Costumbre,Rutina,Ley,Castigo,Premio,Riesgo,Peligro,Privacidad,Poder,Autoridad,Rebeldía,Fama,Belleza,Moda,Tradición,Identidad,Apellido,Apodo,Edad,Juventud,Vejez,Infancia,Crisis,Cambio,Progreso,Caos,Orden,Equilibrio,Ruido,La nada,Principio,Final,Límite,Distancia,Velocidad,Fuerza,Debilidad,Pretexto,Consejo,Opinión,Crítica,Queja,Rumor,Misterio,Pista,Trampa,Estrategia,Plan B,Ironía,Sarcasmo,Chiste,Indirecta,Doble sentido,Contradicción,Paradoja,Utopía,Fe,Duda,Prejuicio,Responsabilidad,Compromiso,Puntualidad,Cortesía,Herencia,Idioma,Acento,Símbolo,Milagro,Tabú,Mayoría de edad,Ilusión óptica,Oportunidad,Prioridad,Perfección,Exageración,Coincidencia,Segunda oportunidad,Punto de vista,Zona de confort"],
+["Ideas y vida", "Acciones", "Bailar,Cantar,Correr,Saltar,Nadar,Volar,Trepar,Gatear,Dormir,Soñar,Roncar,Bostezar,Estornudar,Masticar,Cocinar,Barrer,Lavar los trastes,Tender la cama,Regar las plantas,Bañarse,Peinarse,Rasurarse,Escribir,Leer,Dibujar,Recortar,Romper,Construir,Cavar,Empujar,Lanzar,Patear,Esconderse,Perseguir,Escapar,Robar,Mentir,Espiar,Gritar,Susurrar,Chiflar,Reír,Llorar,Abrazar,Besar,Pellizcar,Rascarse,Aplaudir,Saludar,Agradecer,Pedir perdón,Discutir,Regatear,Ahorrar,Gastar,Prestar,Apostar,Ganar,Perder,Esperar,Hacer fila,Llegar tarde,Viajar,Manejar,Estacionarse,Perderse,Empacar,Mudarse,Casarse,Divorciarse,Coquetear,Tomar fotos,Posar,Maquillarse,Tropezarse,Resbalarse,Flotar,Hundirse,Congelarse,Soplar,Respirar,Oler,Escuchar,Tocar la puerta,Adivinar,Olvidar,Estudiar,Copiar en el examen,Votar,Rezar,Meditar,Pensar,Improvisar,Exagerar,Presumir,Desvelarse,Madrugar,Estirarse,Acampar,Pescar,Sembrar,Ordeñar,Guardar un secreto,Morderse las uñas,Tronarse los dedos,Hacerse el dormido,Hablar solo,Bajar de peso,Pedir un deseo,Contar ovejas,Hacer berrinche,Echar porras,Cambiar un pañal,Dar propina,Tomar el sol,Pasear al perro,Pedir prestado,Fingir,Tirar la basura,Subir escaleras,Colarse en la fila,Chuparse los dedos"],
+["Ideas y vida", "Situaciones", "Primera cita,Primer beso,Examen sorpresa,Primer día de clases,Fila del banco,Se fue la luz,Se fue el agua,Quedarse sin batería,Olvidar las llaves,Perder el vuelo,Visita al dentista,Mal corte de pelo,Regaño de mamá,Pelea de pareja,Silencio incómodo,Mensaje al chat equivocado,Dejar en visto,Cita a ciegas,Mudanza,Embotellamiento,Compras de pánico,El Buen Fin,Regalo repetido,Visita inesperada,Día de campo,Noche de películas,Pijamada,Fogata,Viaje en carretera,Vacaciones en la playa,Quemadura de sol,Comida quemada,Mosca en la sopa,Cuenta dividida,Ganar la lotería,Encontrar dinero tirado,Caída en público,Cierre abajo,Mancha en la camisa,Mal aliento,Contraseña olvidada,Simulacro,Elevador atorado,Baño ocupado,Sin papel de baño,Vecino ruidoso,Perro perdido,Mascota nueva,Embarazo,Jubilación,Aumento de sueldo,Despido,Domingo en la noche,Lunes por la mañana,Última rebanada de pizza,Hora pico,Foto movida,Celular en el cine,Lluvia sin paraguas,Tarea de última hora,Persecución policiaca,Naufragio,Isla desierta,Incendio,Rescate,Apocalipsis zombi,Invasión extraterrestre,Fin del mundo,Examen de manejo,Boda cancelada,Broma telefónica,Fiesta aburrida,Chocar los codos,Dormirse en clase,Saludar a quien no era,Buscar los lentes puestos,Pantalla estrellada,Llamada de número desconocido,Reunión de exalumnos,Regalo que no te gusta,Cambio de horario,Fila del baño,Trabajo en domingo,Maleta perdida,Juntar para la pizza"],
+["Ideas y vida", "Ciencia y números", "Átomo,Molécula,Célula,Bacteria,Virus,ADN,Clonación,Evolución,Fotosíntesis,Gravedad,Electricidad,Magnetismo,Energía solar,Energía nuclear,Radiación,Rayos X,Luz,Velocidad de la luz,Sonido,Temperatura,Evaporación,Oxígeno,Helio,Dióxido de carbono,Ácido,Tabla periódica,Microscopio,Tubo de ensayo,Experimento,Hipótesis,Teoría de la relatividad,Fricción,Péndulo,Densidad,Volumen,Peso,Presión,Ciclo del agua,Capa de ozono,Calentamiento global,Reciclaje,Contaminación,Ecosistema,Cadena alimenticia,Especie en extinción,Placa tectónica,Atmósfera,Ecuación,Fracción,Porcentaje,Número pi,Raíz cuadrada,Álgebra,Geometría,Estadística,Probabilidad,Promedio,Gráfica,Ángulo,Número primo,Cero,Suma,Multiplicación,Hormonas,Antibiótico,Metamorfosis,Instinto,Hibernación,Camuflaje,Veneno,Explosión,Petróleo,Carbón,Pararrayos,Láser,Lupa,Placebo,Científico loco,Inventor,Descubrimiento,Combustible,Metro cuadrado,Kilogramo,Docena,Número romano,Número negativo,Simetría,Error de cálculo,Vapor,Premio Nobel"],
+["Ideas y vida", "Dinero y negocios", "Dinero,Billete,Moneda,Tarjeta de crédito,Cheque,Ahorros,Deuda,Préstamo,Hipoteca,Renta,Recibo de la luz,Factura,Impuestos,Inflación,Dólar,Oro,Tesoro,Fortuna,Pobreza,Sueldo,Propina,Comisión,Descuento,Oferta,Dos por uno,Meses sin intereses,Garantía,Ticket de compra,Carrito del súper,Caja registradora,Precio,Apuesta,Negocio propio,Marca,Publicidad,Anuncio espectacular,Competencia,Monopolio,Bolsa de valores,Inversión,Socio,Sindicato,Ascenso,Desempleo,Pensión,Seguro de vida,Fraude,Estafa,Vaquita,Fiado,Soborno,Contrabando,Piratería,Etiqueta de precio,Muestra gratis,Devolución,Atención al cliente,Estado de cuenta,Morralla,Lana,Emprendedor,Venta de garaje,Compra por internet,Paquetería,Donación,Teletón,Billete falso,Vendedor de seguros,Catálogo,Letra chiquita"],
+["Ideas y vida", "Colores, formas y materiales", "Rojo,Azul,Amarillo,Verde,Morado,Rosa mexicano,Negro,Blanco,Gris,Dorado,Plateado,Turquesa,Beige,Transparente,Fosforescente,Círculo,Cuadrado,Triángulo,Rectángulo,Hexágono,Óvalo,Rombo,Cubo,Cono,Cilindro,Espiral,Zigzag,Línea recta,Cruz,Flecha,Nudo,Rayas,Cuadros escoceses,Madera,Hierro,Acero,Cobre,Aluminio,Plástico,Vidrio,Papel,Cartón,Tela,Lana de borrego,Seda,Cuero,Terciopelo,Hule,Cera,Mármol,Concreto,Obsidiana,Jade,Perla,Diamante,Esmeralda,Ámbar,Cuarzo,Espuma,Pegajoso,Áspero,Resbaloso,Hielo,Humo,Fuego,Ceniza,Diamantina,Blanco y negro,Camuflado,Unicel,Corcho,Plástico de burbujas,Peluche,Oxidado,Puntiagudo,Hueco,Pesado,Ligero,Frágil,Invisible,Brillante,Miniatura"],
+["Ideas y vida", "Cómo es algo o alguien", "Caliente,Frío,Salado,Picante,Dulce,Amargo,Viejo,Nuevo,Caro,Barato,Rápido,Lento,Peligroso,Elegante,Cursi,Romántico,Aburrido,Gracioso,Misterioso,Famoso,Solitario,Mojado,Seco,Sucio,Limpio,Roto,Perdido,Urgente,Imposible,Gratis,Prohibido,Obligatorio,Inolvidable,Antiguo,Moderno,Casero,Falso,Original,Salvaje,Venenoso,Nocturno,Contagioso,Delicioso,Asqueroso,Tierno,Feo,Guapo,Fuerte,Débil,Despeinado,Borroso,Torcido,Al revés,Ruidoso,Silencioso,Vacío,Lleno,Apretado,Infantil,Educado,Grosero,Inocente,Culpable,Afortunado,Exagerado,Puntual,Impuntual,Creativo,Inteligente,Despistado,Atrevido,Ridículo,Escandaloso,Caducado,Crudo,Quemado,Congelado,Portátil,Desechable,Chismoso,Orgulloso,Confundido,Emocionado,Dormido,Empalagoso,Enredado,Descompuesto,Usado,Hecho a mano,Pasado de moda"],
+["Ideas y vida", "Mente y filosofía", "Subconsciente,Ego,Dilema,Sueño lúcido,Déjà vu,Trauma,Terapia,Hipnosis,Personalidad,Introvertido,Extrovertido,Optimismo,Pesimismo,Conocimiento,Pregunta,Respuesta,Sentido de la vida,Libre albedrío,Moral,El bien y el mal,Alma,Realidad,Ficción,Percepción,Atención,Concentración,Distracción,Motivación,Disciplina,Fuerza de voluntad,Vicio,Superstición,Teoría de conspiración,Amnesia,Alucinación,Apego,Madurez,Inocencia,Filósofo,Pensar de más,Prueba de personalidad,Psicología inversa,Lenguaje corporal,Primera impresión,Miedo a las alturas,Claustrofobia,Miedo a la oscuridad,Doble personalidad,Voz interior,Sexto sentido,Lapsus,Bloqueo creativo,Huevo o gallina,Pienso luego existo"],
+["Ideas y vida", "Leyes y gobierno", "Juicio,Sentencia,Testamento,Multa,Denuncia,Culpabilidad,Evidencia,Coartada,Interrogatorio,Fianza,Prisión,Libertad condicional,Credencial para votar,Acta de nacimiento,Acta de matrimonio,Divorcio,Voto,Urna,Campaña política,Debate,Senador,Diputado,Gobernador,Alcalde,Congreso,Partido político,Naciones Unidas,Derechos humanos,Visa,Aduana,Marcha,Manifestación,Discurso político,Censo,Reforma,Trámite,Burocracia,Notario,Huella dactilar,Escena del crimen,Robo a banco,Testigo protegido,Detector de mentiras,Orden de arresto,Esposas,Sirena de patrulla,Toque de queda,Espionaje,Secreto de Estado"],
+["Ideas y vida", "Dichos y refranes", "Camarón que se duerme,Más vale tarde que nunca,Al mal paso darle prisa,No hay mal que por bien no venga,Ojos que no ven,En boca cerrada no entran moscas,Más vale pájaro en mano,Dime con quién andas,El que madruga,A caballo regalado,Perro que ladra no muerde,Cría cuervos,De tal palo tal astilla,Árbol que nace torcido,Candil de la calle,El burro hablando de orejas,Aunque la mona se vista de seda,Barriga llena corazón contento,Agua que no has de beber,El que con lobos anda,Hijo de tigre pintito,Mucho ruido y pocas nueces,Al que le quede el saco,Tirar la toalla,Echarle ganas,Estar en la luna,Ponerse las pilas,Meter la pata,Hacerse de la vista gorda,Dar gato por liebre,Buscarle tres pies al gato,Se me fue el avión,Irse el santo al cielo,Echar la casa por la ventana,Tener pata de perro,Ser uña y mugre,Hablar hasta por los codos,Pedirle peras al olmo,Matar dos pájaros de un tiro,Ahogarse en un vaso de agua,Tener cola que le pisen,Salir con su domingo siete,Llover sobre mojado,Dar el avión,Tomar el pelo,Quedarse vestida y alborotada,Colgar los tenis,Creerse la última Coca del desierto,Hacer su agosto,Cuando el río suena"]
+].map(([g,t,w])=>({g,t,w:w.split(',')}));
+/* Datos para donar: salen de fuente/donativos.txt. Si está vacío, el apartado no aparece. */
+const APOYO='WyJSaWNhcmRvIEphdmllciBWaWxsYW51ZXZhIE5lcmkiLCAiTnUgTcOpeGljbyAoTnViYW5rKSIsICI2MzgxODAwMDAxMjQ4MzgzMjciLCAiNTE5NTM3MzM4OTk5ODk3MSJd';
+const CASA=[new URL('https://ricardonaza.github.io/el-impostor/').hostname,'localhost','127.0.0.1'].includes(location.hostname);
+/* Si otra página mete el juego en un recuadro (para ponerle anuncios o cambiarle los datos), no arranca: manda a la dirección oficial.
+   El archivo suelto está publicado junto a la página y se puede meter igual, así que tampoco; guardado en otro lado sí abre, para poder verlo en una vista previa. */
+const RECUADRO=window.top!==window.self;
+
+/* Si alguien copia la página a otra dirección, avisa arriba y no enseña números para donar: pudieron cambiarlos. A quien sepa programar no lo detiene, pero sí a quien copia y pega. */
+const COPIA=!CASA;
+
+const OWN='Nuestras palabras',KEY='impostor-v4',COL=['#ffffff','#ffb9d5','#ffd98a','#c9b6ff','#ffab7d','#8fdccb','#a4cfff','#f2849f','#dfc096','#d3de6e'];
+const VIDEO='<video muted loop playsinline aria-hidden="true"><source type="video/webm" src="data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAALIEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEeTbuMU6uEHFO7a1OsggKy7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAxV0GNTGF2ZjYwLjE2LjEwMUSJiECfQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYgq8ycH51jwQpyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAvrwgDgibCBILqBEpqBAhJUw2f8c3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2MC4xNi4xMDFzc9ZjwItjxYgq8ycH51jwQmfIoUWjh0VOQ09ERVJEh5RMYXZjNjAuMzEuMTAyIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDIuMDAwMDAwMDAwAB9DtnVBDeeBAKO5gQAAgNACAJ0BKiAAEgAARwiFhYiFhIgCAgJ1qgP4AgghKZ5w/v8GUH/qDPkGfIM/VS/+N24w33oAo5WBAMgAsQEAARAQABgAGFgv9AAIcACjlYEBkACxAQABEBAAGAAYWC/0AAhwAKOVgQJYALEBAAEQEAAYABhYL/QACHAAo5WBAyAAsQEAARAQABgAGFgv9AAIcACjlYED6ACxAQABEBAAGAAYWC/0AAhwAKOVgQSwALEBAAEQEAAYABhYL/QACHAAo5WBBXgAsQEAARAQFGAAYWC/0AAhwACjlYEGQACxAQABEBAAGAAYWC/0AAhwAKOVgQcIALEBAAEQEAAYABhYL/QACHAAHFO7a5G7j7OBALeK94EB8YIBn/CBAw=="><source type="video/mp4" src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAOxbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAtt0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAACAAAAASAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAQAAABAAAAAAJTbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAAB/m1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAb5zdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAACAAEgBIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAGWdkAAqs2Ul+IwEQAAADABAAAAMAoPEiWWABAARo77yw/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAA1AAAANQAAAABhzdHRzAAAAAAAAAAEAAAAKAAAIAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAYGN0dHMAAAAAAAAACgAAAAEAABAAAAAAAQAAKAAAAAABAAAQAAAAAAEAAAAAAAAAAQAACAAAAAABAAAoAAAAAAEAABAAAAAAAQAAAAAAAAABAAAIAAAAAAEAABAAAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAKAAAAAQAAADxzdHN6AAAAAAAAAAAAAAAKAAAC3QAAAA0AAAAMAAAADAAAAAwAAAAOAAAADgAAAAwAAAAMAAAADgAAABRzdGNvAAAAAAAAAAEAAAPhAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDEAAAAIZnJlZQAAA1htZGF0AAACtwYF//+z3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTEgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MzoweDMgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0xIGtleWludD0yNTAga2V5aW50X21pbj01IHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAHmWIhAAW/+b/BeD7cSwmyN/OxKMRUcOffJ/uIKwc+QAAAAlBmiQYgr/+tcAAAAAIQZ5CQgn/NSEAAAAIAZ5hRBL/REAAAAAIAZ5jRBL/REEAAAAKQZpoNExBP/6rgQAAAApBnoZFESwT/zUhAAAACAGepUQS/0RBAAAACAGep0QS/0RAAAAACkGaqTRMQS/+q4A="></video>';
+const total=TEMAS.reduce((a,t)=>a+t.w.length,0);
+const app=document.getElementById('app'),head=document.getElementById('top');
+
+/* ---------- Estado: todo vive en S y se guarda en cada cambio ---------- */
+let S={v:'setup',next:7,players:[1,2,3,4,5,6].map(i=>({id:i,n:'',p:0,c:i-1})),todo:true,cats:['Comida mexicana','Animales','Cosas de la casa','Navidad y Año Nuevo'],own:[],imp:1,know:false,hint:true,last:false,min:5,tries:3,lim:true,lock:false,used:[],round:0,dealer:0,deals:0,redo:[],burn:[],halt:false,at:0,snd:true,ver:4,g:null};
+let shown=0,sure='',busy=false,espera=600,wake,held=0,lift=0,tick=0,touched=0,limit=0,more=false,pt=0;
+const pack=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),unpack=t=>JSON.parse(decodeURIComponent(escape(atob(t))));
+const save=()=>{try{localStorage.setItem(KEY,pack(S))}catch{}};
+
+/* ---------- Utilidades ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const by=id=>S.players.find(p=>p.id===id);
+/* Quita letras invisibles (el truco del nombre en blanco) y las que voltean el texto: si no, sale una tarjeta vacía o dos nombres que se ven iguales. */
+const limpia=s=>s.replace(/[\u00ad\u061c\u115f\u1160\u200b\u200c\u200e\u200f\u202a-\u202e\u2060-\u206f\u2800\u3164\ufeff\uffa0]/g,'').trim();
+const base=p=>limpia(p.n)||'Jugador '+(S.players.indexOf(p)+1);
+const name=p=>{const b=base(p),same=S.players.filter(q=>base(q).toLowerCase()===b.toLowerCase());return same.length>1&&same[0]!==p?b+' '+(same.indexOf(p)+1):b};
+const nm=id=>esc(name(by(id)));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const bird=p=>window.G3?.av[p.c]?`<img class="bird" alt="" src="${G3.av[p.c]}">`:`<svg class="bird" data-c="${p.c}" viewBox="-42 -88 86 108" aria-hidden="true"><use href="#hen" color="${COL[p.c%10]}"/>${p.c>9?'<use href="#bow"/>':''}</svg>`;
+/* Azar criptográfico y parejo: ni quién empieza ni quién fue antes dan información sobre el impostor. */
+const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const draws=(ids,n)=>{const bag=[...ids],out=[];while(out.length<n&&bag.length)out.push(bag.splice(rnd(bag.length),1)[0]);return out};
+const maxImp=()=>Math.max(1,Math.min(5,Math.floor((S.players.length-1)/2)));
+/* Votaciones: al menos una por impostor; como mucho, una menos que los jugadores (con esas ya se habría votado por todos los inocentes, así que «sin límite» es ese tope). */
+const minTries=()=>S.imp?Math.min(S.imp,maxImp()):maxImp();
+const maxTries=()=>Math.max(minTries(),S.players.length-1);
+const tries=()=>Math.min(maxTries(),Math.max(minTries(),S.tries));
+const advised=()=>Math.min(maxTries(),(S.imp?Math.min(S.imp,maxImp()):maxImp())+2);
+const MINS=[0,.5,1,1.5,2,3,4,5,6,7,8,9,10,12,15,20,25,30,45,60];
+const minText=m=>!m?'Sin reloj':m<1?'30 segundos':m===1?'1 minuto':m%1?Math.floor(m)+' min 30 s':m+' minutos';
+const nVotes=n=>n===1?'1 votación':n+' votaciones';
+const goodImp=()=>{const n=S.players.length;return n<7?1:n<13?2:3};
+const themes=()=>S.todo?TEMAS:[...TEMAS.filter(t=>S.cats.includes(t.t)),...(S.cats.includes(OWN)?[{t:OWN,w:S.own}]:[])].filter(t=>t.w.length);
+const count=()=>themes().reduce((a,t)=>a+t.w.length,0);
+/* Primero sortea el tema y luego la palabra: así salen de todos los ámbitos por igual. No repite hasta agotar. */
+const word=not=>{
+ const all=themes();if(!all.length)return null;
+ const free=()=>all.map(t=>({t:t.t,w:t.w.filter(x=>x!==not&&!S.used.includes(x))})).filter(t=>t.w.length);
+ let f=free();
+ if(!f.length){const ws=new Set(all.flatMap(t=>t.w));S.used=S.used.filter(x=>!ws.has(x));f=free()}
+ if(!f.length)return{w:not||all[0].w[0],c:all[0].t};
+ const t=f[rnd(f.length)],w=t.w[rnd(t.w.length)];
+ S.used.push(w);return{w,c:t.t}};
+const left=()=>S.g.imps.filter(i=>S.g.alive.includes(i)).length;
+const many=()=>S.g.imps.length>1;
+/* Un inocente acusado sigue jugando; un impostor descubierto ya no. */
+const voters=()=>S.g.order.filter(i=>!S.g.out.includes(i));
+const remain=()=>S.g.max-S.g.tried;
+const last=()=>fuera()||S.imp&&remain()===left()?` Si fallan, ${!S.imp?'pierden':many()?'ganan los impostores':'gana el impostor'}.`:'';
+/* Ya se decidió: no queda ningún impostor, no alcanzan las votaciones o fallaron la última con el tiempo acabado. */
+const decidido=()=>!left()||remain()<left()||!!S.g.ult&&!S.g.hit;
+const conHuevos=()=>!S.g.sin&&!S.g.ult&&S.g.max>1&&S.g.max<10;
+
+/* ---------- Cronómetro ----------
+   Es uno solo para toda la partida: corre mientras platican, se pausa al votar y sigue donde se quedó.
+   Cuenta por hora real, así que no se detiene aunque se apague la pantalla. */
+const ms=()=>{const g=S.g;return g.end?Math.min(g.left,Math.max(0,g.end-Date.now())):g.left};
+const fuera=()=>!!S.min&&!ms();
+const fmt=()=>{const s=Math.ceil(ms()/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const pause=()=>{S.g.left=ms();S.g.end=0;tick=0;SFX.stop('tic','tac')};
+const run=(en=0)=>{const g=S.g;if(S.min&&g.left>0&&!g.end)g.end=Date.now()+g.left+en};
+/* Al votar el reloj espera: se ve cuánto queda o que ya es la última. */
+const reloj=()=>!S.min?'':fuera()?'<p class="reloj fin">¡Tiempo! Es la última votación</p>':`<p class="reloj">El reloj espera en ${fmt()}</p>`;
+const awake=async()=>{if(S.v==='setup'){wake?.release();return}if(document.hidden||wake)return;try{wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}catch{wake=null}};
+
+/* ---------- Movimiento y sonido ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,telon=document.getElementById('telon'),fx=document.getElementById('fx');
+const lento=()=>!!window.G3?.on&&!calm;
+const pop=(e,k=1.09,d=280)=>{if(!calm)e?.animate([{transform:'scale(.93)'},{transform:`scale(${k})`,offset:.45},{transform:'scale(.985)',offset:.76},{transform:'none'}],{duration:d,easing:'ease-out'})};
+/* Título palabra por palabra: caen, se aplastan y se asientan. */
+const cae=t=>t.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+/* Lo que corre solo (relojes, dedo puesto, telón) también se cuida: si algo truena, socorro() regresa al menú. */
+const cuida=f=>(...a)=>{try{return f(...a)}catch(x){console.error(x);socorro()}};
+/* El telón sube en el color de quien sigue, cambia la pantalla detrás y se va: 0.24 s tapa, 0.3 s se lee, 0.3 s destapa. */
+let turno=0;
+const pasa=(id,f)=>{
+ const p=by(id),yo=++turno;let hecho=0;busy=true;telon.style.setProperty('--c',p.c%10?COL[p.c%10]:'#ffe6f0');telon.innerHTML=`<div>${bird(p)}<br><span>Pásale el celular a</span><br><b>${nm(id)}</b></div>`;telon.hidden=false;SFX.play('zas',{v:.9});
+ const cambia=()=>{if(!hecho++)cuida(f)()},fin=()=>{cambia();if(yo===turno){telon.hidden=true;busy=false}};
+ setTimeout(fin,2600);
+ telon.animate([{transform:'translateY(103%)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.45,0,.2,1)'}).finished.then(()=>{cambia();return telon.animate([{transform:'none'},{transform:'translateY(-103%)'}],{duration:300,delay:300,easing:'cubic-bezier(.6,0,.35,1)',fill:'both'}).finished}).then(a=>{fin();a.cancel()}).catch(fin)};
+/* Votaciones que quedan, en huevitos: el que se gasta se rompe. */
+const huevitos=(q,rompe)=>S.g.max>9||S.g.sin?'':`<span class="votos" aria-hidden="true">${Array.from({length:S.g.max},(_,i)=>{const k=i<q?'':i===q&&rompe?'rompe':'roto';return `<svg class="${k}" viewBox="0 0 40 40">${k?'<path class="tapa" d="M6.600 19C8 12 13 3 20 3S32 12 33.400 19L29 23L24.500 18L20 23L15.500 18L11 23Z"/><path class="base" d="M6.300 21L11 25L15.500 20L20 25L24.500 20L29 25L33.700 21A14 13 0 1 1 6.300 21Z"/>':'<path d="M20 3C28 3 34 16 34 24A14 13 0 0 1 6 24C6 16 12 3 20 3Z"/>'}</svg>`}).join('')}</span>`;
+
+/* ---------- Piezas ---------- */
+const steps=(a,text,lo,hi)=>`<div class="steps"><button data-a="${a}" data-v="-1" aria-label="Menos" ${lo?'disabled':''}>−</button><b>${text}</b><button data-a="${a}" data-v="1" aria-label="Más" ${hi?'disabled':''}>+</button></div>`;
+const chip=(a,v,label,on)=>`<button class="chip" data-a="${a}" data-v="${esc(v)}" aria-pressed="${!!on}">${esc(label)}</button>`;
+const flat=p=>`<svg class="flat" viewBox="-42 -88 86 108" aria-hidden="true"><use href="#hen" color="${COL[p.c%10]}"/>${p.c>9?'<use href="#bow"/>':''}</svg>`;
+const pick=(ids,sel)=>`<div class="names">${ids.map(i=>`<button data-a="pick" data-v="${i}" aria-pressed="${sel===i}">${bird(by(i))}${nm(i)}</button>`).join('')}</div>`;
+/* El cascarón: entero si nadie lo ha abierto, roto si ya se abrió. El 3D (si carga) se pinta encima de este dibujo. */
+const egg=(id,cls)=>{const p=by(id),bad=S.v==='pass'&&S.g.peeks[id];return `<div class="spot ${cls}" data-s="egg" data-k="${bad?'rota':''}" data-c="${p.c}"><svg class="flat" viewBox="0 0 80 100" aria-hidden="true"><path d="M40 5C60 5 73 38 73 60A33 34 0 0 1 7 60C7 38 20 5 40 5Z" fill="${COL[p.c%10]}"/>${bad?'<path d="M9 47L20 38L30 50L41 37L52 50L62 38L71 47" fill="none" stroke="#3a1050" stroke-width="3"/>':''}</svg>`};
+const card=(t,sub)=>`${egg(cur(),'" id="card')}<div id="inside"><b id="word"></b><span id="cat"></span></div></div><button id="hold"><b>${t}</b><span id="tip"${often(cur())?' class="ojo"':''}>${sub}</span></button>`;
+const closed=(t,sub)=>`${egg(cur(),'" id="card')}</div><button class="pad" data-a="reopen"><b>${t}</b><span>${sub}</span></button>`;
+/* ---------- Candado: cada quien abre su tarjeta y vota con su figura ---------- */
+const FIG=['luna','estrella','sol','corazón','huevo','rayo','llave','campana','hoja','gota','pez','flor'];
+const figs=k=>FIG[k[0]]+' y luego '+FIG[k[1]];
+const cur=()=>{const g=S.g;return S.v==='guess'?g.last:S.v==='vote'?g.vs[g.vi]:S.v==='again'?g.peek:line()[g.i]};
+const line=()=>S.g.line||S.g.order;
+const often=id=>!S.lock&&S.v==='pass'&&S.g.peeks[id]>1;
+const after=id=>often(id)?`Se ha abierto ${S.g.peeks[id]} veces. Si tú solo la abriste una, avisa.`:'Ya quedó escondida';
+const sealed=id=>`<div class="seal">${egg(id,'')}</div><div><h2 tabindex="-1">${nm(id)}</h2>${S.g.peeks[id]?'<p class="bad">¡Alguien ya vio esta palabra! Si no fuiste tú, repartan de nuevo.</p>':'<p>Nadie la ha visto.</p>'}</div></div>`;
+const isOpen=id=>!S.lock||S.g.unl===id;
+const times=n=>n===1?'una vez':n+' veces';
+const locked=id=>{
+ const g=S.g,p=by(id),bad=g.bad[id]||0,neu=!p.k,vote=S.v==='vote';if(g.half==null)g.mix=draws([...FIG.keys()],12);
+ const fail=bad?`<p class="warn">${bad===1?'Hubo un intento fallido':'Hubo '+bad+' intentos fallidos'} con las figuras de ${nm(id)}.</p>`:'';
+ const gs=S.v==='guess';if(bad>1)return `<div class="lock">${fail}<b>Candado bloqueado</b><p>${vote?'Para que nadie adivine, este voto se salta.':gs?'Pongan el celular en medio y que la escriba a la vista de todos.':'Para que nadie adivine, hay que repartir de nuevo.'}</p><button class="alt" data-a="${vote?'skip':gs?'openly':'again3'}">${vote?'Saltar este voto':gs?'Escribirla a la vista de todos':'Repartir de nuevo'}</button></div>`;
+ return `<div class="lock">${fail}<b>${neu?'Escoge 2 figuras secretas':'Toca tus 2 figuras, en orden'}</b><p>${g.half!=null?'Falta una.':neu?'Son tu llave para ver tu palabra y votar. Acuérdate del orden y no las digas.':'Faltan dos.'}</p><div class="figs">${g.mix.map(i=>`<button data-a="fig" data-v="${i}"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#f${i}"/></svg>${FIG[i]}</button>`).join('')}</div></div>`};
+/* Bitácora pública: lo raro queda a la vista de todos. */
+const redo=()=>{const w=[...new Set((S.redo||[]).filter(i=>i&&by(i)))];return `Esta partida se repartió ${S.deals} veces.${w.length?` Se canceló cuando ${list(w.map(nm))} ya ${w.length>1?'habían':'había'} visto su palabra.`:''}`};
+const notes=()=>{
+ const g=S.g,o=[];
+ if(S.halt)o.push('La partida anterior se dejó a medias.');
+ if(S.deals>1)o.push(redo());
+ for(const id of g.order){{const x=(g.fail||g.bad)[id];if(x)o.push(`${x===1?'Un intento fallido':x+' intentos fallidos'} con las figuras de ${nm(id)}.`)};if(g.re[id])o.push(`Se volvió a abrir la palabra de ${nm(id)}.`)}
+ return o};
+const warn=()=>{const n=notes();return n.length?`<p class="warn log">${n.join(' ')}</p>`:''};
+const rules=()=>[S.imp?(S.imp===1?'1 impostor':S.imp+' impostores'):'impostores sorpresa',S.min?minText(S.min)+' en total':'sin reloj',S.g.sin?'votaciones sin límite':nVotes(S.g.max),S.hint?'con pista':'sin pista',...(S.last?['con última oportunidad']:[]),...(S.lock?['contra tramposos']:[])].join(', ');
+/* Lo que sigue después de votar. Va aparte porque el reloj ya está corriendo y puede acabarse en esta pantalla. */
+const sigue=()=>{
+ const g=S.g,n=left(),q=remain(),big=(a,t)=>`<button class="big" data-a="${a}">${t}</button>`,alt='<button class="alt" data-a="giveup">Rendirse y ver quién era</button>';
+ if(!n)return `<p>${S.last?'Pero todavía puede salvarse.':many()?'Ya no queda ninguno.':'Lo atraparon.'}</p>${S.last?big('chance','Última oportunidad'):big('win','Ver el resultado')}`;
+ if(decidido())return `<p>${q>=n?'Era la última votación: ya no hay tiempo.':g.sin?'Ya habían votado por todos los demás.':q?`Les ${q===1?'queda':'quedan'} ${nVotes(q)}, pero faltan ${n} impostores: ya no alcanza.`:'Se acabaron las votaciones.'}</p>${big('nomore','Ver el resultado')}`;
+ const resto=!S.imp?'Todavía queda al menos un impostor.':n===1?'Todavía queda 1 impostor.':`Todavía quedan ${n} impostores.`;
+ if(fuera())return `<p>${resto} ${g.ult?'Voten otra vez.':'Se acabó el tiempo: les queda una última votación.'}${last()}</p>${big('tovote',g.ult?'Votar otra vez':'Última votación')}${alt}`;
+ const t=S.min?`<b id="mini">${fmt()}</b> de tiempo`:'',v=g.sin?'':nVotes(q);
+ return `<p>${resto}${v||t?` Les ${v&&q===1?'queda':'quedan'} ${v}${v&&t?' y ':''}${t}.`:''}</p><p>${nm(g.last)} ${g.hit?'ya no juega esta partida':'sigue jugando, pero ya no se puede votar por esa persona'}.</p>${big('lap','Otra vuelta de pistas')}${alt}`};
+const who=id=>`<h2 class="who" tabindex="-1">${bird(by(id))}<span>${nm(id)}</span></h2>`;
+const mini=(...b)=>`<div class="mini">${b.map(([a,t])=>`<button data-a="${a}">${t}</button>`).join('')}</div>`;
+const OUT=['redeal','Repartir de nuevo'],QUIT=['quit','Salir de la partida'],SEE=['again','Ver mi palabra otra vez'];
+
+/* ---------- Donaciones: siempre voluntarias, nunca tapan el juego y no cambian nada. Solo salen en el menú y en el marcador final ---------- */
+const HUEVO=`<svg viewBox="0 0 80 70" aria-hidden="true"><path d="M40 6C53 6 61 24 61 38A21 21 0 0 1 19 38C19 24 27 6 40 6Z" fill="#fff"/><path d="M40 47C30 40 27 35 28 30C29 25 36 24 40 30C44 24 51 25 52 30C53 35 50 40 40 47Z" fill="#ff3d5a"/><path d="M6 44Q40 62 74 44Q72 66 40 67Q8 66 6 44Z" fill="#c98f2e"/><path d="M8 49Q40 66 72 49M13 57Q40 70 67 57" fill="none" stroke="#f5cd6e" stroke-width="3" stroke-linecap="round"/></svg>`,SOY='Soy Ricardo. Lo hice para jugar con mi familia en Navidad y lo dejé abierto para todos: sin anuncios, sin suscripción y con todos los temas. Así se va a quedar.';
+
+const apoyo=corto=>!APOYO||COPIA?'':`<section class="apoyo"><div class="cab">${HUEVO}<h2>${corto?'¿Se la pasaron bien?':'¿Les gustó el juego?'}</h2></div><p>${corto?'El juego es gratis y se va a quedar así. Si quieren echarme la mano, pueden donar lo que gusten, aunque sea lo de un taco.':SOY+'</p><p>Si quieren echarme la mano, pueden donar lo que gusten, aunque sea lo de un taco. Con eso le puedo dedicar más tiempo a otros proyectos así: juegos, animaciones y videos para aprender a animar.'}</p><details class="dona"><summary>Donar lo que gusten</summary></details><p class="chico">Es voluntario y no cambia nada: ya tienen el juego completo.</p></section>`;
+const datosDona=()=>{const[n,b,c,t]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(APOYO),x=>x.charCodeAt(0)))),g=v=>v.replace(/(.{4})(?=.)/g,'$1 ');
+ return`<div class="dato"><h3>Por transferencia</h3><p>CLABE:</p><p class="num">${esc(g(c))}</p><button data-copia="${esc(c)}">Copiar CLABE</button><p>Banco: ${esc(b)}</p><p>A nombre de: ${esc(n)}</p><p class="chico">Si su banco les enseña a nombre de quién va, debe salir ese.</p></div>${t?`<div class="dato"><h3>En efectivo</h3><p>En OXXO, Soriana, Kiosko, Chedraui, Farmacias del Ahorro o 7-Eleven. Digan que es un depósito a Nu y muestren este código:</p><p class="num">${esc(g(t))}</p><button data-copia="${esc(t)}">Copiar código</button></div>`:''}<p class="chico">El dinero me llega directo a mí, no a una asociación. La única página oficial es ricardonaza.github.io/el-impostor</p>`};
+
+
+
+/* ---------- Pantallas ---------- */
+const V={
+setup(){
+ const n=S.players.length,ok=count(),groups=[...new Set(TEMAS.map(t=>t.g))],rep=S.players.some(p=>name(p)!==base(p));
+ return `${COPIA?'<p class="warn">Esta es una copia, no la página oficial. El juego es gratis y está en <a style="color:inherit" href="https://ricardonaza.github.io/el-impostor/">ricardonaza.github.io/el-impostor</a></p>':''}<div class="cols"><section class="box"><h2>${n} jugadores</h2>
+ ${S.players.map((p,i)=>`<div class="pl">${bird(p)}<input id="p${p.id}" data-p="${p.id}" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="next" value="${esc(p.n)}" placeholder="Jugador ${i+1}" aria-label="Nombre del jugador ${i+1}">${n>3?`<button data-a="del" data-v="${p.id}" aria-label="Quitar a ${esc(name(p))}">×</button>`:''}</div>`).join('')}
+ ${n<20?'<button class="alt" data-a="add">Agregar jugador</button>':'<p class="note">Ya son 20, el máximo.</p>'}
+ <p class="note">Escríbanlos en el orden en que están sentados.</p><p class="note" id="rep" ${rep?'':'hidden'}>Hay nombres repetidos: les puse número para distinguirlos.</p>
+ ${S.players.some(p=>p.p)?`<p class="note" id="pts">${marcador()}</p><div class="mini" style="justify-content:flex-start"><button data-a="zero">Poner los puntos en cero</button></div>`:''}</section>
+ <div class="cols" style="grid-template-columns:minmax(0,1fr)"><section class="box"><h2>Partida</h2>
+ <div class="row">${chip('lock','','Sencillo',!S.lock)}${chip('lock',1,'Contra tramposos',S.lock)}</div>
+ <p class="note">${S.lock?'Cada quien ve su palabra con dos figuras secretas y el voto es secreto, pasando el celular.':'El celular reparte las palabras, lleva el tiempo y recibe su votación. Las pistas las dicen ustedes en persona.'}</p>
+ ${S.lock&&S.players.some(p=>p.k!=null)?'<div class="mini" style="justify-content:flex-start"><button data-a="nofig">Que todos escojan figuras nuevas</button></div>':''}
+ <h3>Impostores</h3><div class="row">${Array.from({length:maxImp()},(_,i)=>chip('imp',i+1,i+1,S.imp===i+1)).join('')}${maxImp()>1?chip('imp',0,'Sorpresa',!S.imp):''}</div>
+ <p class="note">Para ${n} jugadores conviene${goodImp()>1?'n':''} ${goodImp()}.${S.imp?'':` Con Sorpresa nadie sabe cuántos hay, de 1 a ${maxImp()}.`}</p>
+ <h3>Tiempo de toda la partida</h3>${steps('min',minText(S.min),S.min<=MINS[0],S.min>=MINS[MINS.length-1])}
+ <p class="note">${S.min?'Cuenta todas las vueltas juntas y se pausa al votar. Cuando se acaba, les queda una última votación.':'La partida dura lo que ustedes quieran.'}</p>
+ <h3>Votaciones para sacar ${S.imp===1?'al impostor':'a los impostores'}</h3><div class="row">${chip('lim',1,'Con límite',S.lim)}${chip('lim','','Sin límite',!S.lim)}</div>${S.lim?steps('tries',tries(),tries()<=minTries(),tries()>=maxTries()):''}
+ <p class="note">${S.lim?`Si se acaban y queda algún impostor, gana el impostor.${tries()===minTries()?(tries()>1?` Con ${tries()} no pueden fallar ninguna.`:' Con 1 no pueden fallar.'):''}`:`Voten las veces que quieran${S.min?' mientras haya tiempo':''}.`}</p>
+ <h3>Pista para el impostor</h3><div class="row">${chip('hint',1,'Sí, ve el tema',S.hint)}${chip('hint','','No, va a ciegas',!S.hint)}</div>
+ <h3>Si lo atrapan</h3><div class="row">${chip('last','','Pierde y ya',!S.last)}${chip('last',1,'Si adivina la palabra, gana',S.last)}</div>
+ <h3>Sonidos</h3><div class="row">${chip('snd',1,'Sí',S.snd)}${chip('snd','','No',!S.snd)}</div>
+ ${S.imp!==1?`<h3>¿Los impostores se conocen?</h3><div class="row">${chip('know','','No',!S.know)}${chip('know',1,'Sí, son cómplices',S.know)}</div>`:''}</section>
+ <section class="box"><h2>Palabras</h2>
+ <div class="row">${chip('todo',1,'De todo',S.todo)}${chip('todo','','Elegir temas',!S.todo)}</div>
+ ${S.todo?`<p class="note">${total.toLocaleString('es-MX')} palabras y conceptos de ${TEMAS.length} temas, de la cocina a la ciencia. No se repiten hasta que se acaben.</p>`:`<p class="note" id="cnt">${tot()}</p>
+ <h3>De ustedes</h3><div class="row">${chip('cat',OWN,OWN,S.cats.includes(OWN))}</div>
+ ${S.cats.includes(OWN)?`<div class="add"><input id="own" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Escribe una palabra" aria-label="Palabra nueva"><button data-a="addown">Agregar</button></div><p class="note">${ownText()}</p>${S.own.length?'<div class="mini" style="justify-content:flex-start"><button data-a="wipe">Borrar todas</button></div>':''}`:''}
+ ${groups.map(g=>{const ts=TEMAS.filter(t=>t.g===g),all=ts.every(t=>S.cats.includes(t.t));return `<div class="gh"><h3>${esc(g)}</h3><button data-a="group" data-v="${esc(g)}">${all?'Quitar todos':'Poner todos'}</button></div><div class="row">${ts.map(t=>chip('cat',t.t,t.t,S.cats.includes(t.t))).join('')}</div>`}).join('')}`}</section>
+</div></div>
+ <div class="bar"><button class="big" id="go" data-a="start" ${ok?'':'disabled'}>Repartir palabras</button><p class="note" id="need" ${ok?'hidden':''}>Elige un tema o escribe sus palabras.</p></div>
+ <details><summary>Cómo se juega</summary><ul>
+ <li>Se pasan el celular. Cada quien deja el dedo puesto, ve su palabra a solas y toca Listo. Todos tienen la misma, menos el impostor.</li>
+ <li>La primera persona puede cambiar la palabra las veces que quiera, y es quien empieza las pistas.</li>
+ <li>El impostor nunca es el primero, así que quien empieza queda libre de sospecha. Con solo 3 jugadores sí puede tocarle, porque si no se sabría quién es.</li>
+ <li>Si te llega el cascarón roto, alguien ya vio tu palabra: repartan de nuevo.</li>
+ <li>Pongan el celular en medio y toquen Iniciar partida. Ya no hace falta tocarlo: solo lleva el tiempo.</li>
+ <li>Por turnos, cada quien dice una palabra que tenga que ver con la secreta. Si es muy obvia ayudas al impostor; si es muy rara sospechan de ti.</li>
+ <li>No se vale decir la palabra, parte de ella, su traducción, algo que rime, ni repetir una pista.</li>
+ <li>El tiempo es de toda la partida. Den las vueltas de pistas que quieran y voten cuando quieran: el reloj se pausa al votar y, si fallan, sigue donde se quedó.</li>
+ <li>Si votan por un inocente, sigue jugando, pero ya no se puede votar por esa persona.</li>
+ <li>Cuando se acaba el tiempo les queda una última votación. Si le atinan y falta otro impostor, siguen votando hasta fallar.</li>
+ <li>Si al señalar hay empate, cada empatado da otra pista y señalan de nuevo, solo entre ellos. Si siguen en empate, toquen ese botón y den otra vuelta de pistas. Nada de eso gasta votación.</li>
+ <li>Si alguien olvida su palabra, búsquenlo en Más opciones: el celular vuelve a pasar por todos y cada quien ve la suya.</li>
+ <li>Gana el grupo si saca a todos los impostores. Gana el impostor si fallan la última votación, si se acaban las votaciones o si el grupo se rinde.</li>
+ <li>Fuera de quien empieza, el sorteo es parejo: a cualquiera le puede tocar ser impostor otra vez.</li>
+ <li>Puntos: 1 a cada inocente si gana el grupo y 2 a cada impostor si ganan ellos. Con voto secreto, 1 extra a cada inocente que votó por un impostor. Se suman de una partida a otra. Terminar partida enseña el marcador final y los deja en cero.</li></ul></details>
+ <details><summary>Instalarlo o descargarlo</summary><ul>
+ <li>En Android, ábrelo en Chrome, toca los tres puntos de arriba y luego Agregar a la pantalla principal.</li>
+ <li>En iPhone, ábrelo en Safari, toca Compartir y luego Agregar a Inicio.</li>
+ <li>Después de abrirlo una vez con internet, ya funciona sin internet.</li>
+ <li>Es gratis, sin cuentas ni anuncios. Los nombres, los puntos y las palabras que escriban se guardan solo en ese celular.</li></ul>
+ <p><a href="el-impostor-sin-internet.html" download="El impostor sin internet.html">Descargar en un solo archivo</a>, para guardarlo o pasarlo. Se abre con Chrome en Android o en una computadora. Nunca trae números de cuenta: si te llega uno que los trae, es falso.</p></details>
+ ${apoyo()}<p class="note" style="text-align:center">Sonidos de uso libre de Freesound, VCSL, Kenney y Moodist.</p>`},
+
+pass(){
+ const g=S.g,id=cur(),one=!g.i&&!g.line,nx=line()[g.i+1],un=isOpen(id),k=by(id).k,shut=g.shut;
+ const tip=g.tip===id?`Tus figuras: ${figs(k)}. No las digas.`:g.seen?after(id):S.lock?'Que nadie más vea la pantalla':g.peeks[id]?'¡Cuidado! Alguien ya vio esta palabra.':'Nadie la ha visto';
+ return `<div class="game">${S.deals>1&&!g.seen?`<p class="warn log">${redo()}</p>`:''}${g.line&&!g.i&&!g.seen?'<p class="warn log">Todos vuelven a ver su palabra. El reloj los espera.</p>':''}<p>Turno ${g.i+1} de ${line().length}. Pásale el celular a</p>${un||shut?who(id):sealed(id)}
+ ${shut?closed(S.lock?'Verla otra vez':'Ya se abrió. Verla otra vez',S.lock?'Ya quedó escondida':`Si no eres ${nm(id)}, toca el botón amarillo`):un?card(one&&g.swaps&&!g.seen?'Palabra nueva: mantén presionado':'Mantén presionado para verla',tip):locked(id)}
+ ${one?`<button class="alt" data-a="swap" ${g.seen&&count()>1?'':'disabled'}>Cambiar la palabra</button>`:''}
+ <button class="big" data-a="next" ${g.seen?'':'disabled'}>${!g.seen?'Primero mira tu palabra':nx?'Listo, pásalo a '+nm(nx):'Listo, ya vieron todos'}</button>
+ ${mini(...(one&&!g.seen&&!g.swaps&&!g.peeks[id]?[['first','Que empiece otra persona']]:[OUT]),...(!un&&!shut&&k?[['forgot','Olvidé mis figuras']]:[]),QUIT)}</div>`},
+
+first(){return `<div class="game"><h2 tabindex="-1">¿Quién recibe primero el celular?</h2><p>Esa persona puede cambiar la palabra y empieza las pistas.</p>${pick(S.g.order.filter(i=>!S.burn.includes(i)),0)}<button class="alt" data-a="unfirst">Regresar</button></div>`},
+
+ready(){
+ const g=S.g;
+ return `<div class="game"><p>Todos ya vieron su palabra. Pongan el celular en medio.</p><div class="spot hop" data-s="solo" data-k="cheer" data-c="${by(g.first).c}">${flat(by(g.first))}</div><h2 tabindex="-1">Empieza ${nm(g.first)}</h2>
+ <div class="sec"><p>Por turnos, cada quien dice una palabra que tenga que ver con la secreta, sin revelarla.</p></div>
+ <p class="log">${rules()[0].toUpperCase()+rules().slice(1)}.${g.swaps?` La palabra se cambió ${times(g.swaps)}.`:''}</p>${warn()}
+ <button class="big" data-a="begin">Iniciar partida</button>${mini(...(S.lock?[SEE]:[]),OUT,QUIT)}</div>`},
+
+talk(){
+ const g=S.g,v=voters(),k=v.indexOf(g.first),o=[...v.slice(k),...v.slice(0,k)],over=fuera(),quieto=S.min&&!over&&!g.end;
+ return `<div class="game"><h2 tabindex="-1" class="go">Empieza ${nm(g.first)}</h2>
+ ${S.min?`<div id="time">${VIDEO}<div id="clock" class="${over?'fin hot':''}">${over?'¡Tiempo!':fmt()}</div>${over?'':'<div id="riel"><div id="fill"><i></i></div><svg id="rueda" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C28 3 34 16 34 24A14 13 0 0 1 6 24C6 16 12 3 20 3Z" fill="#fff" stroke="#3a1050" stroke-width="2.500"/><g fill="#ffb9d5"><circle cx="15" cy="17" r="3"/><circle cx="25" cy="25" r="4"/><circle cx="16" cy="29" r="2.500"/></g></svg></div>'}</div>`:''}
+ ${g.emp&&!over?'<p class="turns">Quedaron en empate. Den otra vuelta de pistas.</p>':''}<p class="turns">${over?'':huevitos(remain())+' '}${over?'Se acabó el tiempo. Les queda una última votación.'+last():`${g.sin?'Voten las veces que quieran.':`Les ${remain()===1?'queda':'quedan'} ${nVotes(remain())}.`}${last()}${g.plus?` Tiempo extra: +${g.plus} min.`:''}`}</p>
+ ${warn()}${quieto?'<button class="alt" data-a="pause">Reloj en pausa. Toca para seguir</button>':''}<button class="big" data-a="tovote">${over?'Última votación':'Votar'}</button>
+ <details class="more" id="more" ${more?'open':''}><summary>Más opciones</summary><p>Orden: ${list(o.map(nm))}.</p><div class="row">${g.end&&!over?'<button data-a="pause">Pausar</button>':''}${S.min&&!over?'<button data-a="more">+1 minuto</button>':''}${S.lock?'<button data-a="again">Ver mi palabra otra vez</button>':'<button data-a="relook">Alguien olvidó su palabra</button>'}<button data-a="giveup">Rendirse y ver quién era</button><button data-a="redeal">Repartir de nuevo</button><button data-a="snd" data-v="${S.snd?'':1}">${S.snd?'Quitar sonidos':'Poner sonidos'}</button><button data-a="quit">Salir de la partida</button></div></details></div>`},
+
+again(){
+ const g=S.g;
+ return g.peek?`<div class="game"><p>Que solo vea la pantalla</p>${who(g.peek)}${S.lock&&g.shut?closed('Verla otra vez','Ya quedó escondida'):isOpen(g.peek)?card('Mantén presionado para verla','Que nadie más vea la pantalla'):locked(g.peek)}<button class="big" data-a="seen">Listo, regresar</button></div>`
+ :`<div class="game"><h2 tabindex="-1">¿Quién quiere ver su palabra?</h2>${S.min?'<p>El reloj está en pausa.</p>':''}${pick(voters(),0)}<button class="alt" data-a="seen">Regresar</button></div>`},
+
+vote(){
+ const g=S.g,id=g.vs[g.vi],un=isOpen(id);
+ return `<div class="game">${reloj()}<p>${g.tie?'Desempate. ':''}Voto ${g.vi+1} de ${g.vs.length}. Pásale el celular a</p>${who(id)}
+ ${un?`<p>¿Quién crees que es el impostor?</p>${pick(g.cands.filter(i=>i!==id),g.pick)}<div class="bar"><button class="big" data-a="cast" ${g.pick?'':'disabled'}>${g.pick?'Voto por '+nm(g.pick):'Elige a alguien'}</button></div>`:locked(id)}
+ ${mini(...(g.vi?[]:[['back',fuera()?'Regresar':'Regresar a platicar']]),...(un?[]:[['forgot','Olvidé mis figuras: saltar mi voto']]))}</div>`},
+
+point(){
+ const g=S.g;
+ return `<div class="game">${reloj()}<h2 tabindex="-1">¿Por quién votan?</h2><p>Señalen todos a la de tres y toquen a quien más dedos tuvo.${last()}</p><p class="log">¿Empate? Cada empatado da otra pista y señalan de nuevo, solo entre ellos${fuera()?', hasta desempatar':''}.${g.sin||fuera()?'':' No gasta votación.'}</p><div id="three" aria-live="assertive"></div>${warn()}${pick(g.tie?g.cands:g.alive,g.pick)}
+ <div class="bar"><button class="big press" id="press" ${g.pick?'':'disabled'}><span>${g.pick?'Mantén para votar por '+nm(g.pick):'Elijan a alguien'}</span>${g.pick?'<small>Deja el dedo hasta que se llene</small>':''}</button></div>${fuera()?'':'<button class="alt" data-a="empate">Siguen en empate, otra vuelta</button>'}${mini(['three','Contar hasta tres'],['back',fuera()?'Regresar':'Seguir platicando'])}</div>`},
+
+count(){
+ const g=S.g;if(!g.open)return `<div class="game"><h2 tabindex="-1">${g.miss.length?'Terminó la votación':'Ya votaron todos'}</h2><p>Pon el celular en medio para que lo vean juntos.${g.miss.length?` No ${g.miss.length>1?'votaron':'votó'}: ${list(g.miss.map(nm))}.`:''}</p><button class="big" data-a="open">Ver los votos</button>${mini(['revote','Algo salió mal, votar de nuevo'])}</div>`;
+ if(Object.keys(g.now).length*2<=g.vs.length)return `<div class="game"><h2 tabindex="-1">Faltan votos</h2><p>Solo ${Object.keys(g.now).length===1?'votó 1':'votaron '+Object.keys(g.now).length} de ${g.vs.length}. Para acusar a alguien tiene que votar más de la mitad.</p><button class="big" data-a="revote">Votar de nuevo</button>${mini(['back',fuera()?'Regresar':'Seguir platicando'])}</div>`;
+ const t=tally(),top=t.filter(x=>x.n===t[0].n),tie=top.length>1;
+ return `<div class="game"><h2 tabindex="-1">${tie?g.tie?'¡Siguen en empate!':'¡Empate!':'El grupo votó por '+nm(top[0].id)}</h2>
+ <section class="box res"><ol>${t.filter(x=>x.n).map(x=>`<li>${bird(by(x.id))}<span>${nm(x.id)}</span><b>${x.n}</b></li>`).join('')}</ol></section>
+ ${tie?`<p class="turns">${list(top.map(x=>nm(x.id)))} dan una pista más cada quien y votan de nuevo solo entre ellos.${g.tie&&!fuera()?' O todos dan otra vuelta de pistas.':''}</p>${g.tie&&!fuera()?'<button class="big" data-a="empate">Otra vuelta de pistas</button><button class="alt" data-a="tiebreak">Votar otro desempate</button>':`<button class="big" data-a="tiebreak">Votar el desempate</button>${fuera()?'<button class="alt" data-a="giveup">Rendirse y ver quién era</button>':'<button class="alt" data-a="empate">Mejor otra vuelta de pistas</button>'}`}`
+ :`<button class="big" data-a="accuse">Descubrir si es el impostor</button>`}</div>`},
+
+verdict(){
+ const g=S.g,p=by(g.last),slow=lento();
+ return `<div class="game ${slow?'late':''}"><div class="spot face ${g.hit?'hit':''}" data-s="solo" data-k="${g.hit?'hit':'miss'}" data-c="${p.c}"><svg class="flat" viewBox="-66 -106 132 128" aria-hidden="true">${g.hit?'<use href="#coy"/>':`<use href="#hen" color="${COL[p.c%10]}"/>${p.c>9?'<use href="#bow"/>':''}`}</svg></div>
+ <h2 tabindex="-1">${cae(g.hit?'¡Le atinaron!':'No era '+nm(g.last))}</h2>${conHuevos()&&left()?`<p style="--en:${slow?2:.3}s">${huevitos(remain(),true).replace('votos','votos grande')}</p>`:''}<p>${nm(g.last)} ${g.hit?'fingía saber la palabra':'sí sabía la palabra'}.</p><div id="sigue">${sigue()}</div></div>`},
+
+guess(){
+ const g=S.g,ok=g.show&&same(g.say,g.w);
+ return `<div class="game"><h2 tabindex="-1">${!g.show?(g.sent?'Respuesta guardada':'Última oportunidad'):ok?'¡Le atinó!':'No le atinó'}</h2>
+ ${g.sent&&!g.show?`<p>${g.bare?'Se escribió sin las figuras. ':''}Pongan el celular en medio para verla juntos.</p><button class="big" data-a="show">Ver la respuesta</button>${mini(['rewrite','No la escribió '+nm(g.last)+', repetir'])}`
+ :!g.show?`<p>${nm(g.last)}, escribe la palabra. Solo hay un intento y la app la compara. Si le atinas, ${many()?'ganan los impostores':'ganas'}.</p>${isOpen(g.last)?'<input class="say" id="say" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="La palabra es" aria-label="Tu respuesta"><button class="big" id="saygo" data-a="say" disabled>Esta es mi respuesta</button><button class="alt" data-a="dunno">No sé, me rindo</button>':locked(g.last)+((g.bad[g.last]||0)>1?'':mini(['openly','Olvidé mis figuras: escribirla a la vista de todos']))}`
+ :`<div class="sec"><p>${nm(g.last)} escribió</p><b>${g.say?esc(g.say):'Nada'}</b><p style="margin-top:10px">La palabra era</p><b>${esc(g.w)}</b></div><button class="big" data-a="${ok?'steal':'win'}">Ver el resultado</button>`}</div>`},
+
+end(){
+ const g=S.g,m=many(),v=Object.entries(g.votes);
+ const why={caught:m?'Los atraparon a todos.':'Lo atraparon.',missed:m?'Los atraparon a todos y no adivinaron la palabra.':'Lo atraparon y no adivinó la palabra.',stole:m?'Los atraparon a todos, pero adivinaron la palabra.':'Lo atraparon, pero adivinó la palabra.',votes:m?'No les alcanzaron las votaciones para sacar a todos.':'Se acabaron las votaciones y nadie lo descubrió.',todos:m?'Votaron por todos los inocentes.':'Votaron por todos, menos por él.',time:m?'Se acabó el tiempo y no sacaron a todos.':'Se acabó el tiempo y fallaron la última votación.',giveup:'El grupo se rindió.'}[g.why];
+ return `<div class="game"><h2 tabindex="-1">${cae(g.won?(m?'Los impostores perdieron':'El impostor perdió'):(m?'¡Ganaron los impostores!':'¡Ganó el impostor!'))}</h2><p>${why}</p>
+ <div class="sec"><p>${m?'Los impostores':'El impostor'}</p><b>${list(g.imps.map(nm))}</b><p style="margin-top:10px">La palabra</p><b>${esc(g.w)}</b><p>${esc(g.c)}</p></div>
+ <section class="box res"><h2>Puntos</h2><ol>${[...S.players].sort((a,b)=>b.p-a.p).map(p=>`<li>${bird(p)}<span>${esc(name(p))}</span>${g.gain[p.id]?`<em>+${g.gain[p.id]}</em>`:''}<b data-n="${p.p}">${nuevo?p.p-(g.gain[p.id]||0):p.p}</b></li>`).join('')}</ol><button class="alt" data-a="zero">Poner los puntos en cero</button></section>
+ ${v.length?`<section class="box res"><h2>Quién votó por quién</h2><ol>${v.map(([a,b])=>`<li><span>${nm(+a)}</span><span>${nm(b)}${g.imps.includes(b)?' (le atinó)':''}</span></li>`).join('')}</ol></section>`:''}
+ ${mini(['home','Cambiar jugadores u opciones'])}
+ <div class="bar dos"><button class="alt" data-a="cerrar">Terminar partida<small>Marcador final</small></button><button class="big" data-a="start">Otra partida</button></div></div>`},
+
+/* Cierre: quién ganó sumando todo lo que jugaron. De aquí se vuelve al menú con los puntos en cero, o se sigue jugando si fue sin querer. */
+cierre(){
+ const a=[...S.players].sort((x,y)=>y.p-x.p),m=a[0].p,top=a.filter(p=>p.p===m),uno=top.length===1,J=S.jug;
+ const mas=k=>{const n=Math.max(...S.players.map(p=>p[k]||0)),q=S.players.filter(p=>(p[k]||0)===n);return n&&q.length<4?`${list(q.map(p=>esc(name(p))))}, ${times(n)}${q.length>1?' cada quien':''}`:''};
+ const men=[['Quien más engañó',mas('z')],['A quien más culparon sin serlo',mas('s')]].filter(x=>x[1]);
+ return `<div class="game">${uno?`<div class="spot hop rey" data-s="solo" data-k="champ" data-c="${top[0].c}">${flat(top[0])}</div>`:`<div class="reyes">${top.slice(0,6).map(bird).join('')}</div>`}
+ <h2 tabindex="-1" style="--en:${uno&&lento()?.55:.1}s">${cae(uno?`¡Ganó ${esc(name(top[0]))}!`:'¡Empate!')}</h2><p>${uno?'Con':list(top.map(p=>esc(name(p))))+', con'} ${m} ${m===1?'punto':'puntos'}${J?` en ${J} ${J===1?'partida':'partidas'}`:''}.</p>
+ <section class="box res"><h2>Marcador final</h2><ol>${a.map(p=>`<li>${bird(p)}<span>${esc(name(p))}</span><b>${p.p}</b></li>`).join('')}</ol></section>
+ ${men.length?`<div class="sec men">${men.map(([t,x])=>`<p>${t}</p><b>${x}</b>`).join('')}</div>`:''}
+ ${apoyo(1)}<div class="bar dos"><button class="alt" data-a="start">Seguir jugando</button><button class="big" data-a="menu">Volver al menú<small>Puntos en cero</small></button></div></div>`}
+};
+/* La app decide si le atinó: perdona mayúsculas, acentos, artículos, plurales y un dedazo, pero no otra palabra que exista en el banco. */
+const words=t=>t.toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ').replace(/[\u0300-\u036f]/g,'').replace(/\([^)]*\)/g,'').split(/[^a-z0-9ñ]+/).filter(x=>x&&!['el','la','los','las','un','una','unos','unas'].includes(x));
+const near=(a,b)=>a===b||[[a,b],[b,a]].some(([x,y])=>x+'s'===y||x+'es'===y||(x.endsWith('z')&&x.slice(0,-1)+'ces'===y));
+const dist=(a,b)=>{let d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let q=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,q+(a[i-1]===b[j-1]?0:1));q=t}}return d[b.length]};
+const equal=(a,b,f)=>a.length>0&&a.length===b.length&&a.every((x,i)=>f(x,b[i]));
+const exact=(a,b)=>equal(words(a),words(b),near);
+const same=(a,b)=>{if(exact(a,b))return true;const x=words(a),y=words(b),m=Math.max(x.join('').length,y.join('').length);return x.length>0&&x.length===y.length&&x.every((w,i)=>near(w,y[i])||dist(w,y[i])<=(y[i].length>5?2:1))&&x.reduce((t,w,i)=>t+(near(w,y[i])?0:dist(w,y[i])),0)<=(m>9?2:m>5?1:0)&&!TEMAS.some(t=>t.w.some(w=>exact(a,w)))};
+const marcador=()=>{const a=S.players.filter(p=>p.p).sort((a,b)=>b.p-a.p);return `Puntos hasta ahora: ${list([...a.slice(0,6).map(p=>`${esc(name(p))} (${p.p})`),...(a.length>6?[a.length-6+' más']:[])])}.`};
+const ownText=()=>S.own.length?`${S.own.length} ${S.own.length===1?'palabra guardada':'palabras guardadas'}. Nadie puede verlas. Agreguen una o dos cada quien, para que nadie se las sepa todas.`:'Lo que agreguen queda oculto. Escriban una o dos cada quien, a solas; con 8 o más no se repiten tan pronto.';
+const tot=()=>{const t=themes().length;return t?`${t} ${t===1?'tema':'temas'}, ${count().toLocaleString('es-MX')} palabras.`:'Todavía no hay palabras elegidas.'};
+const tally=()=>S.g.cands.map(id=>({id,n:Object.values(S.g.now).filter(x=>x===id).length})).sort((a,b)=>b.n-a.n);
+
+/* ---------- Pintar ---------- */
+const draw=()=>{
+ sure='';head.hidden=!['setup','end','talk'].includes(S.v);window.avisaInstalar?.(S.v);head.className=S.v==='end'?(S.g.won?'lose':'win'):S.v==='talk'?'play':'';document.getElementById('scene').dataset.k=S.v==='end'?head.className:'';if(S.v!=='talk')head.dataset.sky=S.v==='end'?(S.g.won?'dia':'luna'):'noche';
+ app.innerHTML=V[S.v]();save();paint();app.querySelector('video')?.play().catch(()=>{});window.G3?.mount();awake()};
+const go=(v,id)=>{ /* id: a quién se le pasa el celular */
+ S.v=v;held=0;more=false;pressOff();SFX.largos();fx.innerHTML='';
+ const tela=id&&!calm,f=()=>{const n=S.v;if(n==='pass'&&window.G3)G3.drop=tela?.66:.46;draw();if(!tela)app.firstElementChild.classList.add('in');shown=performance.now();espera=n==='end'||n==='verdict'&&lento()?1500:tela?500:600;scrollTo(0,0);app.querySelector('h2[tabindex]')?.focus({preventScroll:true});LLEGA[n]?.(tela)};
+ if(tela){save();pasa(id,f)}else f()};
+/* Lo que suena y se mueve al llegar a cada pantalla, con los mismos tiempos que el 3D. */
+let nuevo=false;
+const LLEGA={
+pass(t){SFX.play('nido',{en:window.G3?.on?(t?.66:.46):.1,v:.8})},
+ready(){SFX.play('cacareo',{en:window.G3?.on?.15:0,v:.75})},
+verdict(){
+ const g=S.g,l=lento();SFX.play(g.hit?'atrapado':'inocente',{desde:l?0:1.22});
+ if(l){fx.innerHTML='<i class="foco"></i>'+(g.hit?'<i class="flash"></i>':'');if(g.hit)app.animate([[0,0],[-9,5],[8,-5],[-6,3],[4,-2],[-2,1],[0,0]].map(([x,y])=>({transform:`translate(${x}px,${y}px)`})),{duration:340,delay:1250})}
+ if(conHuevos()&&left())SFX.play('crac2',{en:l?1.98:.3,v:.5})},
+end(){
+ const g=S.g;SFX.play(g.won?'fiesta':'aullido');
+ if(g.won)papel(1.2);
+ cuenta()},
+cierre(){const l=lento()&&!!app.querySelector('.rey');if(l)SFX.play('clac',{en:.5,v:.9});SFX.play('fiesta',{en:l?.6:.05});papel(l?.6:.1)}};
+const papel=t=>{if(calm)return;const c=['#ffd23f','#ffb9d5','#fff','#ff8a3d'];fx.innerHTML=Array.from({length:22},(_,i)=>`<i class="pap" style="--x:${(i*41+7)%100}%;--t:${t+(i*37%90)/100}s;--d:${2.1+(i*53%120)/100}s;--l:${(i*67%90)-45}px;--g:${(i%2?1:-1)*(260+i*97%500)}deg;background:${c[i%4]}"></i>`).join('')};
+/* Los puntos se suman a la vista, con una nota que sube por cada quien. */
+const cuenta=()=>{
+ nuevo=false;const box=app.querySelector('.res'),filas=[...app.querySelectorAll('.res b[data-n]')].filter(b=>b.textContent!==b.dataset.n),t0=performance.now();if(!filas.length)return;
+ const suma=()=>filas.forEach((b,i)=>setTimeout(()=>{if(!b.isConnected)return;b.textContent=b.dataset.n;pop(b,1.5,340);pop(b.previousElementSibling,1.25);if(i<8)SFX.play('nota',{v:.55,r:[1,1.122,1.26,1.498,1.682,2,2.245,2.52][i]*.75})},calm?0:i*140));
+ if(calm||!window.IntersectionObserver)return suma();
+ const ver=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;ver.disconnect();setTimeout(suma,Math.max(250,(S.g?.won?2700:4000)-(performance.now()-t0)))},{threshold:.2,rootMargin:'0px 0px -100px'});ver.observe(box)};
+const paint=()=>{
+ const m=document.getElementById('mini');if(m&&S.g){m.textContent=fmt();m.classList.toggle('hot',ms()<=1e4)}
+ const c=document.getElementById('clock');if(!c||S.v!=='talk')return;
+ const t=ms(),sc=document.getElementById('scene'),k=t?t<=1e4?'prisa':'':'fin';if(t)c.textContent=fmt();c.classList.toggle('hot',t<=1e4);head.dataset.sky=k==='fin'?'alba':k||'noche';if(sc.dataset.k!==k){sc.dataset.k=k;window.G3?.mount()}
+ const u=Math.min(1,t/(S.min*6e4)),f=document.querySelector('#fill i'),e=document.getElementById('rueda');if(f)f.style.width=u*100+'%';if(e){e.style.left=u*100+'%';e.style.transform=`rotate(${(u-1)*1240}deg)`}};
+
+/* Se acabó el tiempo. Puede pasar con el reloj a la vista o justo después de una votación fallida. */
+const acaba=()=>{
+ const e=S.v==='verdict'&&document.getElementById('sigue');SFX.play('gallo');sure='';
+ if(e){e.innerHTML=sigue();save();if(!calm)e.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.3,1.2)'})}else draw();
+ shown=performance.now();espera=600};
+
+/* ---------- Reglas ---------- */
+const deal=order=>{
+ const x=word();if(!x)return go('setup');
+ if(Date.now()-S.at>18e5){S.deals=0;S.burn=[];S.redo=[]}S.at=Date.now();S.deals++;
+ /* Quien ya vio una tarjeta en esta ronda no recibe primero: no puede repartir a solas hasta que le guste. */
+ if(order.every(i=>S.burn.includes(i)))S.burn=[];while(S.burn.includes(order[0]))order=[...order.slice(1),order[0]];
+ const imps=reparte(order);
+ S.g={w:x.w,c:x.c,imps,order,i:0,seen:false,shut:false,half:null,mix:[],plus:0,miss:[],swaps:0,unl:0,tip:0,peeks:{},bad:{},fail:{},re:{},born:[],alive:[...order],out:[],vs:[],max:S.lim?tries():S.players.length-1,sin:!S.lim,ult:false,tried:0,first:0,lap:1,left:S.min*6e4,end:0,votes:{},now:{},vi:0,pick:0,cands:[],tie:false,open:false,peek:0,gain:{},say:'',sent:false,show:false};
+ starter();SFX.play('mazo',{v:.8});go('pass',order[0])};
+/* El impostor nunca va primero: quien recibe primero el celular también abre las pistas y siempre es inocente.
+   Con 3 jugadores sí puede tocarle: si no, el otro inocente sabría de inmediato quién es. */
+const libre=()=>S.players.length>3;
+const reparte=o=>draws(libre()?o.slice(1):o,S.imp?Math.min(S.imp,maxImp()):1+rnd(maxImp()));
+/* En las vueltas que siguen empieza alguien que ya se sabe que es inocente, para no regalar otra pista. */
+const starter=()=>{
+ const g=S.g;if(!libre()){g.first=draws(voters(),1)[0];return}
+ const ya=voters().filter(i=>!g.alive.includes(i)&&i!==g.first);g.first=!g.first?g.order[0]:ya.length?draws(ya,1)[0]:g.first};
+const halt=()=>{if(['talk','point','vote','count','verdict','guess'].includes(S.v)||S.g.from==='talk'||S.g.line)S.halt=true};
+const turn=k=>[...S.players.slice(k),...S.players.slice(0,k)].map(p=>p.id);
+/* Al repartir de nuevo empieza la siguiente persona. */
+/* Si la figura se escogió en este reparto y su dueño desconfía, se borra: pudo ponerla alguien más. */
+const drop=()=>{halt();const id=S.v==='pass'&&cur();S.redo=[...(S.redo||[]),id&&!S.g.line&&S.g.peeks[id]?id:0].slice(-20);return id};
+const reshuffle=()=>{const id=drop(),o=S.g.order;if(S.g.born.includes(id))delete by(id).k;S.dealer=S.players.findIndex(p=>p.id===o[1])+1;deal([...o.slice(1),o[0]])};
+const ahead=()=>{const g=S.g;g.pick=0;g.unl=0;g.half=null;if(++g.vi<g.vs.length)go('vote',cur());else{Object.assign(g.votes,g.now);go('count')}};
+const ballot=(cands,tie)=>{Object.assign(S.g,{fail:S.g.fail||{...S.g.bad},bad:{},now:{},miss:[],half:null,vs:voters(),vi:0,pick:0,unl:0,cands,tie,open:false});go('vote',cur())};
+const finish=(won,why)=>{
+ const g=S.g;if(g.why)return go('end');pause();if(S.jug!=null||!S.players.some(p=>p.p))S.jug=(S.jug||0)+1;g.won=won;g.why=why;S.round++;S.halt=false;S.deals=0;S.burn=[];S.redo=[];
+ S.players.forEach(p=>{const im=g.imps.includes(p.id);let x=im?(won?0:2):(won?1:0);if(!im&&g.imps.includes(g.votes[p.id]))x++;if(im&&!won)p.z=(p.z||0)+1;if(x){p.p+=x;g.gain[p.id]=x}});
+ nuevo=true;go('end')};
+const borra=()=>{S.players.forEach(p=>{p.p=0;delete p.z;delete p.s});S.jug=0;if(S.g)S.g.gain={}};
+const twice=(k,b,f,t='¿Seguro? Toca otra vez')=>{if(sure===k)f();else{sure=k;b.textContent=t}};
+
+const A={
+add(){if(S.players.length>19)return;const id=S.next++,c=[...Array(20).keys()].find(k=>!S.players.some(p=>p.c===k));S.players.push({id,n:'',p:0,c});if(window.G3?.on)G3.avatar(c);draw();document.getElementById('p'+id).focus()},
+del(v,b){if(S.players.length<4)return;if(by(+v).p&&sure!=='del'+v)return twice('del'+v,b,0,'¿Sí?');S.players=S.players.filter(p=>p.id!==+v);S.imp=maxImp()<2?1:Math.min(S.imp,maxImp());draw()},
+todo(v){S.todo=!!v;draw()},
+cat(v){S.cats=S.cats.includes(v)?S.cats.filter(c=>c!==v):[...S.cats,v];draw();if(v===OWN)document.getElementById('own')?.focus()},
+addown(){const t=document.getElementById('own'),w=t.value.split(/[\n,;]/).map(x=>limpia(x).slice(0,40)).filter(Boolean);S.own=[...S.own,...w.filter((x,i)=>!S.own.some(y=>exact(x,y)||x===y)&&w.indexOf(x)===i)].slice(0,500);draw();document.getElementById('own').focus()},
+wipe(v,b){twice('wipe',b,()=>{S.own=[];draw()})},
+lock(v){S.lock=!!v;draw()},snd(v){S.snd=!!v;SFX.mudo(!v);draw();if(v)SFX.play('cacareo',{v:.8})},nofig(v,b){twice('nofig',b,()=>{S.players.forEach(p=>delete p.k);draw()})},
+group(v){const ts=TEMAS.filter(t=>t.g===v).map(t=>t.t),all=ts.every(t=>S.cats.includes(t));S.cats=all?S.cats.filter(c=>!ts.includes(c)):[...new Set([...S.cats,...ts])];draw()},
+imp(v){const was=tries()===advised();S.imp=+v;if(was)S.tries=advised();draw()},know(v){S.know=!!v;draw()},hint(v){S.hint=!!v;draw()},min(v){let i=MINS.findIndex(m=>m>=S.min);if(i<0)i=MINS.length-1;S.min=MINS[Math.min(MINS.length-1,Math.max(0,i+ +v))];draw()},lim(v){S.lim=!!v;draw()},tries(v){S.tries=Math.min(maxTries(),Math.max(minTries(),tries()+ +v));draw()},last(v){S.last=!!v;draw()},
+start(){const k=S.dealer%S.players.length;S.dealer=k+1;deal(turn(k))},
+redeal(v,b){twice('redeal',b,reshuffle)},again3(){reshuffle()},
+/* Olvidar las figuras nunca da acceso a una palabra: se borran y se reparte todo otra vez. Al votar, ese voto se salta y se avisa. */
+forgot(v,b){twice('forgot',b,()=>{if(S.v==='vote')return A.skip();delete by(cur()).k;reshuffle()},S.v==='vote'?'Se saltará tu voto. Toca otra vez':'Se repartirá de nuevo. Toca otra vez')},
+openly(){S.g.unl=S.g.last;S.g.bare=true;touched=performance.now();draw()},
+skip(){S.g.miss.push(cur());ahead()},
+revote(){ballot(S.g.tie?S.g.cands:[...S.g.alive],S.g.tie)},
+reopen(){S.g.shut=false;S.g.unl=0;S.g.half=null;S.g.late=!S.lock&&S.v==='pass'?1:0;touched=performance.now();draw()},
+fig(v){
+ const g=S.g,id=cur(),p=by(id);v=+v;if((g.bad[id]||0)>1)return;g.tip=0;touched=performance.now();
+ if(g.half==null){g.half=v;return draw()}
+ const code=[g.half,v];g.half=null;
+ if(!p.k){p.k=code;g.unl=id;g.tip=id;g.born.push(id)}else if(p.k[0]===code[0]&&p.k[1]===code[1])g.unl=id;else{g.fail=g.fail||{...g.bad};g.bad[id]=(g.bad[id]||0)+1;g.fail[id]=(g.fail[id]||0)+1;SFX.play('mal')}
+ draw();if(!g.unl)app.querySelector('.lock')?.classList.add('shake')},
+quit(v,b){twice('quit',b,()=>{drop();S.g=null;go('setup')})},
+first(){go('first')},unfirst(){go('pass')},
+swap(){const g=S.g;if(!g.seen||g.i||g.line)return;const x=word(g.w);g.w=x.w;g.c=x.c;g.swaps++;g.seen=g.shut=false;g.unl=g.tip=0;g.peeks[g.order[0]]=0;go('pass')},
+next(){const g=S.g;if(!g.seen)return;g.seen=g.shut=false;g.unl=g.tip=0;g.half=null;if(++g.i<line().length)return go('pass',cur());if(!g.line)return go('ready');g.line=null;if(g.was)run();go('talk')},
+relook(v,b){twice('relook',b,()=>{const g=S.g;g.was=!!g.end;pause();Object.assign(g,{line:voters(),i:0,seen:false,shut:false,late:0,peeks:{}});go('pass',cur())},'El celular vuelve a pasar por todos. Toca otra vez')},
+begin(){S.g.left=S.min*6e4;run();if(window.G3)G3.enter=1;go('talk');SFX.play('salida')},
+pause(){if(S.g.end)pause();else run();draw()},
+more(){const g=S.g;if(fuera())return draw();g.plus++;g.left+=6e4;if(g.end)g.end+=6e4;draw()},
+again(){const g=S.g;g.from=S.v;g.was=!!g.end;pause();g.peek=0;g.unl=0;g.shut=false;go('again')},
+seen(){const g=S.g;g.peek=0;g.unl=0;if(g.was)run();go(g.from)},
+tovote(){const g=S.g;g.emp=false;g.was=!!g.end;pause();g.pick=0;if(S.lock)ballot([...g.alive],false);else go('point')},
+pick(v){const g=S.g;v=+v;if(S.v==='first'){const k=S.players.findIndex(p=>p.id===v);S.dealer=k+1;g.order=turn(k);g.alive=[...g.order];g.imps=reparte(g.order);g.first=0;starter();go('pass')}else if(S.v==='again'){g.peek=v;g.unl=0;g.saw=0;g.shut=false;go('again')}else{g.pick=v;touched=performance.now();draw()}},
+cast(){const g=S.g,id=g.vs[g.vi];if(!isOpen(id)||!g.pick)return;g.now[id]=g.pick;ahead()},
+back(){const g=S.g;if(S.v==='vote'&&g.vi)return;g.pick=0;g.unl=0;g.half=null;g.tie=false;if(g.was)run();go('talk')},
+three(v,b){b.disabled=true;const t=document.getElementById('three');['3','2','1','¡Señalen!'].forEach((x,i)=>setTimeout(()=>{if(!t.isConnected)return;t.textContent=x;fx.innerHTML=`<i class="tres ${i>2?'ya':''}"><b>${x}</b></i>`;SFX.play(i<3?'uno':'latigo');if(i>2){b.disabled=false;setTimeout(()=>{if(t.isConnected){fx.innerHTML='';t.textContent=''}},1300)}},i*850))},
+open(){S.g.open=true;draw()},
+tiebreak(){const t=tally();ballot(t.filter(x=>x.n===t[0].n).map(x=>x.id),true)},
+accuse(){const g=S.g;if(S.v!=='count'&&!g.pick)return;g.last=S.v==='count'?tally()[0].id:g.pick;g.pick=0;g.tried++;g.hit=g.imps.includes(g.last);g.alive=g.alive.filter(i=>i!==g.last);if(g.hit)g.out.push(g.last);else{const p=by(g.last);p.s=(p.s||0)+1}g.ult=fuera();
+ /* si la partida sigue, el reloj arranca donde se quedó en cuanto se sabe el resultado */
+ if(!decidido())run(lento()?3e3:600);go('verdict')},
+empate(){A.lap()},lap(){const g=S.g;g.emp=S.v!=='verdict';g.lap++;g.tie=false;run();starter();go('talk')},
+chance(){go('guess')},
+say(){const g=S.g,t=document.getElementById('say')?.value.trim();if(g.sent||!t)return;g.say=t;g.sent=true;go('guess')},show(){S.g.show=true;go('guess')},rewrite(){Object.assign(S.g,{say:'',sent:false,bare:false,unl:0,half:null});go('guess')},
+dunno(v,b){twice('dunno',b,()=>{S.g.say='';S.g.sent=true;go('guess')})},
+win(){finish(true,S.last?'missed':'caught')},steal(){finish(false,'stole')},nomore(){finish(false,remain()>=left()?'time':S.g.sin?'todos':'votes')},giveup(v,b){twice('giveup',b,()=>finish(false,'giveup'))},
+home(){S.g=null;go('setup')},cerrar(){if(S.players.some(p=>p.p))go('cierre');else A.menu()},menu(){borra();S.g=null;go('setup');SFX.play('cacareo',{en:.12,v:.7})},
+zero(v,b){twice('zero',b,()=>{borra();draw()})}
+};
+/* Si algo truena, se regresa al menú con los nombres y los puntos en lugar de dejar la pantalla muerta. */
+const socorro=()=>{try{halt()}catch{}busy=false;S.g=null;S.v='setup';draw();scrollTo(0,0)};
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');
+ if(!b||b.disabled||busy||performance.now()-shown<espera)return; /* si dos personas tocan a la vez, el segundo toque no cae en otro botón */
+ const a=b.dataset.a,v=b.dataset.v,n=S.v;
+ /* En el voto secreto suena igual cualquier nombre: el tono no puede delatar por quién votas. */
+ if(a==='pick')S.v==='vote'?SFX.play('poc',{v:.6}):SFX.play(+v%2?'poc':'poc2',{v:.75,r:.86+by(+v).c%10*.045});else if(!(a in MUDO))SFX.play('toc',{v:.8});
+ try{A[a](v,b)}catch(x){console.error(x);return socorro()}
+ if(a==='min'||a==='tries')SFX.play('nota',{v:.45,r:2**((a==='min'?MINS.indexOf(S.min)-7:tries()*2-6)/12)});
+ /* el botón tocado responde aunque la pantalla se haya vuelto a dibujar */
+ if(S.v===n&&!busy)pop(b.isConnected?b:app.querySelector(`[data-a="${a}"][data-v="${CSS.escape(v??'')}"]`),a==='min'||a==='tries'?1.16:1.07)});
+const MUDO={next:1,start:1,begin:1,win:1,steal:1,nomore:1,menu:1,three:1,min:1,tries:1,snd:1,accuse:1};
+app.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.p){by(+t.dataset.p).n=t.value;document.getElementById('rep').hidden=!S.players.some(p=>name(p)!==base(p));const q=document.getElementById('pts');if(q)q.innerHTML=marcador()}
+ if(t.id==='say')document.getElementById('saygo').disabled=!t.value.trim();
+ save()});
+app.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.dataset.p){e.preventDefault();const i=S.players.findIndex(p=>p.id===+e.target.dataset.p),n=S.players[i+1];if(n)document.getElementById('p'+n.id).focus();else if(e.target.value.trim())A.add()}
+ if(e.key==='Enter'&&e.target.id==='own'){e.preventDefault();A.addown()}
+ if(e.key==='Enter'&&e.target.id==='say'){e.preventDefault();e.target.blur()}
+ if(e.target.id==='press'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)pressOn()}
+ if(e.target.id==='hold'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)peek(e)}});
+
+/* ---------- Tarjeta secreta ----------
+   Mismo color y renglones para todos, y tamaño al azar, para que ni el reflejo ni la silueta delaten. */
+const peek=e=>{
+ const g=S.g,h=document.getElementById('hold'),id=cur();if(!h||held||busy||!isOpen(id))return;
+ held=1;touched=performance.now();h.classList.add('on');
+ {const b=h.firstElementChild;h.dataset.t=h.dataset.t||b.textContent;b.textContent='Suelta para esconderla';document.getElementById('tip').textContent='Que nadie más vea la pantalla';app.firstElementChild.classList.add('reading')}limit=setTimeout(()=>hide(),1e4);
+ document.getElementById('card').classList.add('open');window.G3?.egg(1);SFX.play(rnd(2)?'crac':'crac2',{en:.05});
+ /* La palabra sale cuando el cascarón ya se abrió: un toque rápido no enseña nada y todo lo que se alcanza a ver se cuenta. */
+ lift=setTimeout(cuida(()=>{if(held===1&&h.isConnected){held=2;reveal(id)}}),300)};
+const reveal=id=>{
+ const g=S.g;
+ const im=g.imps.includes(id),pals=g.imps.filter(i=>i!==id),w=document.getElementById('word');
+ w.style.fontSize=24+rnd(13)+'px';w.style.padding=`0 ${rnd(15)}%`;
+ w.textContent=im?['Impostor','Eres el impostor','Tú eres el impostor','El impostor eres tú'][rnd(4)]:g.w;
+ document.getElementById('cat').textContent='Tema: '+(im&&!S.hint?'secreto':g.c)+(S.know&&S.imp!==1?'. '+(!im?'No eres impostor.':!pals.length?'Eres el único impostor.':(pals.length>1?'Los otros impostores son ':'El otro impostor es ')+list(pals.map(i=>name(by(i))))+'.'):'');
+ if(S.v==='pass'){g.peeks[id]=(g.peeks[id]||0)+1;if(!S.burn.includes(id))S.burn.push(id)}else if(!g.saw){g.saw=1;g.re[id]=(g.re[id]||0)+1}
+ if(S.v==='pass'&&g.late){g.late=0;g.re[id]=(g.re[id]||0)+1}if(S.v==='again')SFX.play('aviso',{v:.8})
+ const box=document.getElementById('inside'),sub=document.getElementById('cat');for(let z=parseFloat(w.style.fontSize),q=17;box.scrollHeight>box.clientHeight&&z>15;){z-=1.5;if(q>12)q-=.75;w.style.fontSize=z+'px';w.style.padding=0;sub.style.fontSize=q+'px';sub.style.lineHeight=1.2}
+ document.getElementById('card').classList.add('lit');save()};
+const hide=e=>{
+ if(!held)return;const ok=held===2;held=0;clearTimeout(limit);clearTimeout(lift);touched=performance.now();const h=document.getElementById('hold');if(!h)return;
+ const w=document.getElementById('word');h.classList.remove('on');h.firstElementChild.textContent=h.dataset.t;app.firstElementChild.classList.remove('reading');w.removeAttribute('style');document.getElementById('cat').removeAttribute('style');
+ w.textContent=document.getElementById('cat').textContent='';document.getElementById('card').classList.remove('open','lit');window.G3?.egg(0);SFX.stop('crac','crac2');SFX.play('clac',{en:.12,v:.9});{const t=document.getElementById('tip');t.textContent=ok?after(cur()):'Deja el dedo puesto para leerla';t.className=ok&&often(cur())?'ojo':''}
+ if(!ok)return;const g=S.g;
+ if(S.lock){g.shut=true;g.unl=0;g.tip=0;if(S.v==='pass')g.seen=true;draw()}
+ else if(S.v==='pass'&&!g.seen){g.seen=true;draw()}};
+app.addEventListener('pointerdown',e=>{const h=e.target.closest('#hold');if(h){try{h.setPointerCapture(e.pointerId)}catch{}peek(e)}});
+/* Acusar se hace con el dedo puesto: todos alcanzan a ver el nombre y nadie acusa de un manotazo. */
+const pressOn=()=>{const b=document.getElementById('press');if(!b||b.disabled||pt)return;b.classList.add('on');app.firstElementChild.classList.add('votando');SFX.play('redoble',{v:.95});document.querySelector('h2').innerHTML='Votan por '+nm(S.g.pick);pt=setTimeout(cuida(()=>{pt=0;A.accuse()}),2200)};
+const pressOff=()=>{if(pt)document.querySelector('h2').textContent='¿Por quién votan?';if(pt)SFX.stop('redoble');clearTimeout(pt);pt=0;document.getElementById('press')?.classList.remove('on');app.querySelector('.votando')?.classList.remove('votando')};
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('#press');if(b&&!busy&&performance.now()-shown>600){try{b.setPointerCapture(e.pointerId)}catch{}pressOn()}});
+app.addEventListener('toggle',e=>{const d=e.target;if(d.className==='dona'&&d.open&&!d.dataset.ya){d.dataset.ya=1;d.insertAdjacentHTML('beforeend',datosDona())}},true);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-copia]');if(!b)return;const v=b.dataset.copia,o=b.dataset.o||(b.dataset.o=b.textContent),di=x=>{b.textContent=x;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,2200)};
+ const viejo=()=>{const i=document.createElement('textarea');i.value=v;i.style.cssText='position:fixed;opacity:0';document.body.append(i);i.select();let k=false;try{k=document.execCommand('copy')}catch{}i.remove();di(k?'Listo, ya se copió':'Deja apretado el número para copiarlo')};
+ navigator.clipboard?.writeText?navigator.clipboard.writeText(v).then(()=>di('Listo, ya se copió'),viejo):viejo()});
+app.addEventListener('toggle',e=>{if(e.target.id==='more')more=e.target.open},true);
+app.addEventListener('contextmenu',e=>{if(e.target.closest('#hold,#card,#press'))e.preventDefault()});
+for(const x of['pointerup','pointercancel','keyup'])document.addEventListener(x,cuida(e=>{hide(e);pressOff()}));
+addEventListener('blur',cuida(e=>{hide(e);pressOff()}));
+document.addEventListener('visibilitychange',cuida(e=>{hide(e);if(document.hidden&&S.g?.unl){S.g.unl=0;S.g.pick=0;draw()}paint();awake()}));
+
+setInterval(cuida(()=>{
+ /* Diez segundos sin tocar y el candado se cierra solo. */
+ if(S.lock&&S.g?.unl&&!held&&performance.now()-touched>1e4&&['pass','again','vote'].includes(S.v)){S.g.unl=0;S.g.pick=0;S.g.tip=0;S.g.half=null;draw()}
+ /* Sencillo: a los cuatro segundos de haberla visto se guarda, por si pasan el celular sin tocar Listo. */
+ if(!S.lock&&S.v==='pass'&&S.g.seen&&!S.g.shut&&!held&&performance.now()-touched>4e3){S.g.shut=true;draw()}
+ if(!S.g?.end||S.g.end-Date.now()>S.g.left)return;
+ paint();const q=ms(),s=Math.ceil(q/1000);
+ if(!s){S.g.left=0;S.g.end=0;tick=0;SFX.stop('tic','tac');acaba();return}
+ /* El tictac se agenda con el segundo exacto que sigue, para que no baile. */
+ const n=s-1;if(n!==tick){tick=n;const en=(q-n*1000)/1000;
+  if(n>0&&n<=10){const k=10-n;SFX.play(n%2?'tac':'tic',{en,v:.4+k*.055,r:1+k*.015});if(n<=3)SFX.play(n%2?'tic':'tac',{en:en+.5,v:.55,r:1.12});setTimeout(()=>{if(S.g?.end)pop(document.getElementById('clock')||document.getElementById('mini'),1.05+k*.012,240)},en*1000)}
+  else if(n===60&&S.min>=2){SFX.play('minuto',{en});setTimeout(()=>{if(S.g?.end)pop(document.getElementById('clock')||document.getElementById('mini'),1.12,420)},en*1000)}}}),100);
+
+const clean=JSON.stringify(S);
+/* Lo guardado se revisa dato por dato antes de usarlo: solo pasan números, sí o no y textos cortos. Si alguien lo alteró, no puede meter código ni dejar el juego trabado. */
+const sano=o=>{
+ const num=(x,a,b,d)=>typeof x==='number'&&isFinite(x)?Math.min(b,Math.max(a,x)):d,ent=(x,a,b,d)=>Math.round(num(x,a,b,d)),txt=(x,n)=>typeof x==='string'?x.slice(0,n):'',arr=x=>Array.isArray(x)?x:[];
+ const s=JSON.parse(clean),ids=new Set(),col=new Set(),ps=[];
+ for(const p of arr(o.players).slice(0,20)){
+  const id=p&&typeof p==='object'?ent(p.id,1,1e6,0):0;if(!id||ids.has(id))continue;
+  let c=ent(p.c,0,19,-1);if(c<0||col.has(c))c=[...Array(20).keys()].find(k=>!col.has(k));ids.add(id);col.add(c);
+  const q={id,n:txt(p.n,18),p:ent(p.p,0,99999,0),c};for(const k of['z','s'])if(p[k])q[k]=ent(p[k],0,99999,0);if(arr(p.k).length===2)q.k=p.k.map(x=>ent(x,0,FIG.length-1,0));ps.push(q)}
+ if(ps.length<3)return null;
+ s.players=ps;s.next=Math.max(ent(o.next,1,1e6,1),...ps.map(p=>p.id+1));
+ for(const k of['todo','know','hint','last','lim','lock','halt','snd'])if(typeof o[k]==='boolean')s[k]=o[k];
+ if(Array.isArray(o.cats))s.cats=[...new Set(o.cats)].filter(x=>x===OWN||TEMAS.some(t=>t.t===x));
+ s.own=[...new Set((typeof o.own==='string'?o.own.split(/[\n,;]/):arr(o.own)).filter(x=>typeof x==='string').map(x=>limpia(x).slice(0,40)).filter(Boolean))].slice(0,500);
+ s.imp=ent(o.imp,0,5,1);s.min=MINS.includes(o.min)?o.min:5;s.tries=ent(o.tries,1,20,3);if(!('lim'in o)&&s.tries===2)s.tries=3;
+ s.used=arr(o.used).filter(x=>typeof x==='string'&&x.length<61).slice(-9000);
+ const mios=x=>arr(x).filter(i=>ids.has(i)).slice(0,60);
+ s.round=ent(o.round,0,99999,0);s.deals=ent(o.deals,0,99999,0);s.dealer=ent(o.dealer,0,99999,0);s.at=num(o.at,0,1e15,0);s.burn=mios(o.burn);s.redo=mios(o.redo).slice(-20);if(o.jug!=null)s.jug=ent(o.jug,0,99999,0);
+ /* La partida a medias se arma otra vez con puros datos conocidos, cada uno con su forma. Si algo no cuadra, abre el menú con los nombres y los puntos. */
+ const x=o.g,v=o.v;
+ if(o.ver===4&&v!=='setup'&&Object.keys(V).includes(v)&&x&&typeof x==='object'){
+  const g={},uno=y=>ids.has(y)?y:0,varios=y=>[...new Set(mios(y))],tabla=(y,f)=>Object.fromEntries(ps.map(p=>[p.id,y&&typeof y==='object'?f(y[p.id]):0]).filter(q=>q[1])),cifras=y=>tabla(y,z=>ent(z,0,999,0));
+  for(const k of['w','c','say'])g[k]=txt(x[k],60);
+  for(const k of['seen','shut','sin','ult','tie','open','sent','show','was','emp','hit','won','bare','late','saw'])g[k]=x[k]===true||x[k]===1;
+  for(const[k,a,b]of[['i',0,19],['vi',0,19],['max',1,19],['lap',1,999],['plus',0,999],['swaps',0,999],['end',0,1e15]])g[k]=ent(x[k],a,b,a);
+  for(const k of['order','imps','alive','out','vs','cands','born','miss'])g[k]=varios(x[k]);
+  for(const k of['tip','first','last','peek'])g[k]=uno(x[k]);
+  for(const k of['peeks','bad','re','gain'])g[k]=cifras(x[k]);
+  g.fail=cifras(x.fail||x.bad);g.votes=tabla(x.votes,uno);g.now=tabla(x.now,uno);g.line=Array.isArray(x.line)&&varios(x.line).length?varios(x.line):null;
+  g.unl=0;g.pick=0;g.half=null;g.mix=[];g.tried=g.order.length-g.alive.length;if(['ready','talk'].includes(x.from))g.from=x.from;
+  if(['caught','missed','stole','time','todos','votes','giveup'].includes(x.why))g.why=x.why;
+  const tope=(s.min+g.plus)*6e4;g.left=num(x.left,0,tope,0);if(g.end)g.left=Math.max(g.left,num(g.end-Date.now(),0,tope,0));
+  const n=ps.length,hace={pass:g.i<(g.line||g.order).length,vote:g.vi<g.vs.length&&g.cands.length>1,count:g.vs.length>0&&g.cands.length>1,point:!g.tie||g.cands.length>1,verdict:g.last,guess:g.last,end:g.why,again:g.from};
+  if(g.w&&g.c&&g.order.length===n&&g.imps.length&&g.imps.length<n&&g.first&&g.out.every(i=>g.imps.includes(i)&&!g.alive.includes(i))&&(!(v in hace)||hace[v])){s.g=g;s.v=!s.lock&&v==='again'?g.from:v}}
+ return s};
+const boot=()=>{
+ try{const t=localStorage.getItem(KEY)||localStorage.getItem('impostor-v3'),o=t?unpack(t):JSON.parse(localStorage.getItem('impostor-v2'));S=o&&sano(o)||S}catch{S=JSON.parse(clean)}
+ SFX.mudo(!S.snd);
+ try{draw();if(!app.querySelector('button:not(:disabled)'))throw 0}catch{socorro()}};
+/* El 3D llega después: el juego ya se puede usar mientras carga, y si no carga se queda el dibujo. */
+if(window.G3&&!RECUADRO){
+ G3.ready=()=>{G3.mount();const cs=()=>[...new Set(S.players.map(p=>p.c))].filter(c=>!G3.av[c]);
+  const one=()=>{const c=cs()[0];if(c==null){document.querySelectorAll('svg.bird[data-c]').forEach(b=>{const u=G3.av[b.dataset.c];if(u){const i=new Image();i.className='bird';i.alt='';i.src=u;b.replaceWith(i)}});return}G3.avatar(c);setTimeout(one,30)};setTimeout(one,200)};
+ const t=document.createElement('script');t.src='three.min.js';t.onload=G3.start;document.body.append(t)}
+if(RECUADRO){head.remove();app.innerHTML='<div class="game"><h2>El juego está en su página oficial</h2><p>Es gratis: <a style="color:var(--sun);font-weight:800" href="https://ricardonaza.github.io/el-impostor/" target="_blank" rel="noopener">ricardonaza.github.io/el-impostor</a></p></div>'}else boot();
+}
+</script>
+<script>
+/* Instalar como app y jugar sin internet. El celular guarda todo la primera vez que se abre. */
+if(window.top===window.self){
+const caja=document.getElementById('instalar'),txt=caja.querySelector('p'),si=document.getElementById('ins'),no=document.getElementById('ins-no');
+const app=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const apple=/iphone|ipad|ipod/i.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+let pide=null,cerrado=false,vista='setup';try{cerrado=!!localStorage.getItem('impostor-instalar')}catch{}
+const pinta=()=>{caja.hidden=app||cerrado||vista!=='setup'||!(pide||apple);si.hidden=!pide;txt.textContent=pide?'Instálalo y juega con o sin internet.':'Para instalarlo y jugar sin internet: toca Compartir y luego Agregar a Inicio.'};
+window.avisaInstalar=v=>{vista=v;pinta()};
+const cierra=()=>{cerrado=true;try{localStorage.setItem('impostor-instalar','1')}catch{}pinta()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;pinta()});
+addEventListener('appinstalled',cierra);
+si.onclick=async()=>{if(!pide)return;const e=pide;pide=null;e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')cierra();else pinta()};
+no.onclick=cierra;pinta();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
